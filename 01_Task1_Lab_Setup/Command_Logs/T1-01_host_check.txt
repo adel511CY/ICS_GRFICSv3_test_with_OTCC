@@ -67,3 +67,35 @@ default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
 lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
 enp0s3           UP             08:00:27:15:98:b4 <BROADCAST,MULTICAST,UP,LOWER_UP> 
 tailscale0       UNKNOWN        <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> 
+===== SELINUX =====
+Enforcing
+===== FIREWALL =====
+active
+● firewalld.service - firewalld - dynamic firewall daemon
+     Loaded: loaded (/usr/lib/systemd/system/firewalld.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-11-25 19:03:20 +03; 3h 20min ago
+ Invocation: 2d94e10060164a37a18ca6098653e94a
+       Docs: man:firewalld(1)
+   Main PID: 1085 (firewalld)
+      Tasks: 4 (limit: 67351)
+     Memory: 50M (peak: 50.7M)
+        CPU: 2.202s
+     CGroup: /system.slice/firewalld.service
+             └─1085 /usr/bin/python3 -sP /usr/sbin/firewalld --nofork --nopid
+
+Nov 25 19:03:20 localhost systemd[1]: Started firewalld.service - firewalld - dynamic firewall daemon.
+===== NETWORK DETAILS =====
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx0800271598b4
+    inet 10.0.2.15/24 brd 10.0.2.255 scope global dynamic noprefixroute enp0s3
+       valid_lft 63555sec preferred_lft 63555sec
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+===== STORAGE =====
+TARGET SOURCE              FSTYPE OPTIONS
+/      /dev/mapper/rl-root xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+Filesystem           Size  Used Avail Use% Mounted on
+/dev/mapper/rl-root   50G  5.9G   45G  12% /
+===== PREVIOUS LOG FILE =====
+total 4.0K
+-rw-r--r--. 1 adel adel 2.6K Nov 25 15:21 T1-01_host_check.txt

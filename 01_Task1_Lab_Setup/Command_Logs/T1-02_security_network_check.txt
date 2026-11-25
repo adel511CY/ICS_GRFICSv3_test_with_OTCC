@@ -1,0 +1,19 @@
+===== DATE =====
+Wed Nov 25 11:04:11 PM +03 2026
+===== SELINUX =====
+Enforcing
+===== FIREWALL =====
+active
+running
+===== NETWORK =====
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    altname enx0800271598b4
+    inet 10.0.2.15/24 brd 10.0.2.255 scope global dynamic noprefixroute enp0s3
+       valid_lft 61150sec preferred_lft 61150sec
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+===== STORAGE =====
+TARGET SOURCE              FSTYPE OPTIONS
+/      /dev/mapper/rl-root xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+Filesystem          Type  Size  Used Avail Use% Mounted on
+/dev/mapper/rl-root xfs    50G  5.9G   45G  12% /
