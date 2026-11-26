@@ -1,0 +1,52 @@
+===== PROJECT SERVICES =====
+simulation
+caldera
+ews
+hmi
+kali
+plc
+router
+===== REQUIRED IMAGES =====
+fortiphyd/grfics-attacker
+fortiphyd/grfics-caldera
+fortiphyd/grfics-scadalts
+fortiphyd/grfics-router
+fortiphyd/grfics-simulation
+fortiphyd/grfics-workstation
+fortiphyd/grfics-plc
+===== BUILD AND IMAGE REFERENCES =====
+6:    image: fortiphyd/grfics-simulation
+9:    build:
+10:      context: ./simulation
+37:    image: fortiphyd/grfics-plc
+40:    build:
+41:      context: ./plc
+71:    image: fortiphyd/grfics-workstation
+74:    build:
+75:      context: ./workstation
+102:    image: fortiphyd/grfics-scadalts
+104:    build:
+105:      context: ./scadalts
+133:    image: fortiphyd/grfics-attacker
+136:    build:
+137:      context: ./attacker
+164:    image: fortiphyd/grfics-router
+167:    build:
+168:      context: ./router
+196:    image: fortiphyd/grfics-caldera
+199:    build:
+200:      context: ./caldera
+224:    image: fortiphyd/grfics-wazuh
+227:    build:
+228:      context: ./wazuh
+254:    image: fortiphyd/grfics-zeek
+257:    build:
+258:      context: ./zeek
+299:    image: fortiphyd/grfics-arp-churn-device
+300:    build:
+301:      context: ./arp-churn-device
+===== AVAILABLE GRFICS FILES =====
+docker-compose.yml
+docker-compose.yml.original
+===== AVAILABLE DIRECTORIES =====
+/

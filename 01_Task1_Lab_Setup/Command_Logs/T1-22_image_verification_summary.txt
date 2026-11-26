@@ -1,0 +1,9 @@
+===== GRFICS IMAGE VERIFICATION =====
+PRESENT: fortiphyd/grfics-simulation:latest
+PRESENT: fortiphyd/grfics-plc:latest
+PRESENT: fortiphyd/grfics-router:latest
+PRESENT: fortiphyd/grfics-scadalts:latest
+PRESENT: fortiphyd/grfics-workstation:latest
+===== DISK SPACE =====
+Filesystem           Size  Used Avail Use% Mounted on
+/dev/mapper/rl-root   50G   18G   33G  35% /

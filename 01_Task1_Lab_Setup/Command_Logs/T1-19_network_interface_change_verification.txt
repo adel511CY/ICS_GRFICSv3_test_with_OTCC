@@ -1,0 +1,20 @@
+===== TAILSCALE STATUS =====
+100.91.204.14  localhost-0  localhost-0.tail424e3a.ts.net  linux    -                                                         
+100.84.157.79  pc-doctor    adel511CY@                     windows  active; direct 192.168.8.111:41641, tx 1047036 rx 620524  
+
+# Health check:
+#     - SELinux is enabled; Tailscale SSH may not work. See https://tailscale.com/s/ssh-selinux
+===== ORIGINAL BACKUP =====
+-rw-r--r--. 1 adel adel 9.4K Nov 26 23:56 /home/adel/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Config/GRFICSv3/docker-compose.yml.original
+===== UPDATED COMPOSE =====
+-rw-r--r--. 1 adel adel 9.4K Nov 27 01:13 /home/adel/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Config/GRFICSv3/docker-compose.yml
+===== MACVLAN PARENT INTERFACES =====
+318:      parent: enp0s8.95  # Replace "eth0" with your actual host NIC, keep ".95"
+327:      parent: enp0s8.90  # Replace "eth0" with your actual host NIC, keep ".90"
+===== OLD INTERFACE CHECK =====
+PASS: Old interface references removed
+===== CHECKSUMS =====
+a98e1624afb2dd754efc30908c68fbb6d4ef393c516b336b56e6100e95778a5e  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Config/GRFICSv3/docker-compose.yml
+165e4356b628c27de480629ce70d8b03cef2565ef26c448371a8d3a5b221eae3  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Config/GRFICSv3/docker-compose.yml.original
+===== DOCKER COMPOSE VALIDATION =====
+PASS: Compose configuration is valid

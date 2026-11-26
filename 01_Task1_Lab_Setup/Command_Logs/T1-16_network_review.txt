@@ -1,0 +1,68 @@
+===== ALL HOST INTERFACES =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 fd17:625c:f037:2:a00:27ff:fe15:98b4/64 fe80::a00:27ff:fe15:98b4/64 
+tailscale0       UNKNOWN        100.91.204.14/32 fd7a:115c:a1e0::6a01:ccd7/128 fe80::6b9d:b1d0:f820:52be/64 
+docker0          DOWN           172.17.0.1/16 
+===== PHYSICAL INTERFACE =====
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+    link/ether 08:00:27:15:98:b4 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 46 maxmtu 16110 addrgenmode none numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 parentbus pci parentdev 0000:00:03.0 
+    altname enx0800271598b4
+===== TAILSCALE INTERFACE =====
+3: tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc fq_codel state UNKNOWN mode DEFAULT group default qlen 500
+    link/none  promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    tun type tun pi off vnet_hdr on persist off addrgenmode random numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+===== DOCKER BRIDGE =====
+4: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default 
+    link/ether c6:53:0f:32:ef:f4 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    bridge forward_delay 1500 hello_time 200 max_age 2000 ageing_time 30000 stp_state 0 priority 32768 vlan_filtering 0 vlan_protocol 802.1Q bridge_id 8000.c6:53:f:32:ef:f4 designated_root 8000.c6:53:f:32:ef:f4 root_port 0 root_path_cost 0 topology_change 0 topology_change_detected 0 hello_timer    0.00 tcn_timer    0.00 topology_change_timer    0.00 gc_timer   86.28 fdb_n_learned 0 fdb_max_learned 0 vlan_default_pvid 1 vlan_stats_enabled 0 vlan_stats_per_port 0 group_fwd_mask 0 group_address 01:80:c2:00:00:00 mcast_snooping 1 no_linklocal_learn 0 mcast_vlan_snooping 0 mst_enabled 0 mdb_offload_fail_notification 0 fdb_local_vlan_0 0 mcast_router 1 mcast_query_use_ifaddr 0 mcast_querier 0 mcast_hash_elasticity 16 mcast_hash_max 4096 mcast_last_member_count 2 mcast_startup_query_count 2 mcast_last_member_interval 100 mcast_membership_interval 26000 mcast_querier_interval 25500 mcast_query_interval 12500 mcast_query_response_interval 1000 mcast_startup_query_interval 3125 mcast_stats_enabled 0 mcast_igmp_version 2 mcast_mld_version 1 nf_call_iptables 0 nf_call_ip6tables 0 nf_call_arptables 0 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+===== ROUTING TABLE =====
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+===== GRFICS VLAN CONFIGURATION =====
+    build:
+      context: ./arp-churn-device
+      args:
+        BUILD_VERSION: ${BUILD_VERSION:-unknown}
+        BUILD_CREATED: ${BUILD_CREATED:-unknown}
+
+networks:
+  # Each zone gets its own 802.1Q sub-interface of the host NIC as its
+  # macvlan parent (Docker creates eth0.95/eth0.90 itself). With both
+  # zones on plain "eth0", every macvlan endpoint shared one L2 broadcast
+  # domain: Kali (DMZ) got direct ARP replies from the PLC and EWS, and
+  # could add a 192.168.95.x alias and reach the PLC without ever touching
+  # the router - firewall, Suricata and arpmon all saw nothing. Macvlans
+  # on different parents can't reach each other directly on the host, so
+  # cross-zone traffic has to be routed through the router again.
+  b-ics-net:
+    driver: macvlan
+    driver_opts:
+      parent: eth0.95  # Replace "eth0" with your actual host NIC, keep ".95"
+    ipam:
+      config:
+        - subnet: 192.168.95.0/24
+          gateway: 192.168.95.1
+
+  c-dmz-net:
+    driver: macvlan
+    driver_opts:
+      parent: eth0.90  # Replace "eth0" with your actual host NIC, keep ".90"
+    ipam:
+      config:
+        - subnet: 192.168.90.0/24
+          gateway: 192.168.90.1
+
+
+  a-grfics-admin:
+    driver: bridge
+===== ALL ETH0 REFERENCES =====
+308:  # macvlan parent (Docker creates eth0.95/eth0.90 itself). With both
+309:  # zones on plain "eth0", every macvlan endpoint shared one L2 broadcast
+318:      parent: eth0.95  # Replace "eth0" with your actual host NIC, keep ".95"
+327:      parent: eth0.90  # Replace "eth0" with your actual host NIC, keep ".90"
+===== DOCKER NETWORKS =====
+NETWORK ID     NAME      DRIVER    SCOPE
+ee03aff540a2   bridge    bridge    local
+4fcdf9564f3c   host      host      local
+ecfeb4d70892   none      null      local
