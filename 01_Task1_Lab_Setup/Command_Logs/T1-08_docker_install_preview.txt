@@ -1,0 +1,22 @@
+===== DOCKER INSTALLATION TRANSACTION PREVIEW =====
+Last metadata expiration check: 0:02:19 ago on Wed 25 Nov 2026 11:39:12 PM +03.
+Dependencies resolved.
+================================================================================
+ Package                    Arch    Version             Repository         Size
+================================================================================
+Installing:
+ containerd.io              x86_64  2.4.2-4.el10        docker-ce-stable   35 M
+ docker-buildx-plugin       x86_64  0.39.1-1.el10       docker-ce-stable   19 M
+ docker-ce                  x86_64  3:29.10.1-1.el10    docker-ce-stable   26 M
+ docker-ce-cli              x86_64  1:29.10.1-1.el10    docker-ce-stable  9.1 M
+ docker-compose-plugin      x86_64  5.8.0-1.el10        docker-ce-stable  8.9 M
+Installing weak dependencies:
+ docker-ce-rootless-extras  x86_64  29.10.1-1.el10      docker-ce-stable  5.8 M
+
+Transaction Summary
+================================================================================
+Install  6 Packages
+
+Total download size: 104 M
+Installed size: 387 M
+Operation aborted.
