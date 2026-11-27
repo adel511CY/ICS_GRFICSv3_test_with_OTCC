@@ -1,0 +1,50 @@
+===== T2-06 ICS HOST DISCOVERY =====
+2026-11-27T20:32:17+03:00
+
+===== TARGET NETWORK =====
+192.168.95.0/24
+
+===== NMAP ARP DISCOVERY =====
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-27 17:32 UTC
+Nmap scan report for 192.168.95.1
+Host is up, received arp-response (0.00014s latency).
+MAC Address: 2E:14:84:5C:AF:D3 (Unknown)
+Nmap scan report for 192.168.95.2
+Host is up, received arp-response (0.00017s latency).
+MAC Address: 9E:82:ED:25:25:1D (Unknown)
+Nmap scan report for 192.168.95.10
+Host is up, received arp-response (0.00011s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.11
+Host is up, received arp-response (0.00051s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.12
+Host is up, received arp-response (0.00012s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.13
+Host is up, received arp-response (0.00013s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.14
+Host is up, received arp-response (0.00026s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.15
+Host is up, received arp-response (0.00021s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.45
+Host is up, received arp-response (0.00014s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.200
+Host is up, received arp-response (0.00012s latency).
+MAC Address: 2E:14:84:5C:AF:D3 (Unknown)
+Nmap scan report for 192.168.95.5
+Host is up, received localhost-response.
+Nmap done: 256 IP addresses (11 hosts up) scanned in 196.75 seconds
+
+===== COPY RESULTS TO PROJECT =====
+
+===== FILE CHECKSUMS =====
+ca83ce2682e8c8d4a64049d49bab0b368de096fa5c53c628a2f70247eeafacf1  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-06_ICS_Host_Discovery.gnmap
+d09776f49e5021d174a2b867eb9df60f10f4b090502e30c66dd8787ecce6b1d5  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-06_ICS_Host_Discovery.nmap
+6fb4ad3dd3e1ccf118ab304d908f6b6aad0f66567eca98827ff1138a99e35730  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-06_ICS_Host_Discovery.xml
+
+===== END T2-06 =====

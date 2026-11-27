@@ -1,0 +1,34 @@
+# Nmap 7.80 scan initiated Fri Nov 27 17:32:18 2026 as: nmap -sn -PR -n -T2 --reason -oA /tmp/T2-06_ICS_Host_Discovery 192.168.95.0/24
+Nmap scan report for 192.168.95.1
+Host is up, received arp-response (0.00014s latency).
+MAC Address: 2E:14:84:5C:AF:D3 (Unknown)
+Nmap scan report for 192.168.95.2
+Host is up, received arp-response (0.00017s latency).
+MAC Address: 9E:82:ED:25:25:1D (Unknown)
+Nmap scan report for 192.168.95.10
+Host is up, received arp-response (0.00011s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.11
+Host is up, received arp-response (0.00051s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.12
+Host is up, received arp-response (0.00012s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.13
+Host is up, received arp-response (0.00013s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.14
+Host is up, received arp-response (0.00026s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.15
+Host is up, received arp-response (0.00021s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.45
+Host is up, received arp-response (0.00014s latency).
+MAC Address: A6:E8:F5:64:A7:AB (Unknown)
+Nmap scan report for 192.168.95.200
+Host is up, received arp-response (0.00012s latency).
+MAC Address: 2E:14:84:5C:AF:D3 (Unknown)
+Nmap scan report for 192.168.95.5
+Host is up, received localhost-response.
+# Nmap done at Fri Nov 27 17:35:34 2026 -- 256 IP addresses (11 hosts up) scanned in 196.75 seconds

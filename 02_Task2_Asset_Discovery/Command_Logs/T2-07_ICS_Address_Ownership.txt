@@ -1,0 +1,150 @@
+===== T2-07 ICS ADDRESS OWNERSHIP CHECK =====
+2026-11-27T22:44:02+03:00
+
+===== 1. ICS DOCKER NETWORK CONFIGURATION =====
+[
+    {
+        "Name": "grficsv3_b-ics-net",
+        "Id": "a8012c43265b65ab735e13d565bd7495ac265c8cb9c9025ea4273ad63a190396",
+        "Created": "2026-11-27T13:10:54.647719278+03:00",
+        "Scope": "local",
+        "Driver": "macvlan",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "192.168.95.0/24",
+                    "Gateway": "192.168.95.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "parent": "enp0s8.95"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "d86f8b912327fa3d325069dcf1ed296255f253990d8651a89ab0f41fed9bbf4b",
+            "com.docker.compose.network": "b-ics-net",
+            "com.docker.compose.project": "grficsv3",
+            "com.docker.compose.version": "5.8.0"
+        },
+        "Containers": {
+            "253c94586588338540ad34387dab6a23bc6f1b1b8e922bc6c1682dd5985baffc": {
+                "Name": "plc",
+                "EndpointID": "c9e2069f0089d420906c339a91520f849c165aac424b02aaea906fbfac1e6ba9",
+                "MacAddress": "9e:82:ed:25:25:1d",
+                "IPv4Address": "192.168.95.2/24",
+                "IPv6Address": ""
+            },
+            "cdebdd016ee2034d39094d40c05fa84ea95f0f192c3737c9b65ac674d0e82e50": {
+                "Name": "router",
+                "EndpointID": "35c98c51386151330cc8748b1eee2c1746a489c3af20ad377199245d46c0569d",
+                "MacAddress": "2e:14:84:5c:af:d3",
+                "IPv4Address": "192.168.95.200/24",
+                "IPv6Address": ""
+            },
+            "e64ee6c1fe8d409c155b5a29a4f01f82bf28309e5c4f057ee70ce86c2a28ee8f": {
+                "Name": "EWS",
+                "EndpointID": "1b9da53d7e49b6848e14122108384b518ff95efe019773dd991356ec897daf35",
+                "MacAddress": "ca:4e:fe:3d:4d:78",
+                "IPv4Address": "192.168.95.5/24",
+                "IPv6Address": ""
+            },
+            "f11d93166c947301dcc82f45ab86bf86892bd611a5d054923e7c41979ea8b91e": {
+                "Name": "simulation",
+                "EndpointID": "b82b0190989247b49ac745e62c9a5e113bc9446c6966ccbbb764a09653fd3996",
+                "MacAddress": "a6:e8:f5:64:a7:ab",
+                "IPv4Address": "192.168.95.45/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "192.168.95.0/24": {
+                        "IPsInUse": 7,
+                        "DynamicIPsAvailable": 249
+                    }
+                }
+            }
+        }
+    }
+]
+
+===== 2. CONTAINER NETWORK IDENTITY =====
+/router
+Network=grficsv3_a-grfics-admin
+IP=172.18.0.2
+MAC=02:e4:df:fa:11:39
+Gateway=172.18.0.1
+
+Network=grficsv3_b-ics-net
+IP=192.168.95.200
+MAC=2e:14:84:5c:af:d3
+Gateway=192.168.95.1
+
+Network=grficsv3_c-dmz-net
+IP=192.168.90.200
+MAC=42:fc:d0:c2:ae:58
+Gateway=192.168.90.1
+
+/simulation
+Network=grficsv3_a-grfics-admin
+IP=172.18.0.3
+MAC=c6:05:47:81:68:35
+Gateway=172.18.0.1
+
+Network=grficsv3_b-ics-net
+IP=192.168.95.45
+MAC=a6:e8:f5:64:a7:ab
+Gateway=192.168.95.1
+
+/plc
+Network=grficsv3_a-grfics-admin
+IP=172.18.0.5
+MAC=22:06:68:1e:33:c6
+Gateway=172.18.0.1
+
+Network=grficsv3_b-ics-net
+IP=192.168.95.2
+MAC=9e:82:ed:25:25:1d
+Gateway=192.168.95.1
+
+/EWS
+Network=grficsv3_a-grfics-admin
+IP=172.18.0.6
+MAC=46:de:a0:80:88:8c
+Gateway=172.18.0.1
+
+Network=grficsv3_b-ics-net
+IP=192.168.95.5
+MAC=ca:4e:fe:3d:4d:78
+Gateway=192.168.95.1
+
+
+===== 3. ROUTER INTERFACES =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if9         UP             172.18.0.2/16 
+eth1@if8         UP             192.168.95.200/24 192.168.95.1/24 
+eth2@if7         UP             192.168.90.200/24 192.168.90.1/24 
+--- Routes ---
+default via 172.18.0.1 dev eth0 
+172.18.0.0/16 dev eth0 proto kernel scope link src 172.18.0.2 
+192.168.90.0/24 dev eth2 proto kernel scope link src 192.168.90.200 
+192.168.95.0/24 dev eth1 proto kernel scope link src 192.168.95.200 
+
+===== 4. SIMULATION ICS INTERFACES =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if12        UP             172.18.0.3/16 
+eth1@if8         UP             192.168.95.45/24 192.168.95.10/24 192.168.95.11/24 192.168.95.12/24 192.168.95.13/24 192.168.95.14/24 192.168.95.15/24 
+
+===== END T2-07 =====

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.80 scan initiated Fri Nov 27 20:48:32 2026 as: nmap -sn -PE -n -T2 -&#45;reason -oA /tmp/T2-08_DMZ_Host_Discovery 192.168.90.0/24 -->
+<nmaprun scanner="nmap" args="nmap -sn -PE -n -T2 -&#45;reason -oA /tmp/T2-08_DMZ_Host_Discovery 192.168.90.0/24" start="1795812512" startstr="Fri Nov 27 20:48:32 2026" version="7.80" xmloutputversion="1.04">
+<verbose level="0"/>
+<debugging level="0"/>
+<host><status state="up" reason="echo-reply" reason_ttl="64"/>
+<address addr="192.168.90.1" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<times srtt="321" rttvar="2468" to="400000"/>
+</host>
+<host><status state="up" reason="echo-reply" reason_ttl="63"/>
+<address addr="192.168.90.107" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<times srtt="542" rttvar="5000" to="400000"/>
+</host>
+<host><status state="up" reason="echo-reply" reason_ttl="64"/>
+<address addr="192.168.90.200" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<times srtt="331" rttvar="1172" to="400000"/>
+</host>
+<runstats><finished time="1795812917" timestr="Fri Nov 27 20:55:17 2026" elapsed="404.47" summary="Nmap done at Fri Nov 27 20:55:17 2026; 256 IP addresses (3 hosts up) scanned in 404.47 seconds" exit="success"/><hosts up="3" down="253" total="256"/>
+</runstats>
+</nmaprun>

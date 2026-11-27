@@ -1,0 +1,8 @@
+# Nmap 7.80 scan initiated Fri Nov 27 20:48:32 2026 as: nmap -sn -PE -n -T2 --reason -oA /tmp/T2-08_DMZ_Host_Discovery 192.168.90.0/24
+Nmap scan report for 192.168.90.1
+Host is up, received echo-reply ttl 64 (0.00032s latency).
+Nmap scan report for 192.168.90.107
+Host is up, received echo-reply ttl 63 (0.00054s latency).
+Nmap scan report for 192.168.90.200
+Host is up, received echo-reply ttl 64 (0.00033s latency).
+# Nmap done at Fri Nov 27 20:55:17 2026 -- 256 IP addresses (3 hosts up) scanned in 404.47 seconds

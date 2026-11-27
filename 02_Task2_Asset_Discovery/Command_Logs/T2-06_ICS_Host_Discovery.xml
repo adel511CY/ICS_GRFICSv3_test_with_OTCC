@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.80 scan initiated Fri Nov 27 17:32:18 2026 as: nmap -sn -PR -n -T2 -&#45;reason -oA /tmp/T2-06_ICS_Host_Discovery 192.168.95.0/24 -->
+<nmaprun scanner="nmap" args="nmap -sn -PR -n -T2 -&#45;reason -oA /tmp/T2-06_ICS_Host_Discovery 192.168.95.0/24" start="1795800738" startstr="Fri Nov 27 17:32:18 2026" version="7.80" xmloutputversion="1.04">
+<verbose level="0"/>
+<debugging level="0"/>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.95.1" addrtype="ipv4"/>
+<address addr="2E:14:84:5C:AF:D3" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<times srtt="143" rttvar="5000" to="400000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.95.2" addrtype="ipv4"/>
+<address addr="9E:82:ED:25:25:1D" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<times srtt="171" rttvar="3794" to="400000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.95.10" addrtype="ipv4"/>
+<address addr="A6:E8:F5:64:A7:AB" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<times srtt="111" rttvar="2835" to="400000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.95.11" addrtype="ipv4"/>
+<address addr="A6:E8:F5:64:A7:AB" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<times srtt="513" rttvar="1820" to="400000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.95.12" addrtype="ipv4"/>
+<address addr="A6:E8:F5:64:A7:AB" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<times srtt="117" rttvar="5000" to="400000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.95.13" addrtype="ipv4"/>
+<address addr="A6:E8:F5:64:A7:AB" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<times srtt="133" rttvar="2821" to="400000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.95.14" addrtype="ipv4"/>
+<address addr="A6:E8:F5:64:A7:AB" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<times srtt="264" rttvar="1261" to="400000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.95.15" addrtype="ipv4"/>
+<address addr="A6:E8:F5:64:A7:AB" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<times srtt="212" rttvar="781" to="400000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.95.45" addrtype="ipv4"/>
+<address addr="A6:E8:F5:64:A7:AB" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<times srtt="140" rttvar="1650" to="400000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.95.200" addrtype="ipv4"/>
+<address addr="2E:14:84:5C:AF:D3" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<times srtt="115" rttvar="5000" to="400000"/>
+</host>
+<host><status state="up" reason="localhost-response" reason_ttl="0"/>
+<address addr="192.168.95.5" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+</host>
+<runstats><finished time="1795800934" timestr="Fri Nov 27 17:35:34 2026" elapsed="196.75" summary="Nmap done at Fri Nov 27 17:35:34 2026; 256 IP addresses (11 hosts up) scanned in 196.75 seconds" exit="success"/><hosts up="11" down="245" total="256"/>
+</runstats>
+</nmaprun>

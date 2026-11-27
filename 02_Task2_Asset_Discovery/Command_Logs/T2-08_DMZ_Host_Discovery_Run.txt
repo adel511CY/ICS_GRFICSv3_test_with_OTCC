@@ -1,0 +1,24 @@
+===== T2-08 DMZ HOST DISCOVERY =====
+2026-11-27T23:48:32+03:00
+
+===== TARGET NETWORK =====
+192.168.90.0/24
+
+===== NMAP ICMP HOST DISCOVERY =====
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-27 20:48 UTC
+Nmap scan report for 192.168.90.1
+Host is up, received echo-reply ttl 64 (0.00032s latency).
+Nmap scan report for 192.168.90.107
+Host is up, received echo-reply ttl 63 (0.00054s latency).
+Nmap scan report for 192.168.90.200
+Host is up, received echo-reply ttl 64 (0.00033s latency).
+Nmap done: 256 IP addresses (3 hosts up) scanned in 404.47 seconds
+
+===== COPY RESULTS TO PROJECT =====
+
+===== SHA256 CHECKSUMS =====
+421dc8fe6b637abe5b07960654082548835fcf3d8cb8e8ec14fa9fe3819a423c  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-08_DMZ_Host_Discovery.gnmap
+3e50deef2485e623b6a14952c7a47b4d8db9935df4af5c811ccc63134264d149  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-08_DMZ_Host_Discovery.nmap
+f8fbc4728d5e42de52db12823660c88a9ead49c5af89ff356bc74aa7077da6d4  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-08_DMZ_Host_Discovery.xml
+
+===== END T2-08 =====
