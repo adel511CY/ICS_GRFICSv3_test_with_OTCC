@@ -1,0 +1,17 @@
+T1-33 ADDENDUM
+
+Date: 2026-11-27
+
+Operator confirmation:
+The virtual machine was intentionally powered off by the operator
+at approximately 17:03 local time.
+
+The Docker container finish timestamps are consistent with this
+reported shutdown.
+
+No evidence of OOM termination was recorded
+(OOMKilled=false).
+
+Note:
+This confirmation explains the container shutdown event.
+It does not explain the earlier Modbus connection failures.
