@@ -1,0 +1,50 @@
+===== STARTING GRFICSv3 PLANT =====
+ Volume router_config Creating 
+ Network grficsv3_b-ics-net Creating 
+ Network grficsv3_c-dmz-net Creating 
+ Volume scadalts_db Creating 
+ Network grficsv3_a-grfics-admin Creating 
+ Volume plc_volume Creating 
+ Volume scadalts_db Created 
+ Volume plc_volume Created 
+ Volume router_config Created 
+ Network grficsv3_c-dmz-net Created 
+ Network grficsv3_b-ics-net Created 
+ Network grficsv3_a-grfics-admin Created 
+ Container HMI Creating 
+ Container simulation Creating 
+ Container EWS Creating 
+ Container router Creating 
+ Container plc Creating 
+ Container plc Created 
+ Container EWS Created 
+ Container simulation Created 
+ Container router Created 
+ Container HMI Created 
+ Container simulation Starting 
+ Container EWS Starting 
+ Container plc Starting 
+ Container router Starting 
+ Container HMI Starting 
+ Container simulation Started 
+ Container EWS Started 
+ Container plc Started 
+ Container router Started 
+ Container HMI Started 
+===== CONTAINER STATUS =====
+NAME         IMAGE                          COMMAND                  SERVICE      CREATED          STATUS                            PORTS
+EWS          fortiphyd/grfics-workstation   "/usr/local/bin/star…"   ews          12 seconds ago   Up 5 seconds (health: starting)   5900/tcp, 0.0.0.0:6080->6080/tcp, [::]:6080->6080/tcp
+HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          12 seconds ago   Up 1 second (health: starting)    3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+plc          fortiphyd/grfics-plc           "/workdir/start_open…"   plc          12 seconds ago   Up 4 seconds (health: starting)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+router       fortiphyd/grfics-router        "/entrypoint.sh /usr…"   router       12 seconds ago   Up 3 seconds (health: starting)   0.0.0.0:51820->51820/udp, [::]:51820->51820/udp
+simulation   fortiphyd/grfics-simulation    "/entrypoint.sh /usr…"   simulation   12 seconds ago   Up 6 seconds (health: starting)   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+===== RUNNING CONTAINERS =====
+NAMES        IMAGE                          STATUS                            PORTS
+router       fortiphyd/grfics-router        Up 4 seconds (health: starting)   0.0.0.0:51820->51820/udp, [::]:51820->51820/udp
+EWS          fortiphyd/grfics-workstation   Up 6 seconds (health: starting)   5900/tcp, 0.0.0.0:6080->6080/tcp, [::]:6080->6080/tcp
+simulation   fortiphyd/grfics-simulation    Up 7 seconds (healthy)            0.0.0.0:80->80/tcp, [::]:80->80/tcp
+plc          fortiphyd/grfics-plc           Up 5 seconds (health: starting)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+HMI          fortiphyd/grfics-scadalts      Up 3 seconds (health: starting)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+===== DISK SPACE =====
+Filesystem           Size  Used Avail Use% Mounted on
+/dev/mapper/rl-root   50G   18G   33G  35% /

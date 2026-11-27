@@ -1,0 +1,96 @@
+===== ROUTER NETWORK ADDRESS =====
+/router grficsv3_a-grfics-admin=172.18.0.5 grficsv3_b-ics-net=192.168.95.200 grficsv3_c-dmz-net=192.168.90.200
+===== ADMIN NETWORK DETAILS =====
+[
+    {
+        "Name": "grficsv3_a-grfics-admin",
+        "Id": "44e97f00db34691ce7da9618a7497ea60097a3c818bcd6795824a78fa93a8677",
+        "Created": "2026-11-27T13:10:54.653688616+03:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "2780551577ebe9956d7336fb2dc847c438a3cc73df8830c402cd879d88cf41b1",
+            "com.docker.compose.network": "a-grfics-admin",
+            "com.docker.compose.project": "grficsv3",
+            "com.docker.compose.version": "5.8.0"
+        },
+        "Containers": {
+            "253c94586588338540ad34387dab6a23bc6f1b1b8e922bc6c1682dd5985baffc": {
+                "Name": "plc",
+                "EndpointID": "410edc2557b7bea09fe84b70fbcf833c700cb51fb7e4ca1c46a3bdff631af397",
+                "MacAddress": "42:5c:77:37:52:fa",
+                "IPv4Address": "172.18.0.4/16",
+                "IPv6Address": ""
+            },
+            "8ec5822a5c079162c6483bc9cfad0920df7dfdc5da0fae1ab17bd4d3b000ae22": {
+                "Name": "HMI",
+                "EndpointID": "743a9f12dcc74f1d4f029066faf3c3b40aa23ccdca4f67ae632efe94d20e75b2",
+                "MacAddress": "ce:50:0e:a1:07:41",
+                "IPv4Address": "172.18.0.6/16",
+                "IPv6Address": ""
+            },
+            "cdebdd016ee2034d39094d40c05fa84ea95f0f192c3737c9b65ac674d0e82e50": {
+                "Name": "router",
+                "EndpointID": "c4d49b24f5e3164625b159ad2a15e910428f4179fa672de04a4dd669f1a21f9b",
+                "MacAddress": "fe:5b:40:60:f7:f8",
+                "IPv4Address": "172.18.0.5/16",
+                "IPv6Address": ""
+            },
+            "e64ee6c1fe8d409c155b5a29a4f01f82bf28309e5c4f057ee70ce86c2a28ee8f": {
+                "Name": "EWS",
+                "EndpointID": "5d4977e3f609d6d6e343a6543db64bee29107a21d830a78fb00d84f086e79eb2",
+                "MacAddress": "16:92:8c:02:eb:6b",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            },
+            "f11d93166c947301dcc82f45ab86bf86892bd611a5d054923e7c41979ea8b91e": {
+                "Name": "simulation",
+                "EndpointID": "fad26159e5615c19624d6f5e7c1eda75665e20fa2efce026348cbc6b823beb9a",
+                "MacAddress": "ca:c1:bb:e3:d8:72",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 8,
+                        "DynamicIPsAvailable": 65528
+                    }
+                }
+            }
+        }
+    }
+]
+===== PUBLISHED WEB PORTS =====
+8080/tcp -> 0.0.0.0:6081
+8080/tcp -> [::]:6081
+8080/tcp -> 0.0.0.0:8080
+8080/tcp -> [::]:8080
+6080/tcp -> 0.0.0.0:6080
+6080/tcp -> [::]:6080
+80/tcp -> 0.0.0.0:80
+80/tcp -> [::]:80
+51820/udp -> 0.0.0.0:51820
+51820/udp -> [::]:51820
