@@ -1,0 +1,18 @@
+===== INSTALL DNF PLUGINS =====
+Last metadata expiration check: 0:20:56 ago on Wed 25 Nov 2026 11:18:07 PM +03.
+Package dnf-plugins-core-4.7.0-12.el10.noarch is already installed.
+Dependencies resolved.
+Nothing to do.
+Complete!
+===== ADD OFFICIAL DOCKER REPOSITORY =====
+Adding repo from: https://download.docker.com/linux/rocky/docker-ce.repo
+===== VERIFY DOCKER REPOSITORY =====
+docker-ce-stable         Docker CE Stable - x86_64
+===== REFRESH PACKAGE METADATA =====
+Docker CE Stable - x86_64                        15 kB/s | 7.6 kB     00:00    
+Extra Packages for Enterprise Linux 10 - x86_64  25 kB/s |  33 kB     00:01    
+Rocky Linux 10 - BaseOS                         3.1 kB/s | 4.3 kB     00:01    
+Rocky Linux 10 - AppStream                      5.8 kB/s | 4.3 kB     00:00    
+Rocky Linux 10 - Extras                         4.7 kB/s | 3.1 kB     00:00    
+Tailscale stable                                1.0 kB/s | 905  B     00:00    
+Metadata cache created.

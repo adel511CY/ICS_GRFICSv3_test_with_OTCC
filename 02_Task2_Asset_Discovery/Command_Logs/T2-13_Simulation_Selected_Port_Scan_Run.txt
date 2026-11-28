@@ -1,0 +1,30 @@
+===== T2-13 SIMULATION SELECTED PORT SCAN =====
+2026-11-28T18:31:26+03:00
+
+===== EXECUTION CONTEXT =====
+User:
+engineer
+Nmap:
+Nmap version 7.80 ( https://nmap.org )
+
+===== SIMULATION PORT SCAN =====
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-28 15:31 UTC
+Nmap scan report for 192.168.95.45
+Host is up, received user-set (0.00043s latency).
+Not shown: 10 closed ports
+Reason: 10 conn-refused
+PORT      STATE SERVICE REASON  VERSION
+80/tcp    open  http    syn-ack nginx 1.22.1
+55555/tcp open  unknown syn-ack
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 37.32 seconds
+
+===== COPY RESULTS TO PROJECT =====
+
+===== SHA256 CHECKSUMS =====
+48996c683d480d6509bbdb03de3fa918d85607b94fe65743f06d7fb9dc4d7873  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-13_Simulation_Selected_Port_Scan.gnmap
+0a7b8d49f2de880ac222ffb5e1c4262028fe135a1cd9498f33f697853848dd22  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-13_Simulation_Selected_Port_Scan.nmap
+153f0b8729021e1d858b33439dae0f2b2ea56f55e61c00d6e499f90218a9690a  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-13_Simulation_Selected_Port_Scan.xml
+
+===== END T2-13 =====

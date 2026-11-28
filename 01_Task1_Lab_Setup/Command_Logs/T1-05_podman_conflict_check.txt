@@ -1,0 +1,35 @@
+===== PODMAN VERSION =====
+podman version 6.1.4
+===== USER CONTAINERS =====
+CONTAINER ID  IMAGE       COMMAND     CREATED     STATUS      PORTS       NAMES
+===== USER IMAGES =====
+REPOSITORY  TAG         IMAGE ID    CREATED     SIZE
+===== USER VOLUMES =====
+DRIVER      VOLUME NAME
+===== ROOT CONTAINERS =====
+CONTAINER ID  IMAGE       COMMAND     CREATED     STATUS      PORTS       NAMES
+===== ROOT IMAGES =====
+REPOSITORY  TAG         IMAGE ID    CREATED     SIZE
+===== ROOT VOLUMES =====
+DRIVER      VOLUME NAME
+===== PODMAN DEPENDENCIES =====
+cockpit-podman-129-1.el10.noarch
+===== SIMULATE PODMAN REMOVAL =====
+Dependencies resolved.
+================================================================================
+ Package             Arch        Version                  Repository       Size
+================================================================================
+Removing:
+ podman              x86_64      7:6.1.4-1.el10_3         @appstream       50 M
+Removing dependent packages:
+ cockpit-podman      noarch      129-1.el10               @appstream      635 k
+Removing unused dependencies:
+ catatonit           x86_64      5:0.2.1-4.el10           @appstream      732 k
+ conmon              x86_64      3:2.2.1-4.el10           @appstream      181 k
+
+Transaction Summary
+================================================================================
+Remove  4 Packages
+
+Freed space: 52 M
+Operation aborted.

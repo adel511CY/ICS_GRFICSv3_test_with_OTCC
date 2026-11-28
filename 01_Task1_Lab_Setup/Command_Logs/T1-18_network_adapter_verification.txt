@@ -1,0 +1,29 @@
+===== NETWORK INTERFACES =====
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3           UP             08:00:27:15:98:b4 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s8           UP             08:00:27:cf:01:ea <BROADCAST,MULTICAST,UP,LOWER_UP> 
+tailscale0       UNKNOWN        <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> 
+docker0          DOWN           c6:34:11:a4:1b:d1 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+===== IP ADDRESSES =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 fd17:625c:f037:2:a00:27ff:fe15:98b4/64 fe80::a00:27ff:fe15:98b4/64 
+enp0s8           UP             
+tailscale0       UNKNOWN        100.91.204.14/32 fd7a:115c:a1e0::6a01:ccd7/128 fe80::f920:7c8d:49d9:b992/64 
+docker0          DOWN           172.17.0.1/16 
+===== NETWORK MANAGER =====
+DEVICE      TYPE      STATE                   CONNECTION 
+enp0s3      ethernet  connected               enp0s3     
+tailscale0  tun       connected (externally)  tailscale0 
+lo          loopback  connected (externally)  lo         
+docker0     bridge    connected (externally)  docker0    
+enp0s8      ethernet  disconnected            --         
+===== ROUTING TABLE =====
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+===== TAILSCALE STATUS =====
+100.91.204.14  localhost-0  localhost-0.tail424e3a.ts.net  linux    -                                                                                  
+100.84.157.79  pc-doctor    adel511CY@                     windows  active; direct [2a02:9b0:402a:d5a5:850d:9c5c:30d5:ebaa]:41641, tx 126428 rx 73428  
+
+# Health check:
+#     - SELinux is enabled; Tailscale SSH may not work. See https://tailscale.com/s/ssh-selinux

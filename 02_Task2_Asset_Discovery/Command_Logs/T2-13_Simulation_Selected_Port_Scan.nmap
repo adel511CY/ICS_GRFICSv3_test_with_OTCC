@@ -1,0 +1,11 @@
+# Nmap 7.80 scan initiated Sat Nov 28 15:31:26 2026 as: nmap -sT -sV --version-light -T2 -n -Pn --reason --open -p 22,23,53,80,102,443,502,20000,44818,55555,8080,8443 -oA /tmp/T2-13_Simulation_Selected_Port_Scan 192.168.95.45
+Nmap scan report for 192.168.95.45
+Host is up, received user-set (0.00043s latency).
+Not shown: 10 closed ports
+Reason: 10 conn-refused
+PORT      STATE SERVICE REASON  VERSION
+80/tcp    open  http    syn-ack nginx 1.22.1
+55555/tcp open  unknown syn-ack
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sat Nov 28 15:32:03 2026 -- 1 IP address (1 host up) scanned in 37.32 seconds

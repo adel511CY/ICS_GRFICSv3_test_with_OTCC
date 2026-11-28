@@ -1,0 +1,10 @@
+===== T2-18 PCAP FINAL VERIFICATION =====
+2026-11-28T22:38:17+03:00
+
+===== FILE INFORMATION =====
+-rw-r--r--. 1 adel adel 169K Nov 28 22:23 /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Captures/T2-18_HMI_PLC_Modbus.pcap
+
+===== SHA256 =====
+78b63d2ed91345caa039ddc10f9a184ec34bb2532d5fe531a5ebc976eeb0f224  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Captures/T2-18_HMI_PLC_Modbus.pcap
+
+===== END =====

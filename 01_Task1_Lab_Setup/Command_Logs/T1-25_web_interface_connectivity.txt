@@ -1,0 +1,10 @@
+===== PLANT SIMULATION =====
+HTTP: 200
+===== HMI =====
+HTTP: 302
+===== PLC =====
+HTTP: 302
+===== ENGINEERING WORKSTATION =====
+HTTP: 200
+===== FIREWALL IDS ROUTER =====
+HTTP: 302

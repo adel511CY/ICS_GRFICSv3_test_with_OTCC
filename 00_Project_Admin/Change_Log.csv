@@ -1,0 +1,3 @@
+"Date","Change","Reason","Made by","Approved by","Result"
+"2026-11-25","Remove Podman 6.1.4 and related packages","Docker Engine installation prerequisite; no Podman containers, images or volumes found","read -rp "Approved by (actual approver): " APPROVED_BY","","Approved for removal; rollback: reinstall Podman and Cockpit Podman"
+"2026-11-25","Remove Podman 6.1.4 and related packages","Docker Engine installation prerequisite; no Podman containers, images or volumes found","","if [ -z "$MADE_BY" ] || [ -z "$APPROVED_BY"","Approved for removal; rollback: reinstall Podman and Cockpit Podman"

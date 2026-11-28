@@ -1,0 +1,28 @@
+===== T2-19.1 MODBUS FIELD DISCOVERY =====
+2026-11-28T22:43:00+03:00
+F	Transaction Identifier	mbtcp.trans_id	FT_UINT16	mbtcp	BASE_DEC	0x0	
+F	Unit Identifier	mbtcp.unit_id	FT_UINT8	mbtcp	BASE_DEC	0x0	
+F	Function Code	modbus.func_code	FT_UINT8	modbus	BASE_DEC	0x7f	
+F	Reference Number	modbus.reference_num	FT_UINT16	modbus	BASE_DEC	0x0	
+F	Reference Number (32 bit)	modbus.reference_num_32	FT_UINT32	modbus	BASE_DEC	0x0	
+F	Reference Type	modbus.reference_type	FT_UINT8	modbus	BASE_DEC	0x0	
+F	Read Reference Number	modbus.read_reference_num	FT_UINT16	modbus	BASE_DEC	0x0	
+F	Write Reference Number	modbus.write_reference_num	FT_UINT16	modbus	BASE_DEC	0x0	
+F	Byte Count	modbus.byte_cnt	FT_UINT8	modbus	BASE_DEC	0x0	
+F	Byte Count (16-bit)	modbus.byte_cnt_16	FT_UINT8	modbus	BASE_DEC	0x0	
+F	Exception Code	modbus.exception_code	FT_UINT8	modbus	BASE_DEC	0x0	
+F	Request Data	modbus.diagnostic.return_query_data.request	FT_BYTES	modbus		0x0	
+F	Echo Data	modbus.diagnostic.return_query_data.echo	FT_BYTES	modbus		0x0	
+F	Exception Error Count	modbus.diagnostic.bus_exception_error_count	FT_UINT16	modbus	BASE_DEC	0x0	
+F	Read Exception Sent	modbus.ev_send_read_ex	FT_UINT8	modbus	BASE_DEC	0x1	
+F	Slave Abort Exception Sent	modbus.ev_send_slave_abort_ex	FT_UINT8	modbus	BASE_DEC	0x2	
+F	Slave Busy Exception Sent	modbus.ev_send_slave_busy_ex	FT_UINT8	modbus	BASE_DEC	0x4	
+F	Slave Program NAK Exception Sent	modbus.ev_send_slave_nak_ex	FT_UINT8	modbus	BASE_DEC	0x8	
+F	Data	modbus.data	FT_BYTES	modbus		0x0	
+F	Object Value	modbus.object_value	FT_BYTES	modbus		0x0	
+F	Register Number	modbus.regnum16	FT_UINT16	modbus	BASE_DEC	0x0	
+F	Register Number	modbus.regnum32	FT_UINT32	modbus	BASE_DEC	0x0	
+F	Cannot classify packet type. Try setting Modbus/TCP Port preference to this destination or source port	mbtcp.cannot_classify	FT_NONE	mbtcp		0x0	
+F	Invalid decoding options, register data not a multiple of 4!	modbus.data.decode	FT_NONE	modbus		0x0	
+
+===== END =====

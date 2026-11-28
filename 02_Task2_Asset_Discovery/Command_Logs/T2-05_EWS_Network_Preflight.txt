@@ -1,0 +1,41 @@
+===== T2-05 EWS NETWORK PREFLIGHT =====
+2026-11-27T20:25:25+03:00
+
+===== 1. EWS USER =====
+uid=1000(engineer) gid=1000(engineer) groups=1000(engineer),27(sudo)
+
+===== 2. NETWORK INTERFACES =====
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ip": executable file not found in $PATH
+
+===== 3. ROUTING TABLE =====
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ip": executable file not found in $PATH
+
+===== 4. ROUTE TO ICS =====
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ip": executable file not found in $PATH
+
+===== 5. ROUTE TO DMZ =====
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ip": executable file not found in $PATH
+
+===== 6. NMAP INTERFACES =====
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-27 17:25 UTC
+************************INTERFACES************************
+DEV  (SHORT) IP/MASK         TYPE     UP MTU   MAC
+lo   (lo)    127.0.0.1/8     loopback up 65536
+lo   (lo)    ::1/128         loopback up 65536
+eth1 (eth1)  172.18.0.6/16   ethernet up 1500  46:DE:A0:80:88:8C
+eth0 (eth0)  192.168.95.5/24 ethernet up 1500  CA:4E:FE:3D:4D:78
+
+**************************ROUTES**************************
+DST/MASK        DEV  METRIC GATEWAY
+192.168.90.0/24 eth0 0      192.168.95.200
+192.168.95.0/24 eth0 0
+172.18.0.0/16   eth1 0
+0.0.0.0/0       eth1 0      172.18.0.1
+::1/128         lo   0
+
+
+===== 7. NMAP PERMISSIONS =====
+uid=1000(engineer) gid=1000(engineer) groups=1000(engineer),27(sudo)
+/usr/bin/nmap
+
+===== END T2-05 =====

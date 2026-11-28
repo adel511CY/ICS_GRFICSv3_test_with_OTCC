@@ -1,0 +1,31 @@
+===== BASELINE DATE =====
+Fri Nov 27 02:35:20 PM +03 2026
+===== CONTAINER STATUS =====
+NAME         IMAGE                          COMMAND                  SERVICE      CREATED             STATUS                       PORTS
+EWS          fortiphyd/grfics-workstation   "/usr/local/bin/star…"   ews          About an hour ago   Up About an hour (healthy)   5900/tcp, 0.0.0.0:6080->6080/tcp, [::]:6080->6080/tcp
+HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          About an hour ago   Up About an hour (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+plc          fortiphyd/grfics-plc           "/workdir/start_open…"   plc          About an hour ago   Up About an hour (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+router       fortiphyd/grfics-router        "/entrypoint.sh /usr…"   router       About an hour ago   Up About an hour (healthy)   0.0.0.0:51820->51820/udp, [::]:51820->51820/udp
+simulation   fortiphyd/grfics-simulation    "/entrypoint.sh /usr…"   simulation   About an hour ago   Up About an hour (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+===== REQUIRED RUNNING CONTAINERS =====
+NAMES        STATUS
+router       Up About an hour (healthy)
+EWS          Up About an hour (healthy)
+simulation   Up About an hour (healthy)
+plc          Up About an hour (healthy)
+HMI          Up About an hour (healthy)
+===== COMPOSE VALIDATION =====
+COMPOSE VALIDATION PASSED
+===== TAILSCALE =====
+100.91.204.14  localhost-0  localhost-0.tail424e3a.ts.net  linux    -                                                                                 
+100.84.157.79  pc-doctor    adel511CY@                     windows  active; direct [2a02:9b0:402a:d5a5:8000:f8c6:8547:36c5]:41641, tx 81212 rx 50100  
+
+# Health check:
+#     - SELinux is enabled; Tailscale SSH may not work. See https://tailscale.com/s/ssh-selinux
+===== SELINUX =====
+Enforcing
+===== FIREWALL =====
+active
+===== DISK SPACE =====
+Filesystem           Size  Used Avail Use% Mounted on
+/dev/mapper/rl-root   50G   18G   33G  36% /

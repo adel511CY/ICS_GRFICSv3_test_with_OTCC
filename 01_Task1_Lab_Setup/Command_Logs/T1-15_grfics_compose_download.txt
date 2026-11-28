@@ -1,0 +1,20 @@
+===== PROJECT ROOT =====
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC
+===== GRFICS DIRECTORY =====
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Config/GRFICSv3
+===== DOWNLOAD DOCKER COMPOSE =====
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  9604  100  9604    0     0  20135      0 --:--:-- --:--:-- --:--:-- 20134
+===== FILE VERIFICATION =====
+-rw-r--r--. 1 adel adel 9.4K Nov 26 23:56 docker-compose.yml
+docker-compose.yml: Unicode text, UTF-8 text
+347 docker-compose.yml
+165e4356b628c27de480629ce70d8b03cef2565ef26c448371a8d3a5b221eae3  docker-compose.yml
+===== NETWORK REFERENCES =====
+308:  # macvlan parent (Docker creates eth0.95/eth0.90 itself). With both
+309:  # zones on plain "eth0", every macvlan endpoint shared one L2 broadcast
+316:    driver: macvlan
+318:      parent: eth0.95  # Replace "eth0" with your actual host NIC, keep ".95"
+325:    driver: macvlan
+327:      parent: eth0.90  # Replace "eth0" with your actual host NIC, keep ".90"

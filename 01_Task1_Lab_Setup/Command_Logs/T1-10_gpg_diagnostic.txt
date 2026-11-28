@@ -1,0 +1,34 @@
+===== SYSTEM LOCALE =====
+LANG=en_US.UTF-8
+LC_CTYPE="en_US.UTF-8"
+LC_NUMERIC="en_US.UTF-8"
+LC_TIME="en_US.UTF-8"
+LC_COLLATE="en_US.UTF-8"
+LC_MONETARY="en_US.UTF-8"
+LC_MESSAGES="en_US.UTF-8"
+LC_PAPER="en_US.UTF-8"
+LC_NAME="en_US.UTF-8"
+LC_ADDRESS="en_US.UTF-8"
+LC_TELEPHONE="en_US.UTF-8"
+LC_MEASUREMENT="en_US.UTF-8"
+LC_IDENTIFICATION="en_US.UTF-8"
+LC_ALL=
+===== GPG TOOL =====
+/usr/bin/gpg
+===== DOWNLOAD DOCKER OFFICIAL KEY =====
+===== KEY FILE INFORMATION =====
+/tmp/docker-ce-gpg-key: PGP public key block Public-Key (old)
+===== VERIFY GPG FINGERPRINT =====
+gpg: directory '/home/adel/.gnupg' created
+pub   rsa4096/C52FEB6B621E9F35 2017-02-22 [SCEA]
+      Key fingerprint = 060A 61C5 1B55 8A7F 742B  77AA C52F EB6B 621E 9F35
+uid                            Docker Release (CE rpm) <docker@docker.com>
+
+===== REGISTERED DOCKER RPM KEYS =====
+Docker key not registered
+===== DOCKER PACKAGE STATUS =====
+package docker-ce is not installed
+package docker-ce-cli is not installed
+package containerd.io is not installed
+package docker-buildx-plugin is not installed
+package docker-compose-plugin is not installed

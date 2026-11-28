@@ -1,0 +1,38 @@
+===== DATE =====
+Wed Nov 25 11:08:54 PM +03 2026
+===== EXISTING CONTAINER PACKAGES =====
+package docker is not installed
+package docker-client is not installed
+package docker-client-latest is not installed
+package docker-common is not installed
+package docker-latest is not installed
+package docker-engine is not installed
+podman-6.1.4-1.el10_3.x86_64
+package runc is not installed
+package containerd.io is not installed
+===== DOCKER COMMAND =====
+Docker command not found
+===== ENABLED REPOSITORIES =====
+repo id                  repo name
+appstream                Rocky Linux 10 - AppStream
+baseos                   Rocky Linux 10 - BaseOS
+epel                     Extra Packages for Enterprise Linux 10 - x86_64
+extras                   Rocky Linux 10 - Extras
+tailscale-stable         Tailscale stable
+===== DOCKER REPOSITORY CONNECTIVITY =====
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0   803    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0
+HTTP/2 200 
+content-type: binary/octet-stream
+content-length: 803
+server: AmazonS3
+date: Wed, 25 Nov 2026 10:02:20 GMT
+last-modified: Wed, 25 Nov 2026 09:47:16 GMT
+etag: "8cf88ac69a2c9c72b7e25fea8398b694"
+x-cache: Hit from cloudfront
+via: 1.1 837a9cb01c9fb54dc5d8efe4a5a60532.cloudfront.net (CloudFront)
+x-amz-cf-pop: JED50-P6
+x-amz-cf-id: YnldWs7V-Mj2cG57OCQaptHHu2ACY55Pzpqmo1w2d3kX3EyYQmYMZA==
+age: 36398
+

@@ -1,0 +1,24 @@
+===== GRFICS CONTAINER STATUS =====
+NAME         IMAGE                          COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+EWS          fortiphyd/grfics-workstation   "/usr/local/bin/star…"   ews          13 minutes ago   Up 13 minutes (healthy)   5900/tcp, 0.0.0.0:6080->6080/tcp, [::]:6080->6080/tcp
+HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          13 minutes ago   Up 13 minutes (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+plc          fortiphyd/grfics-plc           "/workdir/start_open…"   plc          13 minutes ago   Up 13 minutes (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+router       fortiphyd/grfics-router        "/entrypoint.sh /usr…"   router       13 minutes ago   Up 13 minutes (healthy)   0.0.0.0:51820->51820/udp, [::]:51820->51820/udp
+simulation   fortiphyd/grfics-simulation    "/entrypoint.sh /usr…"   simulation   13 minutes ago   Up 13 minutes (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+===== CONTAINER HEALTH =====
+/simulation | Status=running | Health=healthy
+/plc | Status=running | Health=healthy
+/HMI | Status=running | Health=healthy
+/EWS | Status=running | Health=healthy
+/router | Status=running | Health=healthy
+===== DOCKER NETWORKS =====
+NETWORK ID     NAME                      DRIVER    SCOPE
+aed8431fb65b   bridge                    bridge    local
+44e97f00db34   grficsv3_a-grfics-admin   bridge    local
+a8012c43265b   grficsv3_b-ics-net        macvlan   local
+6aeaf6a5c8ce   grficsv3_c-dmz-net        macvlan   local
+4fcdf9564f3c   host                      host      local
+ecfeb4d70892   none                      null      local
+===== DISK SPACE =====
+Filesystem           Size  Used Avail Use% Mounted on
+/dev/mapper/rl-root   50G   18G   33G  36% /

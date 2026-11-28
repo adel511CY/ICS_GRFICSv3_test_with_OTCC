@@ -1,0 +1,16 @@
+===== REMOVAL VERIFICATION =====
+package podman is not installed
+package cockpit-podman is not installed
+package catatonit is not installed
+package conmon is not installed
+===== PODMAN COMMAND =====
+Podman command not found
+===== DOCKER STATUS =====
+Docker not installed yet
+===== DISK SPACE =====
+Filesystem           Size  Used Avail Use% Mounted on
+/dev/mapper/rl-root   50G  5.8G   45G  12% /
+===== SELINUX =====
+Enforcing
+===== FIREWALL =====
+active

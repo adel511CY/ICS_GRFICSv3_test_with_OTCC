@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.80 scan initiated Sat Nov 28 19:04:19 2026 as: nmap -sU -sV -&#45;version-light -T2 -n -Pn -&#45;reason -p 53,51820 -oA /tmp/T2-16_Router_UDP_Scan 192.168.95.200 -->
+<nmaprun scanner="nmap" args="nmap -sU -sV -&#45;version-light -T2 -n -Pn -&#45;reason -p 53,51820 -oA /tmp/T2-16_Router_UDP_Scan 192.168.95.200" start="1795892659" startstr="Sat Nov 28 19:04:19 2026" version="7.80" xmloutputversion="1.04">
+<scaninfo type="udp" protocol="udp" numservices="2" services="53,51820"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1795892660" endtime="1795892661"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.95.200" addrtype="ipv4"/>
+<address addr="32:92:A4:A0:79:17" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="open" reason="udp-response" reason_ttl="64"/><service name="domain" product="dnsmasq" version="2.90" method="probed" conf="10"><cpe>cpe:/a:thekelleys:dnsmasq:2.90</cpe></service></port>
+<port protocol="udp" portid="51820"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="unknown" method="table" conf="3"/></port>
+</ports>
+<times srtt="5533" rttvar="13375" to="400000"/>
+</host>
+<runstats><finished time="1795892661" timestr="Sat Nov 28 19:04:21 2026" elapsed="1.78" summary="Nmap done at Sat Nov 28 19:04:21 2026; 1 IP address (1 host up) scanned in 1.78 seconds" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

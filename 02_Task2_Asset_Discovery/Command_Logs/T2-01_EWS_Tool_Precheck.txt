@@ -1,0 +1,38 @@
+===== TASK 2.1 - EWS TOOL PRECHECK =====
+2026-11-27T20:06:55+03:00
+
+===== USER =====
+engineer
+uid=1000(engineer) gid=1000(engineer) groups=1000(engineer),27(sudo)
+
+===== OPERATING SYSTEM =====
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+
+===== NETWORK SCANNER =====
+NOT_INSTALLED
+
+===== PACKET CAPTURE =====
+NOT_INSTALLED
+
+===== PACKET ANALYSIS =====
+NOT_INSTALLED
+NOT_INSTALLED
+
+===== PORT CONNECTIVITY =====
+NOT_INSTALLED
+
+===== PACKAGE MANAGER =====
+/usr/bin/apt-get
+
+===== END PRECHECK =====

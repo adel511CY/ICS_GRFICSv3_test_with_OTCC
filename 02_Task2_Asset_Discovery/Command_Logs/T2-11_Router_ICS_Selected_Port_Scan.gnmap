@@ -1,0 +1,4 @@
+# Nmap 7.80 scan initiated Fri Nov 27 23:31:35 2026 as: nmap -sT -sV --version-light -T2 -n -Pn --reason --open -p 22,23,53,80,102,443,5000,502,8080,8443,20000,44818 -oA /tmp/T2-11_Router_ICS_Selected_Port_Scan 192.168.95.200
+Host: 192.168.95.200 ()	Status: Up
+Host: 192.168.95.200 ()	Ports: 53/open/tcp//domain//dnsmasq 2.90/, 5000/open/tcp//upnp?///	Ignored State: closed (10)
+# Nmap done at Fri Nov 27 23:32:07 2026 -- 1 IP address (1 host up) scanned in 32.43 seconds

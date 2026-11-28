@@ -1,0 +1,13 @@
+===== T2-02 ROUTER TCPDUMP PRECHECK =====
+2026-11-27T20:11:21+03:00
+
+===== ROUTER TCPDUMP =====
+/usr/bin/tcpdump
+tcpdump version 4.99.3
+libpcap version 1.10.3 (with TPACKET_V3)
+OpenSSL 3.0.22 25 Aug 2026
+
+===== ROUTER STATUS =====
+Status=running Health=healthy
+
+===== END =====
