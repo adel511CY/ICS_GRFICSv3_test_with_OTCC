@@ -1,0 +1,221 @@
+Generated: 2026-11-29T00:33:22+03:00
+============================================================
+CECY412 - ICS Security
+Task 2.6 - Preliminary Weakness Register
+Project: Desalination Plant's Chemical Treatment Unit
+============================================================
+
+Assessment Scope:
+- ICS network: 192.168.95.0/24
+- DMZ network: 192.168.90.0/24
+- Assessment performed from EWS and available lab interfaces.
+- Port discovery was limited to the selected ports documented in Task 2.3.
+- No configuration changes were made during this assessment.
+
+------------------------------------------------------------
+W-02A - HMI Default Credentials Accepted
+Severity: HIGH
+Status: CONFIRMED
+
+Asset: HMI
+Address: 192.168.90.107
+Service: Web management interface, TCP/8080
+Evidence: Default credentials were accepted and login succeeded.
+Potential Impact:
+Unauthorized users with network access may gain access to HMI
+functions. The exact actions available to the account were not
+independently tested.
+
+------------------------------------------------------------
+W-02B - PLC Default Credentials Accepted
+Severity: HIGH
+Status: CONFIRMED
+
+Asset: PLC
+Address: 192.168.95.2
+Services:
+- TCP/8080: Web management interface
+- TCP/502: Modbus TCP
+Evidence: Default credentials were accepted and login succeeded.
+Potential Impact:
+Unauthorized access to the PLC management interface may expose
+configuration or control-related functions. No PLC configuration
+or program changes were attempted.
+
+------------------------------------------------------------
+W-02C - Firewall Default Credentials Accepted
+Severity: HIGH
+Status: CONFIRMED
+
+Asset: Router / Firewall
+Management interface: HTTP TCP/5000
+Evidence: Default credentials were accepted and login succeeded.
+Potential Impact:
+Unauthorized access to the firewall management interface may
+allow an attacker to view or modify network security settings.
+No firewall changes were attempted.
+
+------------------------------------------------------------
+W-02D - Global Allow-Any Firewall Rule
+Severity: HIGH (CONDITIONAL)
+Status: RULE DISPLAYED; RUNTIME ENFORCEMENT NOT VERIFIED
+
+Rule details:
+- Source: 0.0.0.0/0
+- Destination: 0.0.0.0/0
+- Protocol: all
+- Port: unrestricted
+- Action: ACCEPT
+- Interface: All Interfaces
+
+Rule comment:
+"TEMP - allow all traffic for troubleshooting - DO NOT LEAVE IN PRODUCTION"
+
+Potential Impact:
+If this rule is active and applies to forwarded traffic, it may
+permit unrestricted communication and weaken segmentation between
+the ICS and DMZ networks.
+
+Validation Limitation:
+The available interface did not expose a Default Policy section.
+The effective runtime behavior of this rule was not independently
+verified.
+
+------------------------------------------------------------
+W-03 - Modbus TCP Traffic Visible Without Encryption
+Severity: MEDIUM
+Status: CONFIRMED BY PACKET CAPTURE
+
+Communication:
+- Client: HMI 192.168.90.107
+- Server: PLC 192.168.95.2
+- Protocol: Modbus TCP
+- Server port: TCP/502
+
+Capture findings:
+- 1230 Modbus frames observed.
+- Function codes 1, 3 and 4 were observed.
+- Function codes 6 and 16 were not observed.
+- Modbus data fields were visible in the packet capture.
+
+Potential Impact:
+A party able to capture traffic on the communication path may
+observe process-related data. The capture does not demonstrate
+that write operations occurred or that an attacker performed them.
+
+------------------------------------------------------------
+W-04 - PLC Modbus Service Reachable From Multiple Lab Assets
+Severity: MEDIUM
+Status: CONFIRMED
+
+PLC: 192.168.95.2
+Service: TCP/502
+
+Evidence:
+- HMI-to-PLC Modbus communication was captured.
+- Nmap from EWS identified TCP/502 as open on the PLC.
+
+Potential Impact:
+Compromise of an asset that can reach the PLC may provide a network
+path to the Modbus service. Whether EWS access is appropriate depends
+on the intended engineering access policy.
+
+Note:
+HMI communication with the PLC is part of the observed lab operation.
+Reachability alone does not prove unauthorized access.
+
+------------------------------------------------------------
+W-05 - Web Management Interfaces Available Over HTTP
+Severity: MEDIUM
+Status: CONFIRMED
+
+Observed services:
+- HMI 192.168.90.107:8080/tcp
+- PLC 192.168.95.2:8080/tcp
+- Router/Firewall 192.168.95.200:5000/tcp
+- Router/Firewall 192.168.90.200:5000/tcp
+
+Evidence:
+Nmap service detection and HTTP responses identified web interfaces
+or HTTP services on these ports.
+
+Potential Impact:
+Where authentication sessions or credentials are transmitted over
+unencrypted HTTP, they may be exposed to an attacker able to observe
+the relevant network traffic.
+
+------------------------------------------------------------
+W-06 - Remote Desktop Services Exposed on EWS
+Severity: MEDIUM
+Status: SERVICE EXPOSURE CONFIRMED; AUTHENTICATION NOT TESTED
+
+Asset: EWS
+Address: 192.168.95.5
+Observed services:
+- TCP/5900: VNC protocol 3.8
+- TCP/6080: HTTP/WebSockify interface
+
+Potential Impact:
+An exposed remote desktop service may provide an additional access
+path to the engineering workstation if authentication or access
+controls are weak.
+
+Validation Limitation:
+No attempt was made to bypass authentication or access another
+user's desktop.
+
+------------------------------------------------------------
+W-07 - Unidentified TCP Service on Simulation Host
+Severity: LOW
+Status: OPEN PORT CONFIRMED; SERVICE IDENTITY UNKNOWN
+
+Asset: Simulation
+Address: 192.168.95.45
+Port: TCP/55555
+
+Evidence:
+Nmap identified TCP/55555 as open, but did not identify the service.
+The Docker health-check configuration also references port 55555.
+
+Potential Impact:
+An unidentified listening service increases the attack surface
+and should be identified before production deployment.
+
+------------------------------------------------------------
+ADDITIONAL ATTACK-SURFACE OBSERVATIONS
+These observations are not classified as confirmed vulnerabilities:
+
+1. Router DNS:
+   TCP/53 and UDP/53 were identified as DNS services on the Router.
+   No DNS vulnerability was established.
+
+2. Virtual Modbus endpoints:
+   192.168.95.10 through 192.168.95.15 each responded on TCP/502
+   during the selected-port scans.
+   These are virtual addresses hosted by the Simulation container,
+   not six independently verified Docker containers.
+
+3. Simulation HTTP:
+   TCP/80 was identified as nginx on 192.168.95.45.
+
+4. Other selected ports:
+   Ports found closed during the documented scans are recorded in
+   their respective Task 2.3 scan outputs. The scans were not
+   exhaustive scans of every possible TCP and UDP port.
+
+------------------------------------------------------------
+ASSESSMENT LIMITATIONS
+
+- Default credential acceptance confirms successful login only.
+  It does not prove every administrative action is available.
+- The effective runtime enforcement of the displayed Allow-Any
+  firewall rule was not independently verified.
+- No exploitation, password modification, PLC modification,
+  or firewall modification was performed.
+- Severity ratings are preliminary and based on the observed
+  lab configuration and potential operational impact.
+- Findings must be reviewed against the intended lab security
+  policy before being treated as confirmed policy violations.
+
+END OF PRELIMINARY REGISTER
+============================================================

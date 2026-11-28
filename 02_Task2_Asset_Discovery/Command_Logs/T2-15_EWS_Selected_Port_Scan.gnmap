@@ -1,0 +1,4 @@
+# Nmap 7.80 scan initiated Sat Nov 28 18:33:40 2026 as: nmap -sT -sV --version-light -T2 -n -Pn --reason --open -p 21,22,23,53,80,102,139,443,445,502,3389,5900,6080,8080,8443,20000,44818 -oA /tmp/T2-15_EWS_Selected_Port_Scan 192.168.95.5
+Host: 192.168.95.5 ()	Status: Up
+Host: 192.168.95.5 ()	Ports: 5900/open/tcp//vnc//VNC (protocol 3.8)/, 6080/open/tcp//gue?///	Ignored State: closed (15)
+# Nmap done at Sat Nov 28 18:33:50 2026 -- 1 IP address (1 host up) scanned in 10.51 seconds

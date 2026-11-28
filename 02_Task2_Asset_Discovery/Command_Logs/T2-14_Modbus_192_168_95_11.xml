@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.80 scan initiated Sat Nov 28 15:42:35 2026 as: nmap -sT -sV -&#45;version-light -T2 -n -Pn -&#45;reason -&#45;open -p 102,502,20000,44818 -oA /tmp/T2-14_Modbus_192_168_95_11 192.168.95.11 -->
+<nmaprun scanner="nmap" args="nmap -sT -sV -&#45;version-light -T2 -n -Pn -&#45;reason -&#45;open -p 102,502,20000,44818 -oA /tmp/T2-14_Modbus_192_168_95_11 192.168.95.11" start="1795880555" startstr="Sat Nov 28 15:42:35 2026" version="7.80" xmloutputversion="1.04">
+<scaninfo type="connect" protocol="tcp" numservices="4" services="102,502,20000,44818"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1795880556" endtime="1795880583"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="192.168.95.11" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="3">
+<extrareasons reason="conn-refused" count="3"/>
+</extraports>
+<port protocol="tcp" portid="502"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="mbap" method="table" conf="3"/></port>
+</ports>
+<times srtt="642" rttvar="2192" to="400000"/>
+</host>
+<runstats><finished time="1795880583" timestr="Sat Nov 28 15:43:03 2026" elapsed="28.09" summary="Nmap done at Sat Nov 28 15:43:03 2026; 1 IP address (1 host up) scanned in 28.09 seconds" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

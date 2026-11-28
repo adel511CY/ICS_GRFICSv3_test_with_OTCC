@@ -1,0 +1,139 @@
+===== T2-14 MODBUS ENDPOINTS SEQUENTIAL SCAN =====
+2026-11-28T18:42:04+03:00
+
+===== EXECUTION CONTEXT =====
+engineer
+Nmap version 7.80 ( https://nmap.org )
+
+========================================
+SCANNING MODBUS ENDPOINT: 192.168.95.10
+========================================
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-28 15:42 UTC
+Nmap scan report for 192.168.95.10
+Host is up, received user-set (0.00053s latency).
+Not shown: 3 closed ports
+Reason: 3 conn-refused
+PORT    STATE SERVICE REASON  VERSION
+502/tcp open  mbap?   syn-ack
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 28.15 seconds
+
+===== COPYING RESULTS: 192.168.95.10 =====
+
+========================================
+SCANNING MODBUS ENDPOINT: 192.168.95.11
+========================================
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-28 15:42 UTC
+Nmap scan report for 192.168.95.11
+Host is up, received user-set (0.00064s latency).
+Not shown: 3 closed ports
+Reason: 3 conn-refused
+PORT    STATE SERVICE REASON  VERSION
+502/tcp open  mbap?   syn-ack
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 28.09 seconds
+
+===== COPYING RESULTS: 192.168.95.11 =====
+
+========================================
+SCANNING MODBUS ENDPOINT: 192.168.95.12
+========================================
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-28 15:43 UTC
+Nmap scan report for 192.168.95.12
+Host is up, received user-set (0.0013s latency).
+Not shown: 3 closed ports
+Reason: 3 conn-refused
+PORT    STATE SERVICE REASON  VERSION
+502/tcp open  mbap?   syn-ack
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 28.06 seconds
+
+===== COPYING RESULTS: 192.168.95.12 =====
+
+========================================
+SCANNING MODBUS ENDPOINT: 192.168.95.13
+========================================
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-28 15:43 UTC
+Nmap scan report for 192.168.95.13
+Host is up, received user-set (0.00076s latency).
+Not shown: 3 closed ports
+Reason: 3 conn-refused
+PORT    STATE SERVICE REASON  VERSION
+502/tcp open  mbap?   syn-ack
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 28.07 seconds
+
+===== COPYING RESULTS: 192.168.95.13 =====
+
+========================================
+SCANNING MODBUS ENDPOINT: 192.168.95.14
+========================================
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-28 15:44 UTC
+Nmap scan report for 192.168.95.14
+Host is up, received user-set (0.00082s latency).
+Not shown: 3 closed ports
+Reason: 3 conn-refused
+PORT    STATE SERVICE REASON  VERSION
+502/tcp open  mbap?   syn-ack
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 28.06 seconds
+
+===== COPYING RESULTS: 192.168.95.14 =====
+
+========================================
+SCANNING MODBUS ENDPOINT: 192.168.95.15
+========================================
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-28 15:44 UTC
+Nmap scan report for 192.168.95.15
+Host is up, received user-set (0.0031s latency).
+Not shown: 3 closed ports
+Reason: 3 conn-refused
+PORT    STATE SERVICE REASON  VERSION
+502/tcp open  mbap?   syn-ack
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 28.08 seconds
+
+===== COPYING RESULTS: 192.168.95.15 =====
+
+===== CONSOLIDATED SCAN SUMMARY =====
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_10.nmap:Nmap scan report for 192.168.95.10
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_10.nmap:502/tcp open  mbap?   syn-ack
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_11.nmap:Nmap scan report for 192.168.95.11
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_11.nmap:502/tcp open  mbap?   syn-ack
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_12.nmap:Nmap scan report for 192.168.95.12
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_12.nmap:502/tcp open  mbap?   syn-ack
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_13.nmap:Nmap scan report for 192.168.95.13
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_13.nmap:502/tcp open  mbap?   syn-ack
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_14.nmap:Nmap scan report for 192.168.95.14
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_14.nmap:502/tcp open  mbap?   syn-ack
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_15.nmap:Nmap scan report for 192.168.95.15
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_15.nmap:502/tcp open  mbap?   syn-ack
+
+===== SHA256 CHECKSUMS =====
+922f8980d9cf2effdcf5799dfa5723565b884d78c0e5f62ee7868c502e6cc17d  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_10.gnmap
+d13504cd7c11d42d195f5989ac9aba1da8d507b202dab359f12f59700f6e7e23  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_10.nmap
+438215ba30d1d41957d8510582b759d019193778e7da3ae7c59f89ba1c0b63cb  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_10.xml
+2c3fd1d84810f2cf344789e8a64afebac69745768ceb916472e32b1d8a8fa841  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_11.gnmap
+caf9c35bf56cc5e43a1ff5ffff522d9bd2a808de5bf7b2e6548796fd17ca9112  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_11.nmap
+6ae5ee38de9a067461207b5064beccf2c714d89578503ccd04a801e69ec5ac65  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_11.xml
+7ea55594e58ef2efdcd6de4ce97b18e2355c8df59205a54cec53a72dc035eeb2  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_12.gnmap
+bccf05460bb258c9621c60f9be908ee87451ba8c5e70a1af32e87bcc1f18ec68  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_12.nmap
+71678bdfe5b013bc9425799afb6095d41306a9d5160b6b0abb636616f0d8f250  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_12.xml
+d71fea5b8c847d5a5da984cdd60b7e79901af7c4ff794b62dfb27a5776436352  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_13.gnmap
+e6f6a4a64926489b376a2c6509f52187011a8b6e1d5f1ce53ea16061b983c1cb  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_13.nmap
+55c619938976031156c420f11b1c6c4413d2f66d9fa56792e30f22b6524b597d  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_13.xml
+fc70b839455db043b8d166f4eb69a577fecd0fbe9ab50769f599a8613002dbb1  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_14.gnmap
+c6445e62a27f48c83693364e5f0c2c0f86bdbfcd03eeaf1aef6b11a16a8e4843  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_14.nmap
+64abb2d20c3748d4befc377908473962bb2adf630fe5aa6782ce80f648bafbd2  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_14.xml
+e968b20fea2923d50eebade1ddc273be08506d583a1b7277d339a66e5cde98e1  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_15.gnmap
+317bd237702c6026627e6ae395ba8da8b0c61dcf8dc3aefcae7ba2e72a5d173f  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_15.nmap
+9624d5eea884e8e0280aa682cebacee08a7f9e2ef309fb17533aa18d83ff4961  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-14_Modbus_192_168_95_15.xml
+
+===== T2-14 COMPLETED =====
+2026-11-28T18:45:08+03:00

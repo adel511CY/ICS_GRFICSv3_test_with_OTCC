@@ -1,0 +1,39 @@
+===== T2-17 ROUTER UDP AND MAC RECONCILIATION =====
+2026-11-28T22:09:53+03:00
+
+===== 1. CURRENT ROUTER NETWORK IDENTITY =====
+/router
+Network=grficsv3_a-grfics-admin
+IP=172.18.0.2
+MAC=2a:2a:71:a6:fd:93
+
+Network=grficsv3_b-ics-net
+IP=192.168.95.200
+MAC=32:92:a4:a0:79:17
+
+Network=grficsv3_c-dmz-net
+IP=192.168.90.200
+MAC=ae:25:5f:ab:99:81
+
+PublishedPorts={"51820/udp":[{"HostIp":"0.0.0.0","HostPort":"51820"},{"HostIp":"::","HostPort":"51820"}]}
+
+===== 2. CURRENT ICS NETWORK IDENTITY =====
+plc IP=192.168.95.2/24 MAC=de:3a:a1:89:72:4d
+router IP=192.168.95.200/24 MAC=32:92:a4:a0:79:17
+EWS IP=192.168.95.5/24 MAC=fa:2d:73:34:71:b1
+simulation IP=192.168.95.45/24 MAC=16:05:1d:bc:70:7c
+
+
+===== 3. ROUTER UDP LISTENERS =====
+--- Interfaces ---
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if9         UP             172.18.0.2/16 
+eth1@if8         UP             192.168.95.200/24 192.168.95.1/24 
+eth2@if7         UP             192.168.90.200/24 192.168.90.1/24 
+--- UDP Listeners ---
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                         
+UNCONN 0      0            0.0.0.0:53         0.0.0.0:*    users:(("dnsmasq",pid=34,fd=4))
+UNCONN 0      0         127.0.0.11:42215      0.0.0.0:*                                   
+UNCONN 0      0               [::]:53            [::]:*    users:(("dnsmasq",pid=34,fd=6))
+
+===== END T2-17 =====

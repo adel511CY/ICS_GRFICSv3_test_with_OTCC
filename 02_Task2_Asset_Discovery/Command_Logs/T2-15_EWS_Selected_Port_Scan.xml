@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.80 scan initiated Sat Nov 28 18:33:40 2026 as: nmap -sT -sV -&#45;version-light -T2 -n -Pn -&#45;reason -&#45;open -p 21,22,23,53,80,102,139,443,445,502,3389,5900,6080,8080,8443,20000,44818 -oA /tmp/T2-15_EWS_Selected_Port_Scan 192.168.95.5 -->
+<nmaprun scanner="nmap" args="nmap -sT -sV -&#45;version-light -T2 -n -Pn -&#45;reason -&#45;open -p 21,22,23,53,80,102,139,443,445,502,3389,5900,6080,8080,8443,20000,44818 -oA /tmp/T2-15_EWS_Selected_Port_Scan 192.168.95.5" start="1795890820" startstr="Sat Nov 28 18:33:40 2026" version="7.80" xmloutputversion="1.04">
+<scaninfo type="connect" protocol="tcp" numservices="17" services="21-23,53,80,102,139,443,445,502,3389,5900,6080,8080,8443,20000,44818"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1795890820" endtime="1795890830"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="192.168.95.5" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="15">
+<extrareasons reason="conn-refused" count="15"/>
+</extraports>
+<port protocol="tcp" portid="5900"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="vnc" product="VNC" extrainfo="protocol 3.8" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="6080"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="gue" servicefp="SF-Port6080-TCP:V=7.80%I=2%D=11/28%Time=6B0B1E8E%P=x86_64-pc-linux-gnu%r(GetRequest,131,&quot;HTTP/1\.1\x20200\x20OK\r\nServer:\x20WebSockify\x20Python/3\.10\.12\r\nDate:\x20Sat,\x2028\x20Nov\x202026\x2018:33:50\x20GMT\r\nContent-type:\x20text/html\r\nContent-Length:\x20122\r\nLast-Modified:\x20Wed,\x2011\x20Nov\x202026\x2022:55:52\x20GMT\r\n\r\n&lt;!DOCTYPE\x20html&gt;\n&lt;html&gt;\n\x20\x20&lt;head&gt;\n\x20\x20\x20\x20&lt;meta\x20http-equiv=\&quot;refresh\&quot;\x20content=\&quot;0;\x20url=vnc\.html\?autoconnect=1\&quot;&gt;\n\x20\x20&lt;/head&gt;\n&lt;/html&gt;\n&quot;);" method="table" conf="3"/></port>
+</ports>
+<times srtt="639" rttvar="440" to="400000"/>
+</host>
+<runstats><finished time="1795890830" timestr="Sat Nov 28 18:33:50 2026" elapsed="10.51" summary="Nmap done at Sat Nov 28 18:33:50 2026; 1 IP address (1 host up) scanned in 10.51 seconds" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

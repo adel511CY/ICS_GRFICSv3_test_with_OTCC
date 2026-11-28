@@ -1,0 +1,35 @@
+T2-21 - Firewall Rules Baseline
+
+Finding ID: W-02D
+Finding: Global Allow-Any Firewall Rule
+Preliminary Severity: HIGH
+
+Evidence:
+- A rule is displayed under All Interfaces.
+- Source: 0.0.0.0/0
+- Destination: 0.0.0.0/0
+- Protocol: all
+- Port: unrestricted
+- Action: ACCEPT (Allow-Any)
+- No interface restriction is displayed.
+- LAN (eth1) and DMZ (eth2) rule tables are empty in the captured view.
+
+Rule comment:
+"TEMP - allow all traffic for troubleshooting - DO NOT LEAVE IN PRODUCTION"
+
+Potential Impact:
+If this rule is active, it may permit unrestricted traffic across the firewall,
+weakening network segmentation and potentially exposing ICS services.
+
+Validation Status:
+Displayed in the firewall configuration interface.
+Effective runtime enforcement has not yet been independently verified.
+
+No firewall configuration changes were made.
+
+Default Policy Check:
+- Inspected the available Firewall Configuration page.
+- No additional settings or Default Policy section were displayed below the rules.
+- Default Policy: Not exposed / Not verified.
+- No assumption is made about the implicit default action.
+- No configuration changes were made.

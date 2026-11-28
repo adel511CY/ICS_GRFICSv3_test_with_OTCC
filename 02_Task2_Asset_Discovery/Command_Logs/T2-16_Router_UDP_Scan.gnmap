@@ -1,0 +1,4 @@
+# Nmap 7.80 scan initiated Sat Nov 28 19:04:19 2026 as: nmap -sU -sV --version-light -T2 -n -Pn --reason -p 53,51820 -oA /tmp/T2-16_Router_UDP_Scan 192.168.95.200
+Host: 192.168.95.200 ()	Status: Up
+Host: 192.168.95.200 ()	Ports: 53/open/udp//domain//dnsmasq 2.90/, 51820/closed/udp//unknown///
+# Nmap done at Sat Nov 28 19:04:21 2026 -- 1 IP address (1 host up) scanned in 1.78 seconds

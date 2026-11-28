@@ -1,0 +1,39 @@
+===== T2-15 EWS SELECTED PORT SCAN =====
+2026-11-28T21:33:39+03:00
+
+===== EXECUTION CONTEXT =====
+User:
+engineer
+Nmap:
+Nmap version 7.80 ( https://nmap.org )
+
+===== EWS PORT SCAN =====
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-28 18:33 UTC
+Nmap scan report for 192.168.95.5
+Host is up, received user-set (0.00064s latency).
+Not shown: 15 closed ports
+Reason: 15 conn-refused
+PORT     STATE SERVICE REASON  VERSION
+5900/tcp open  vnc     syn-ack VNC (protocol 3.8)
+6080/tcp open  gue?    syn-ack
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port6080-TCP:V=7.80%I=2%D=11/28%Time=6B0B1E8E%P=x86_64-pc-linux-gnu%r(G
+SF:etRequest,131,"HTTP/1\.1\x20200\x20OK\r\nServer:\x20WebSockify\x20Pytho
+SF:n/3\.10\.12\r\nDate:\x20Sat,\x2028\x20Nov\x202026\x2018:33:50\x20GMT\r\
+SF:nContent-type:\x20text/html\r\nContent-Length:\x20122\r\nLast-Modified:
+SF:\x20Wed,\x2011\x20Nov\x202026\x2022:55:52\x20GMT\r\n\r\n<!DOCTYPE\x20ht
+SF:ml>\n<html>\n\x20\x20<head>\n\x20\x20\x20\x20<meta\x20http-equiv=\"refr
+SF:esh\"\x20content=\"0;\x20url=vnc\.html\?autoconnect=1\">\n\x20\x20</hea
+SF:d>\n</html>\n");
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 10.51 seconds
+
+===== COPY RESULTS TO PROJECT =====
+
+===== SHA256 CHECKSUMS =====
+dac59c7c9279e6fd37225d44323eed18d2c7deb0517abe1f6f92626cefb90d21  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-15_EWS_Selected_Port_Scan.gnmap
+de0c845b87eedc1c3734b38f5abd5cdc069da90e7388d59ee06a491332d65884  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-15_EWS_Selected_Port_Scan.nmap
+35f5645d3311db548adfb4bca224da541ae82ce1148d5578b361953d04fd245a  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-15_EWS_Selected_Port_Scan.xml
+
+===== END T2-15 =====

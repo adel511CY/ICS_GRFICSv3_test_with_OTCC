@@ -1,0 +1,33 @@
+===== T2-20 AUTHENTICATION BASELINE =====
+
+Date: 2026-11-28
+Assessment: Default Credential Verification
+
+1. HMI
+Address: localhost:6081
+Account: admin
+Result: ACCEPTED
+
+2. PLC - OpenPLC
+Address: localhost:8080
+Account: openplc
+Result: ACCEPTED
+
+3. Firewall / IDS
+Address: 172.18.0.2:5000
+Account: admin
+Result: ACCEPTED
+
+===== SECURITY FINDINGS =====
+
+W-02A: HMI default credentials remain active.
+W-02B: PLC default credentials remain active.
+W-02C: Firewall default credentials remain active.
+
+Preliminary Risk: HIGH
+
+No passwords were changed.
+No configuration changes were performed.
+Passwords are intentionally excluded from this evidence file.
+
+===== END =====

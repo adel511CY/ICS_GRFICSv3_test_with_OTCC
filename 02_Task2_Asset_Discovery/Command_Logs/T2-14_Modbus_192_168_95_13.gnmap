@@ -1,0 +1,4 @@
+# Nmap 7.80 scan initiated Sat Nov 28 15:43:36 2026 as: nmap -sT -sV --version-light -T2 -n -Pn --reason --open -p 102,502,20000,44818 -oA /tmp/T2-14_Modbus_192_168_95_13 192.168.95.13
+Host: 192.168.95.13 ()	Status: Up
+Host: 192.168.95.13 ()	Ports: 502/open/tcp//mbap?///	Ignored State: closed (3)
+# Nmap done at Sat Nov 28 15:44:04 2026 -- 1 IP address (1 host up) scanned in 28.07 seconds
