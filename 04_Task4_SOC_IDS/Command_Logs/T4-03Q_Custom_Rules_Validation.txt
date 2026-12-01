@@ -1,0 +1,18 @@
+===== T4-03Q CUSTOM RULES VALIDATION =====
+2026-12-02T01:12:00+03:00
+===== LOCAL RULES FILE TIME =====
+  File: /etc/suricata/rules/local.rules
+  Size: 526       	Blocks: 8          IO Block: 4096   regular file
+Device: 0,62	Inode: 268458487   Links: 1
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-01 22:07:49.891285944 +0000
+Modify: 2026-12-01 22:07:49.854331041 +0000
+Change: 2026-12-01 22:07:49.854331041 +0000
+ Birth: 2026-12-01 22:07:49.853282051 +0000
+===== RUNNING SURICATA PROCESS =====
+    PID                  STARTED COMMAND
+     35 Tue Dec  1 20:05:10 2026 /usr/bin/suricata -i eth2 -c /etc/suricata/suricata.yaml
+===== VALIDATE CUSTOM RULES ONLY =====
+i: suricata: This is Suricata version 7.0.10 RELEASE running in SYSTEM mode
+W: runmodes: eve module 'ikev2' has been replaced by 'ike'
+i: suricata: Configuration provided was successfully loaded. Exiting.

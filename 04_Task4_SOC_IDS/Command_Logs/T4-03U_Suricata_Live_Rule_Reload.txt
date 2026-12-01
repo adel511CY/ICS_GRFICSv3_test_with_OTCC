@@ -1,0 +1,10 @@
+===== T4-03U SURICATA LIVE RULE RELOAD =====
+2026-12-02T01:38:45+03:00
+===== RULE COUNTS BEFORE RELOAD =====
+{"message": [{"id": 0, "rules_loaded": 409, "rules_failed": 33, "rules_skipped": 0}], "return": "OK"}
+===== RELOAD RULES =====
+{"message": "done", "return": "OK"}
+===== RULE COUNTS AFTER RELOAD =====
+{"message": [{"id": 0, "rules_loaded": 409, "rules_failed": 33, "rules_skipped": 0}], "return": "OK"}
+===== LAST RELOAD TIME =====
+{"message": [{"id": 0, "last_reload": "2026-12-01T22:38:46.179920+0000"}], "return": "OK"}

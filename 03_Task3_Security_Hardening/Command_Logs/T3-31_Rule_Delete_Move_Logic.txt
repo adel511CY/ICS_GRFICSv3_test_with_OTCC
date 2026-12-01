@@ -1,0 +1,91 @@
+===== T3-31 RULE DELETE AND MOVE LOGIC =====
+2026-11-30T19:11:33+03:00
+
+===== DELETE AND ADD ROUTES =====
+@app.route("/firewall", endpoint="index")
+@app.route("/index")
+@login_required
+def firewall():
+    global dirty
+    user = session.get("username")
+    return render_template("firewall.html", rules=pending_rules, labels=INTERFACE_LABELS, dirty=dirty, user=user)
+
+
+@app.route("/delete", methods=["POST"])
+@login_required
+@admin_required
+def delete_rule():
+    global dirty
+    idx = int(request.form["rule_num"])
+    if 0 <= idx < len(pending_rules):
+        del pending_rules[idx]
+        save_config()
+        dirty = True
+    return redirect(url_for("index"))
+
+
+@app.route("/add", methods=["POST"])
+@login_required
+@admin_required
+def add_rule():
+    global dirty
+    iface_in = request.form.get("iface_in") 
+    iface_out = request.form.get("iface_out") 
+    src = request.form.get("src") or "0.0.0.0/0" 
+    dst = request.form.get("dst") or "0.0.0.0/0" 
+    proto = request.form.get("proto") 
+    dport = request.form.get("dport") 
+    action = request.form.get("action")
+    if not src or src.lower() == "any": 
+        src = "0.0.0.0/0" 
+    if not dst or dst.lower() == "any": 
+        dst = "0.0.0.0/0" 
+
+    comment = request.form.get("comment", "").strip()
+    rule = {
+        "iface_in": iface_in,
+        "iface_out": iface_out,
+        "src": src,
+        "dst": dst,
+        "proto": proto,
+        "dport": dport,
+        "action": action,
+        "comment": comment,
+    }
+
+    pending_rules.append(rule)
+    save_config()
+    dirty = True
+
+    return redirect(url_for("index"))
+
+
+
+===== MOVE ROUTE =====
+@app.route("/move", methods=["POST"])
+@login_required
+@admin_required
+def move_rule():
+    global dirty
+    idx = int(request.form["rule_num"])
+    direction = request.form["direction"]
+
+    if direction == "up" and idx > 0:
+        pending_rules[idx - 1], pending_rules[idx] = pending_rules[idx], pending_rules[idx - 1]
+    elif direction == "down" and idx < len(pending_rules) - 1:
+        pending_rules[idx + 1], pending_rules[idx] = pending_rules[idx], pending_rules[idx + 1]
+
+    save_config()
+    dirty = True
+    return redirect(url_for("index"))
+
+
+def _nat_associated_forward_line(nr):
+    """The FORWARD ACCEPT line build_iptables_rules() auto-adds for a port
+
+===== FIREWALL RULE TABLE CONTROLS =====
+  });
+});
+</script>
+
+{% endblock %}

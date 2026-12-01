@@ -1,0 +1,27 @@
+===== T3-46B UNAUTHORIZED SOURCE TEST =====
+2026-11-30T23:03:19+03:00
+===== SOURCE AND DESTINATION =====
+Source: Simulation 192.168.95.45
+Destination: HMI 192.168.90.107 TCP/8080
+===== FIREWALL COUNTERS BEFORE TEST =====
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1     9650  612K ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3        1    60 ACCEPT     6    --  *      *       192.168.90.107       192.168.95.2         tcp dpt:502
+4        2   120 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.107       tcp dpt:8080
+5        8   480 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+6        0     0 ACCEPT     0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+7        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+===== SIMULATION TO HMI TEST =====
+RESULT: CONNECTION TIMED OUT - CONSISTENT WITH FIREWALL DROP
+===== FIREWALL COUNTERS AFTER TEST =====
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1     9668  614K ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3        1    60 ACCEPT     6    --  *      *       192.168.90.107       192.168.95.2         tcp dpt:502
+4        2   120 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.107       tcp dpt:8080
+5       13   780 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+6        0     0 ACCEPT     0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+7        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           

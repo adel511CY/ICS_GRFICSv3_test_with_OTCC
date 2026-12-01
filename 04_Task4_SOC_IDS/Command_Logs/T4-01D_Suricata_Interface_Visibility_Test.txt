@@ -1,0 +1,20 @@
+===== T4-01D SURICATA INTERFACE VISIBILITY TEST =====
+2026-12-01T17:19:19+03:00
+===== CAPTURE MODBUS TRAFFIC ON ETH2 =====
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on eth2, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+10 packets captured
+18 packets received by filter
+0 packets dropped by kernel
+2026-12-01 14:19:21.003568 IP 192.168.90.107.50118 > 192.168.95.2.502: Flags [P.], seq 2953284282:2953284294, ack 4181696172, win 502, options [nop,nop,TS val 448215292 ecr 1461734619], length 12
+2026-12-01 14:19:21.004071 IP 192.168.95.2.502 > 192.168.90.107.50118: Flags [P.], seq 1:16, ack 12, win 509, options [nop,nop,TS val 1461736545 ecr 448215292], length 15
+2026-12-01 14:19:21.004165 IP 192.168.90.107.50118 > 192.168.95.2.502: Flags [.], ack 16, win 502, options [nop,nop,TS val 448215293 ecr 1461736545], length 0
+2026-12-01 14:19:21.020847 IP 192.168.90.107.50118 > 192.168.95.2.502: Flags [P.], seq 12:24, ack 16, win 502, options [nop,nop,TS val 448215310 ecr 1461736545], length 12
+2026-12-01 14:19:21.021152 IP 192.168.95.2.502 > 192.168.90.107.50118: Flags [P.], seq 16:51, ack 24, win 509, options [nop,nop,TS val 1461736562 ecr 448215310], length 35
+2026-12-01 14:19:21.061835 IP 192.168.90.107.50118 > 192.168.95.2.502: Flags [.], ack 51, win 502, options [nop,nop,TS val 448215351 ecr 1461736562], length 0
+2026-12-01 14:19:21.071487 IP 192.168.90.107.50118 > 192.168.95.2.502: Flags [P.], seq 24:36, ack 51, win 502, options [nop,nop,TS val 448215360 ecr 1461736562], length 12
+2026-12-01 14:19:21.072247 IP 192.168.95.2.502 > 192.168.90.107.50118: Flags [P.], seq 51:68, ack 36, win 509, options [nop,nop,TS val 1461736613 ecr 448215360], length 17
+2026-12-01 14:19:21.072370 IP 192.168.90.107.50118 > 192.168.95.2.502: Flags [.], ack 68, win 502, options [nop,nop,TS val 448215361 ecr 1461736613], length 0
+2026-12-01 14:19:23.002055 IP 192.168.90.107.50118 > 192.168.95.2.502: Flags [P.], seq 36:48, ack 68, win 502, options [nop,nop,TS val 448217291 ecr 1461736613], length 12
+===== CAPTURE EXIT CODE =====
+Exit code: 0

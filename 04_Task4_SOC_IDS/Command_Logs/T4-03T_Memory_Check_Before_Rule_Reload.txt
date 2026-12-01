@@ -1,0 +1,9 @@
+===== T4-03T MEMORY CHECK BEFORE IDS RULE RELOAD =====
+2026-12-02T01:37:42+03:00
+===== HOST MEMORY =====
+               total        used        free      shared  buff/cache   available
+Mem:            10Gi       3.4Gi       4.1Gi        39Mi       3.1Gi       7.0Gi
+Swap:          3.9Gi          0B       3.9Gi
+===== ROUTER CONTAINER MEMORY =====
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+cdebdd016ee2   router    3.02%     189.8MiB / 10.37GiB   1.79%     3.05MB / 3.25MB   478MB / 41.8MB   15

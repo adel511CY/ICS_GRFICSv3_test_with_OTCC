@@ -1,0 +1,21 @@
+===== T4-03R SURICATA LIVE RELOAD CHECK =====
+2026-12-02T01:20:32+03:00
+===== SURICATA PROCESS PARENT =====
+    PID    PPID                  STARTED COMMAND
+      1       0 Tue Dec  1 20:05:02 2026 /usr/bin/python3 /usr/bin/supervisord -c /etc/supervisor/supervisord.conf
+     35       1 Tue Dec  1 20:05:10 2026 /usr/bin/suricata -i eth2 -c /etc/suricata/suricata.yaml
+===== UNIX COMMAND CONFIGURATION =====
+1090-# to activate the feature. In auto mode, the feature will only be
+1091-# activated in live capture mode. You can use the filename variable to set
+1092-# the file name of the socket.
+1093:unix-command:
+1094-  enabled: yes
+1095-  filename: /var/run/suricata-command.socket
+1096-
+1097-# Magic file. The extension .mgc is added to the value here.
+1098-#magic-file: /usr/share/file/magic
+1099-#magic-file: 
+1100-
+1101-# GeoIP2 database file. Specify path and filename of GeoIP2 database
+===== SURICATA SOCKETS =====
+/run/suricata-command.socket

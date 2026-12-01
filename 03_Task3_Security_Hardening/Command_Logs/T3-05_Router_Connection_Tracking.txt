@@ -1,0 +1,16 @@
+===== T3-05 ROUTER CONNECTION TRACKING =====
+2026-11-29T18:48:25+03:00
+
+===== CONNTRACK TOOL =====
+conntrack command not installed
+Reading /proc/net/nf_conntrack
+ipv4     2 tcp      6 431999 ESTABLISHED src=192.168.90.107 dst=192.168.95.2 sport=51958 dport=502 src=192.168.95.2 dst=192.168.90.107 sport=502 dport=51958 [ASSURED] mark=0 secctx=system_u:object_r:unlabeled_t:s0 zone=0 use=2
+
+===== CURRENT FORWARD COUNTERS =====
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1     8932  567K ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3        1    60 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+4        0     0 ACCEPT     0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+5        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           

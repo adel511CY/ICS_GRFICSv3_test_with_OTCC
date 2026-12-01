@@ -1,0 +1,166 @@
+===== T3-32 FIREWALL ORDER AND NAT REVIEW =====
+2026-11-30T19:14:43+03:00
+
+===== FIREWALL TEMPLATE CONTROLS =====
+224 /opt/fwui/templates/firewall.html
+   100	{# Rules with no interface restriction — shown first as they affect all traffic #}
+   101	{% set unbound = rules | selectattr("iface_in", "equalto", "") | list %}
+   102	{% if unbound %}
+   103	<h4 class="mt-4 text-danger">All Interfaces <small class="fs-6 fw-normal text-muted">(no interface restriction)</small></h4>
+   104	<table class="table table-bordered table-sm align-middle">
+   105	  <thead class="table-danger">
+   106	    <tr><th>#</th><th>Src Address</th><th>Dst Address</th><th>Proto</th><th>Port</th><th>Action</th><th>Comment</th><th></th></tr>
+   107	  </thead>
+   108	  <tbody>
+   109	  {% for r in unbound %}
+   110	    {% set rule_idx = rules.index(r) %}
+   111	    {% set ns.row = ns.row + 1 %}
+   112	    <tr class="{{ 'table-warning' if r.action == 'ACCEPT' and r.src == '0.0.0.0/0' and r.dst == '0.0.0.0/0' else '' }}">
+   113	      <td>{{ ns.row }}</td>
+   114	      <td>{{ r.src }}</td>
+   115	      <td>{{ r.dst }}</td>
+   116	      <td>{{ r.proto }}</td>
+   117	      <td>{{ r.dport or '—' }}</td>
+   118	      <td>
+   119	        <span class="badge bg-{{ 'success' if r.action=='ACCEPT' else 'danger' }}">{{ r.action }}</span>
+   120	        {% if r.action == 'ACCEPT' and r.src == '0.0.0.0/0' and r.dst == '0.0.0.0/0' %}
+   121	          <span class="badge bg-warning text-dark ms-1" title="This rule allows all traffic — verify it is intentional">⚠ Allow-Any</span>
+   122	        {% endif %}
+   123	      </td>
+   124	      <td class="text-muted fst-italic small">{{ r.comment or '' }}</td>
+   125	      <td class="text-center">
+   126	        <div class="btn-group">
+   127	          <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+   128	          <ul class="dropdown-menu">
+   129	            <li>
+   130	              <form action="/move" method="POST">
+   131	                <input type="hidden" name="direction" value="up">
+   132	                <input type="hidden" name="rule_num" value="{{ rule_idx }}">
+   133	                <button type="submit" class="dropdown-item">⬆️ Move Up</button>
+   134	              </form>
+   135	            </li>
+   136	            <li>
+   137	              <form action="/move" method="POST">
+   138	                <input type="hidden" name="direction" value="down">
+   139	                <input type="hidden" name="rule_num" value="{{ rule_idx }}">
+   140	                <button type="submit" class="dropdown-item">⬇️ Move Down</button>
+   141	              </form>
+   142	            </li>
+   143	            <li><hr class="dropdown-divider"></li>
+   144	            <li>
+   145	              <form action="/delete" method="POST">
+   146	                <input type="hidden" name="rule_num" value="{{ rule_idx }}">
+   147	                <button type="submit" class="dropdown-item text-danger">🗑️ Delete</button>
+   148	              </form>
+   149	            </li>
+   150	          </ul>
+   151	        </div>
+   152	      </td>
+   153	    </tr>
+   154	  {% endfor %}
+   155	  </tbody>
+   156	</table>
+   157	{% endif %}
+   158	
+   159	{% for iface, label in labels.items() if label != 'Admin' %}
+   160	  <h4 class="mt-4">{{ label }} ({{ iface }})</h4>
+   161	  <table class="table table-bordered table-sm align-middle">
+   162	    <thead class="table-light">
+   163	      <tr><th>#</th><th>Src Address</th><th>Dst Address</th><th>Proto</th><th>Port</th><th>Action</th><th>Comment</th><th></th></tr>
+   164	    </thead>
+   165	    <tbody>
+   166	    {% for r in rules if r.iface_in == iface %}
+   167	      {% set rule_idx = rules.index(r) %}
+   168	      {% set ns.row = ns.row + 1 %}
+   169	      <tr>
+   170	        <td>{{ ns.row }}</td>
+   171	        <td>{{ r.src }}</td>
+   172	        <td>{{ r.dst }}</td>
+   173	        <td>{{ r.proto }}</td>
+   174	        <td>{{ r.dport or '—' }}</td>
+   175	        <td><span class="badge bg-{{ 'success' if r.action=='ACCEPT' else 'danger' }}">{{ r.action }}</span></td>
+   176	        <td class="text-muted fst-italic small">{{ r.comment or '' }}</td>
+   177	        <td class="text-center">
+   178	          <div class="btn-group">
+   179	            <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+   180	            <ul class="dropdown-menu">
+   181	              <li>
+   182	                <form action="/move" method="POST">
+   183	                  <input type="hidden" name="direction" value="up">
+   184	                  <input type="hidden" name="rule_num" value="{{ rule_idx }}">
+   185	                  <button type="submit" class="dropdown-item">⬆️ Move Up</button>
+   186	                </form>
+   187	              </li>
+   188	              <li>
+   189	                <form action="/move" method="POST">
+   190	                  <input type="hidden" name="direction" value="down">
+   191	                  <input type="hidden" name="rule_num" value="{{ rule_idx }}">
+   192	                  <button type="submit" class="dropdown-item">⬇️ Move Down</button>
+   193	                </form>
+   194	              </li>
+   195	              <li><hr class="dropdown-divider"></li>
+   196	              <li>
+   197	                <form action="/delete" method="POST">
+   198	                  <input type="hidden" name="rule_num" value="{{ rule_idx }}">
+   199	                  <button type="submit" class="dropdown-item text-danger">🗑️ Delete</button>
+   200	                </form>
+   201	              </li>
+   202	            </ul>
+   203	          </div>
+   204	        </td>
+   205	      </tr>
+   206	    {% endfor %}
+   207	    </tbody>
+   208	  </table>
+   209	{% endfor %}
+   210	  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addRuleModal">
+   211	    ➕ Add Rule
+   212	  </button>
+   213	
+   214	    <hr>
+   215	
+   216	<script>
+   217	document.querySelectorAll('form[action="/delete"]').forEach(form => {
+   218	  form.addEventListener('submit', e => {
+   219	    if (!confirm('Delete this rule?')) e.preventDefault();
+   220	  });
+
+===== NAT CONFIGURATION SUMMARY =====
+Top-level keys: ['ids_monitor', 'nat_rules', 'rules', 'users', 'zone_iface_overrides', 'zones']
+
+User firewall rules: 3
+0 {'src': '0.0.0.0/0', 'dst': '0.0.0.0/0', 'proto': 'all', 'dport': '', 'action': 'ACCEPT', 'iface_in': '', 'iface_out': ''}
+1 {'src': '192.168.90.107', 'dst': '192.168.95.2', 'proto': 'tcp', 'dport': '502', 'action': 'ACCEPT', 'iface_in': '', 'iface_out': None}
+2 {'src': '192.168.95.5', 'dst': '192.168.90.107', 'proto': 'tcp', 'dport': '8080', 'action': 'ACCEPT', 'iface_in': '', 'iface_out': None}
+
+NAT rules: 0
+
+===== CURRENT ROUTER NAT TABLE =====
+Chain PREROUTING (policy ACCEPT 48 packets, 3118 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 6 packets, 385 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        4   240 DOCKER_OUTPUT  0    --  *      *       0.0.0.0/0            127.0.0.11          
+
+Chain POSTROUTING (policy ACCEPT 11 packets, 685 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 RETURN     0    --  *      *       192.168.95.0/24      192.168.95.0/24     
+2        0     0 RETURN     0    --  *      *       192.168.95.0/24      192.168.90.0/24     
+3        0     0 MASQUERADE  0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+4        1    60 RETURN     0    --  *      *       192.168.90.0/24      192.168.95.0/24     
+5        0     0 RETURN     0    --  *      *       192.168.90.0/24      192.168.90.0/24     
+6        0     0 MASQUERADE  0    --  *      *       192.168.90.0/24      0.0.0.0/0           
+
+Chain DOCKER_OUTPUT (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DNAT       6    --  *      *       0.0.0.0/0            127.0.0.11           tcp dpt:53 to:127.0.0.11:43267
+2        4   240 DNAT       17   --  *      *       0.0.0.0/0            127.0.0.11           udp dpt:53 to:127.0.0.11:38807
+
+Chain DOCKER_POSTROUTING (0 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 SNAT       6    --  *      *       127.0.0.11           0.0.0.0/0            tcp spt:43267 to::53
+2        0     0 SNAT       17   --  *      *       127.0.0.11           0.0.0.0/0            udp spt:38807 to::53

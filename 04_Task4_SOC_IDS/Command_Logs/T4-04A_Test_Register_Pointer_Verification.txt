@@ -1,0 +1,19 @@
+===== T4-04A TEST REGISTER POINTER VERIFICATION =====
+2026-12-02T01:43:58+03:00
+===== GENERATED PROGRAM REFERENCES =====
+/workdir/webserver/core/POUS.c-296-  __INIT_LOCATED(INT,__MW29,data__->HMI_PRODUCT_FLOW,retain)
+/workdir/webserver/core/POUS.c-297-  __INIT_LOCATED_VALUE(data__->HMI_PRODUCT_FLOW,0)
+/workdir/webserver/core/POUS.c-298-  __INIT_VAR(data__->TEST_REAL,0,retain)
+/workdir/webserver/core/POUS.c:299:  __INIT_LOCATED(UINT,__MW30,data__->TEST_INT,retain)
+/workdir/webserver/core/POUS.c:300:  __INIT_LOCATED_VALUE(data__->TEST_INT,0)
+/workdir/webserver/core/POUS.c-301-  __INIT_LOCATED(BOOL,__QX5_0,data__->RUN_BIT,retain)
+/workdir/webserver/core/POUS.c-302-  __INIT_LOCATED_VALUE(data__->RUN_BIT,__BOOL_LITERAL(TRUE))
+/workdir/webserver/core/POUS.c-303-  __INIT_LOCATED(BOOL,__QX0_0,data__->MANUAL_MODE,retain)
+--
+/workdir/webserver/core/POUS.h-80-  __DECLARE_LOCATED(INT,HMI_PRODUCT_VALVE)
+/workdir/webserver/core/POUS.h-81-  __DECLARE_LOCATED(INT,HMI_PRODUCT_FLOW)
+/workdir/webserver/core/POUS.h-82-  __DECLARE_VAR(REAL,TEST_REAL)
+/workdir/webserver/core/POUS.h:83:  __DECLARE_LOCATED(UINT,TEST_INT)
+/workdir/webserver/core/POUS.h-84-  __DECLARE_LOCATED(BOOL,RUN_BIT)
+/workdir/webserver/core/POUS.h-85-  __DECLARE_LOCATED(BOOL,MANUAL_MODE)
+/workdir/webserver/core/POUS.h-86-  __DECLARE_LOCATED(UINT,F1_MANUAL_SP)

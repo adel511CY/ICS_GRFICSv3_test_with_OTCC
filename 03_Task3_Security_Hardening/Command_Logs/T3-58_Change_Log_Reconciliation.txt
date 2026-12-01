@@ -1,0 +1,7 @@
+RESULT: CHANGE LOG RECONCILED
+Rows including header: 7
+Columns per row: [6]
+Backup SHA256: b4a710cfca51c9f2fa0125f11e372d7266af4d3cf4014b48ddb24ba840e63287
+Updated CSV SHA256: 4109a477553f58aa949d8786f5b4b2213a1728f5078bfb73db9093262f6e048d
+Backup retained: True
+New passwords stored: NO

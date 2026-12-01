@@ -1,0 +1,7 @@
+===== T4-04C HMI MODBUS CLIENT AVAILABILITY =====
+2026-12-02T01:45:29+03:00
+===== PYTHON =====
+/usr/bin/python3
+Python 3.10.12
+===== NETWORK TOOLS =====
+/usr/bin/socat

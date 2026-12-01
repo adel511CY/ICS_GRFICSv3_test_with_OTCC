@@ -1,0 +1,30 @@
+===== T4-03E PLC PROGRAM IDENTIFICATION =====
+2026-12-01T19:17:54+03:00
+===== PROGRAM FILES AND HASHES =====
+total 56K
+-rw-r--r--. 1 root root 7.4K 2026-11-11 22:55 326339.st
+-rw-r--r--. 1 root root 7.7K 2026-11-11 22:55 326339.st.dbg
+-rw-r--r--. 1 root root 6.4K 2026-11-11 22:55 655326.st
+-rw-r--r--. 1 root root 6.5K 2026-11-11 22:55 655326.st.dbg
+-rw-r--r--. 1 root root 6.8K 2026-11-11 22:55 690525.st
+-rw-r--r--. 1 root root 7.1K 2026-11-11 22:55 690525.st.dbg
+-rw-r--r--. 1 root root  270 2026-11-11 22:55 blank_program.st
+-rw-r--r--. 1 root root 1.7K 2026-11-11 22:55 blank_program.st.dbg
+-rw-r--r--. 1 root root    0 2026-11-11 22:55 st_files
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /workdir/webserver/st_files/326339.st
+c4716d251b0a5c12f2e7cbfecef3c9480d91c137a8bfc6496a7cc4b0ca105f1b  /workdir/webserver/st_files/655326.st
+330bb657fe60c384023d733cb6972fa1568518d3c0a034bdaaa4247eed28b4f4  /workdir/webserver/st_files/690525.st
+02dda05c3b9180519ae6dc8070bbdaf0b503bdfe6295597001a55a2ad3be1971  /workdir/webserver/st_files/blank_program.st
+===== CONTROL VARIABLE REFERENCES =====
+/workdir/webserver/st_files/326339.st:109:PROGRAM main1
+/workdir/webserver/st_files/326339.st:235:END_PROGRAM
+/workdir/webserver/st_files/326339.st:286:    PROGRAM instance0 WITH task0 : main1;
+/workdir/webserver/st_files/655326.st:84:PROGRAM main1
+/workdir/webserver/st_files/655326.st:182:END_PROGRAM
+/workdir/webserver/st_files/655326.st:244:    PROGRAM instance0 WITH task0 : main1;
+/workdir/webserver/st_files/690525.st:109:PROGRAM main1
+/workdir/webserver/st_files/690525.st:215:END_PROGRAM
+/workdir/webserver/st_files/690525.st:266:    PROGRAM instance0 WITH task0 : main1;
+/workdir/webserver/st_files/blank_program.st:1:PROGRAM prog0
+/workdir/webserver/st_files/blank_program.st:8:END_PROGRAM
+/workdir/webserver/st_files/blank_program.st:15:    PROGRAM Inst0 WITH Main : prog0;

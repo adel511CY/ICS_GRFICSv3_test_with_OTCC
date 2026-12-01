@@ -1,0 +1,14 @@
+===== T4-01H MODBUS RULE FILE ISOLATED VALIDATION =====
+2026-12-01T17:35:37+03:00
+
+===== FILE: modbus-events.rules =====
+EXIT_CODE: 0
+i: suricata: Configuration provided was successfully loaded. Exiting.
+
+===== FILE: grfics_modbus.rules =====
+EXIT_CODE: 0
+i: suricata: Configuration provided was successfully loaded. Exiting.
+
+===== FILE: grfics_cyber_injects.rules =====
+EXIT_CODE: 0
+i: suricata: Configuration provided was successfully loaded. Exiting.

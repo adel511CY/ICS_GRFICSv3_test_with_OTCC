@@ -1,0 +1,14 @@
+===== T4-02B NORMAL BASELINE FALSE POSITIVE TEST =====
+2026-12-01T18:24:46+03:00
+===== VERIFY BASELINE PCAP =====
+===== COPY TEST INPUTS =====
+===== RUN OFFLINE SURICATA TEST =====
+i: suricata: This is Suricata version 7.0.10 RELEASE running in USER mode
+W: runmodes: eve module 'ikev2' has been replaced by 'ike'
+i: threads: Threads created -> RX: 1 W: 4 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: pcap: read 1 file, 1844 packets, 142819 bytes
+SURICATA EXIT CODE: 0
+===== CUSTOM RULE ALERT RESULTS =====
+===== ALERT EVENT COUNT =====
+0

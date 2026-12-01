@@ -1,0 +1,13 @@
+===== T3-60A PLC ACTIVE SERVICE VERIFICATION =====
+2026-12-01T00:54:55+03:00
+Starting Nmap 7.80 ( https://nmap.org ) at 2026-11-30 21:54 UTC
+Nmap scan report for 192.168.95.2
+Host is up, received user-set (0.0022s latency).
+
+PORT      STATE  SERVICE      REASON
+102/tcp   closed iso-tsap     conn-refused
+502/tcp   open   mbap         syn-ack
+20000/tcp closed dnp          conn-refused
+44818/tcp closed EtherNetIP-2 conn-refused
+
+Nmap done: 1 IP address (1 host up) scanned in 0.06 seconds

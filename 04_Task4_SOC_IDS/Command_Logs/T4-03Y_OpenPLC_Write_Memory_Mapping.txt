@@ -1,0 +1,162 @@
+===== T4-03Y OPENPLC WRITE MEMORY MAPPING =====
+2026-12-02T01:42:11+03:00
+/workdir/webserver/core/dnp3.cpp-29-#include "ladder.h"
+/workdir/webserver/core/dnp3.cpp-30-
+/workdir/webserver/core/dnp3.cpp-31-//some modbus defines
+/workdir/webserver/core/dnp3.cpp-32-#define MAX_DISCRETE_INPUT      8192
+/workdir/webserver/core/dnp3.cpp-33-#define MAX_COILS               8192
+/workdir/webserver/core/dnp3.cpp-34-#define MAX_HOLD_REGS 			8192
+/workdir/webserver/core/dnp3.cpp-35-#define MAX_INP_REGS			1024
+/workdir/webserver/core/dnp3.cpp-36-
+/workdir/webserver/core/dnp3.cpp:37:#define MIN_16B_RANGE			1024
+/workdir/webserver/core/dnp3.cpp-38-#define MAX_16B_RANGE			2047
+/workdir/webserver/core/dnp3.cpp-39-#define MIN_32B_RANGE			2048
+/workdir/webserver/core/dnp3.cpp-40-#define MAX_32B_RANGE			4095
+/workdir/webserver/core/dnp3.cpp-41-#define MIN_64B_RANGE			4096
+/workdir/webserver/core/dnp3.cpp-42-#define MAX_64B_RANGE			8191
+/workdir/webserver/core/dnp3.cpp-43-
+/workdir/webserver/core/dnp3.cpp-44-#define OPLC_CYCLE              50000000
+/workdir/webserver/core/dnp3.cpp-45-
+--
+/workdir/webserver/core/dnp3.cpp-120-    virtual CommandStatus Select(const AnalogOutputInt16& command, uint16_t index) {
+/workdir/webserver/core/dnp3.cpp-121-        index = index + offset_ao;
+/workdir/webserver/core/dnp3.cpp-122-        return CommandStatus::SUCCESS;
+/workdir/webserver/core/dnp3.cpp-123-    }
+/workdir/webserver/core/dnp3.cpp-124-    virtual CommandStatus Operate(const AnalogOutputInt16& command, uint16_t index, OperateType opType) {
+/workdir/webserver/core/dnp3.cpp-125-        index = index + offset_ao;
+/workdir/webserver/core/dnp3.cpp-126-        auto ao_val = command.value;
+/workdir/webserver/core/dnp3.cpp-127-        pthread_mutex_lock(&bufferLock);
+/workdir/webserver/core/dnp3.cpp:128:        if(index < MIN_16B_RANGE && int_output[index] != NULL) {
+/workdir/webserver/core/dnp3.cpp-129-            *int_output[index] = ao_val;
+/workdir/webserver/core/dnp3.cpp-130-        }
+/workdir/webserver/core/dnp3.cpp-131-        else if(index < MAX_16B_RANGE && 
+/workdir/webserver/core/dnp3.cpp:132:                int_memory[index - MIN_16B_RANGE] != NULL) {
+/workdir/webserver/core/dnp3.cpp:133:            *int_memory[index - MIN_16B_RANGE] = ao_val;
+/workdir/webserver/core/dnp3.cpp-134-        }
+/workdir/webserver/core/dnp3.cpp-135-        else if(index > MAX_16B_RANGE) {
+/workdir/webserver/core/dnp3.cpp-136-            return CommandStatus::OUT_OF_RANGE;
+/workdir/webserver/core/dnp3.cpp-137-        }
+/workdir/webserver/core/dnp3.cpp-138-        pthread_mutex_unlock(&bufferLock);
+/workdir/webserver/core/dnp3.cpp-139-        return CommandStatus::SUCCESS;
+/workdir/webserver/core/dnp3.cpp-140-    }
+/workdir/webserver/core/dnp3.cpp-141-
+--
+/workdir/webserver/core/dnp3.cpp-145-    }
+/workdir/webserver/core/dnp3.cpp-146-    virtual CommandStatus Operate(const AnalogOutputInt32& command, uint16_t index, OperateType opType) {
+/workdir/webserver/core/dnp3.cpp-147-        auto ao_val = command.value;
+/workdir/webserver/core/dnp3.cpp-148-
+/workdir/webserver/core/dnp3.cpp-149-        if(index < MIN_32B_RANGE || index >= MAX_32B_RANGE)
+/workdir/webserver/core/dnp3.cpp-150-            return CommandStatus::OUT_OF_RANGE;
+/workdir/webserver/core/dnp3.cpp-151-        
+/workdir/webserver/core/dnp3.cpp-152-        pthread_mutex_lock(&bufferLock);
+/workdir/webserver/core/dnp3.cpp:153:        if(dint_memory[index - MIN_32B_RANGE] != NULL) {
+/workdir/webserver/core/dnp3.cpp:154:            *dint_memory[index - MIN_32B_RANGE] = ao_val;
+/workdir/webserver/core/dnp3.cpp-155-        }
+/workdir/webserver/core/dnp3.cpp-156-        pthread_mutex_unlock(&bufferLock);
+/workdir/webserver/core/dnp3.cpp-157-
+/workdir/webserver/core/dnp3.cpp-158-        return CommandStatus::SUCCESS;
+/workdir/webserver/core/dnp3.cpp-159-    }
+/workdir/webserver/core/dnp3.cpp-160-
+/workdir/webserver/core/dnp3.cpp-161-    //AnalogOut 32 (Float)
+/workdir/webserver/core/dnp3.cpp-162-    virtual CommandStatus Select(const AnalogOutputFloat32& command, uint16_t index) {
+--
+/workdir/webserver/core/dnp3.cpp-165-    }
+/workdir/webserver/core/dnp3.cpp-166-    virtual CommandStatus Operate(const AnalogOutputFloat32& command, uint16_t index, OperateType opType) {
+/workdir/webserver/core/dnp3.cpp-167-        auto ao_val = command.value;
+/workdir/webserver/core/dnp3.cpp-168-
+/workdir/webserver/core/dnp3.cpp-169-        if(index < MIN_32B_RANGE || index >= MAX_32B_RANGE)
+/workdir/webserver/core/dnp3.cpp-170-            return CommandStatus::OUT_OF_RANGE;
+/workdir/webserver/core/dnp3.cpp-171-        
+/workdir/webserver/core/dnp3.cpp-172-        pthread_mutex_lock(&bufferLock);
+/workdir/webserver/core/dnp3.cpp:173:        if(dint_memory[index - MIN_32B_RANGE] != NULL) {
+/workdir/webserver/core/dnp3.cpp:174:            *dint_memory[index - MIN_32B_RANGE] = ao_val;
+/workdir/webserver/core/dnp3.cpp-175-        }
+/workdir/webserver/core/dnp3.cpp-176-        pthread_mutex_unlock(&bufferLock);
+/workdir/webserver/core/dnp3.cpp-177-
+/workdir/webserver/core/dnp3.cpp-178-        return CommandStatus::SUCCESS;
+/workdir/webserver/core/dnp3.cpp-179-    }
+/workdir/webserver/core/dnp3.cpp-180-
+/workdir/webserver/core/dnp3.cpp-181-    //AnalogOut 64
+/workdir/webserver/core/dnp3.cpp-182-    virtual CommandStatus Select(const AnalogOutputDouble64& command, uint16_t index) {
+--
+/workdir/webserver/core/dnp3.cpp-184-    }
+/workdir/webserver/core/dnp3.cpp-185-    virtual CommandStatus Operate(const AnalogOutputDouble64& command, uint16_t index, OperateType opType) {
+/workdir/webserver/core/dnp3.cpp-186-        auto ao_val = command.value;
+/workdir/webserver/core/dnp3.cpp-187-
+/workdir/webserver/core/dnp3.cpp-188-        if(index < MIN_64B_RANGE || index >= MAX_64B_RANGE)
+/workdir/webserver/core/dnp3.cpp-189-            return CommandStatus::OUT_OF_RANGE;
+/workdir/webserver/core/dnp3.cpp-190-        
+/workdir/webserver/core/dnp3.cpp-191-        pthread_mutex_lock(&bufferLock);
+/workdir/webserver/core/dnp3.cpp:192:        if(lint_memory[index - MIN_64B_RANGE] != NULL) {
+/workdir/webserver/core/dnp3.cpp:193:            *lint_memory[index - MIN_64B_RANGE] = ao_val;
+/workdir/webserver/core/dnp3.cpp-194-        }
+/workdir/webserver/core/dnp3.cpp-195-        pthread_mutex_unlock(&bufferLock);
+/workdir/webserver/core/dnp3.cpp-196-
+/workdir/webserver/core/dnp3.cpp-197-        return CommandStatus::SUCCESS;
+/workdir/webserver/core/dnp3.cpp-198-    }
+/workdir/webserver/core/dnp3.cpp-199-protected:
+/workdir/webserver/core/dnp3.cpp-200-    void Start() final {}
+/workdir/webserver/core/dnp3.cpp-201-    void End() final {}
+--
+/workdir/webserver/core/dnp3.cpp-218-    }    
+/workdir/webserver/core/dnp3.cpp-219-
+/workdir/webserver/core/dnp3.cpp-220-    // Update Input Registers (Analog Input) - changed to support offsets (yurgen1975)
+/workdir/webserver/core/dnp3.cpp-221-    for (int i = offset_ai; i < MAX_INP_REGS; i++) {
+/workdir/webserver/core/dnp3.cpp-222-        builder.Update(Analog((int)(*int_input[i])), i-offset_ai);
+/workdir/webserver/core/dnp3.cpp-223-    }
+/workdir/webserver/core/dnp3.cpp-224-    
+/workdir/webserver/core/dnp3.cpp-225-    // Update Holding Registers (Analog Output) - changed to support offsets (yurgen1975)
+/workdir/webserver/core/dnp3.cpp:226:    for (int i = offset_ao; i < MIN_16B_RANGE; i++) {
+/workdir/webserver/core/dnp3.cpp-227-        builder.Update(AnalogOutputStatus((int)(*int_output[i])), i-offset_ao);
+/workdir/webserver/core/dnp3.cpp-228-    }
+/workdir/webserver/core/dnp3.cpp-229-    // Update Holding registers for memory
+/workdir/webserver/core/dnp3.cpp:230:    for (int i = MIN_16B_RANGE; i < MAX_16B_RANGE; i++) {
+/workdir/webserver/core/dnp3.cpp:231:        if(int_memory[i - MIN_16B_RANGE] != NULL)
+/workdir/webserver/core/dnp3.cpp-232-            builder.Update(
+/workdir/webserver/core/dnp3.cpp:233:                    AnalogOutputStatus((int)(*int_memory[i - MIN_16B_RANGE])),
+/workdir/webserver/core/dnp3.cpp-234-                    i
+/workdir/webserver/core/dnp3.cpp-235-            );
+/workdir/webserver/core/dnp3.cpp-236-    } 
+/workdir/webserver/core/dnp3.cpp-237-    // Update Holding registers for 32 b memory
+/workdir/webserver/core/dnp3.cpp-238-    for (int i = MIN_32B_RANGE; i < MAX_32B_RANGE; i++) {
+/workdir/webserver/core/dnp3.cpp:239:        if(dint_memory[i - MIN_32B_RANGE] != NULL)
+/workdir/webserver/core/dnp3.cpp-240-            builder.Update(
+/workdir/webserver/core/dnp3.cpp:241:                    AnalogOutputStatus((int)(*dint_memory[i - MIN_32B_RANGE])),
+/workdir/webserver/core/dnp3.cpp-242-                    i
+/workdir/webserver/core/dnp3.cpp-243-            );
+/workdir/webserver/core/dnp3.cpp-244-    } 
+/workdir/webserver/core/dnp3.cpp-245-    // Update Holding registers for 64 b memory
+/workdir/webserver/core/dnp3.cpp-246-    for (int i = MIN_64B_RANGE; 
+/workdir/webserver/core/dnp3.cpp-247-         (i < MAX_64B_RANGE && 
+/workdir/webserver/core/dnp3.cpp:248:            i - MIN_64B_RANGE < sizeof(lint_memory) / sizeof(lint_memory[0])); 
+/workdir/webserver/core/dnp3.cpp-249-         i++) {
+/workdir/webserver/core/dnp3.cpp:250:        if(lint_memory[i - MIN_64B_RANGE] != NULL)
+/workdir/webserver/core/dnp3.cpp-251-            builder.Update(
+/workdir/webserver/core/dnp3.cpp:252:                    AnalogOutputStatus((int)(*lint_memory[i - MIN_64B_RANGE])),
+/workdir/webserver/core/dnp3.cpp-253-                    i
+/workdir/webserver/core/dnp3.cpp-254-            );
+/workdir/webserver/core/dnp3.cpp-255-    } 
+/workdir/webserver/core/dnp3.cpp-256-    outstation->Apply(builder.Build());
+/workdir/webserver/core/dnp3.cpp-257-}
+/workdir/webserver/core/dnp3.cpp-258-
+/workdir/webserver/core/dnp3.cpp-259-//----------------------------------------------------------------------
+/workdir/webserver/core/dnp3.cpp-260-// Need to parse 'database_size' first
+--
+/workdir/webserver/core/ladder.h-73-extern IEC_UDINT *dint_input[BUFFER_SIZE];
+/workdir/webserver/core/ladder.h-74-extern IEC_UDINT *dint_output[BUFFER_SIZE];
+/workdir/webserver/core/ladder.h-75-
+/workdir/webserver/core/ladder.h-76-//64bit I/O
+/workdir/webserver/core/ladder.h-77-extern IEC_ULINT *lint_input[BUFFER_SIZE];
+/workdir/webserver/core/ladder.h-78-extern IEC_ULINT *lint_output[BUFFER_SIZE];
+/workdir/webserver/core/ladder.h-79-
+/workdir/webserver/core/ladder.h-80-//Memory
+/workdir/webserver/core/ladder.h:81:extern IEC_UINT *int_memory[BUFFER_SIZE];
+/workdir/webserver/core/ladder.h:82:extern IEC_UDINT *dint_memory[BUFFER_SIZE];
+/workdir/webserver/core/ladder.h:83:extern IEC_ULINT *lint_memory[BUFFER_SIZE];
+/workdir/webserver/core/ladder.h-84-
+/workdir/webserver/core/ladder.h-85-//Special Functions
+/workdir/webserver/core/ladder.h-86-extern IEC_ULINT *special_functions[BUFFER_SIZE];
+/workdir/webserver/core/ladder.h-87-
+/workdir/webserver/core/ladder.h-88-//lock for the buffer
+/workdir/webserver/core/ladder.h-89-extern pthread_mutex_t bufferLock;
+/workdir/webserver/core/ladder.h-90-

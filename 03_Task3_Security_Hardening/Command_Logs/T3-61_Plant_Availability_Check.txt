@@ -1,0 +1,8 @@
+===== T3-61 PLANT AVAILABILITY CHECK =====
+2026-12-01T00:56:58+03:00
+NAME         IMAGE                          COMMAND                  SERVICE      CREATED      STATUS                  PORTS
+EWS          fortiphyd/grfics-workstation   "/usr/local/bin/star…"   ews          3 days ago   Up 11 hours (healthy)   5900/tcp, 0.0.0.0:6080->6080/tcp, [::]:6080->6080/tcp
+HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          3 days ago   Up 11 hours (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+plc          fortiphyd/grfics-plc           "/workdir/start_open…"   plc          3 days ago   Up 11 hours (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+router       fortiphyd/grfics-router        "/entrypoint.sh /usr…"   router       3 days ago   Up 11 hours (healthy)   0.0.0.0:51820->51820/udp, [::]:51820->51820/udp
+simulation   fortiphyd/grfics-simulation    "/entrypoint.sh /usr…"   simulation   3 days ago   Up 11 hours (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp

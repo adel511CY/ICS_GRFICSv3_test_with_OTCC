@@ -1,0 +1,25 @@
+===== T3-33 ROUTER INTERFACE AND VPN STATUS =====
+2026-11-30T19:16:55+03:00
+
+===== ROUTER NETWORK INTERFACES =====
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth2@if11        UP             fa:1d:05:fd:f8:42 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+eth0@if8         UP             1a:6d:c5:aa:b2:e5 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+eth1@if7         UP             fa:cf:3f:28:a7:fb <BROADCAST,MULTICAST,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth2@if11        UP             172.18.0.2/16 
+eth0@if8         UP             192.168.95.200/24 192.168.95.1/24 
+eth1@if7         UP             192.168.90.200/24 192.168.90.1/24 
+
+===== ROUTER IPV4 ROUTES =====
+default via 172.18.0.1 dev eth2 
+172.18.0.0/16 dev eth2 proto kernel scope link src 172.18.0.2 
+192.168.90.0/24 dev eth1 proto kernel scope link src 192.168.90.200 
+192.168.95.0/24 dev eth0 proto kernel scope link src 192.168.95.200 
+
+===== WIREGUARD INTERFACES =====
+
+===== WIREGUARD CONFIGURATION FILE NAMES =====
+total 0
+drwx------. 2 root root  6 Sep 18  2022 .
+drwxr-xr-x. 1 root root 22 Nov 27 10:11 ..

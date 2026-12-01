@@ -1,0 +1,48 @@
+===== T3-63 TASK 3 EVIDENCE INVENTORY =====
+2026-12-01T01:01:56+03:00
+===== SCREENSHOTS =====
+1.TXT | 0 bytes
+===== KEY COMMAND LOGS =====
+T3-01_Pre_Hardening_Preflight.txt
+T3-03B_Active_PLC_Program_Identification.txt
+T3-03C_Persistent_Program_Verification.txt
+T3-03_PLC_Backup_SHA256.txt
+T3-03_PLC_Program_Source_Inspection.txt
+T3-04_Firewall_Runtime_Baseline.txt
+T3-05_Router_Connection_Tracking.txt
+T3-07_CrossZone_Traffic_Analysis.txt
+T3-09_EWS_HMI_Connectivity.txt
+T3-12_Clean_Firewall_Backup.txt
+T3-13_IPv6_Firewall_Verification.txt
+T3-14_IPv6_Interface_Status.txt
+T3-16_Firewall_Backup_Validation.txt
+T3-26_Firewall_PostApply_Verification.txt
+T3-28_Router_Firewall_Source_Inspection.txt
+T3-29_Firewall_UI_Implementation_Review.txt
+T3-30_Firewall_Rule_Management_Review.txt
+T3-31_Rule_Delete_Move_Logic.txt
+T3-32_Firewall_Order_NAT_Review.txt
+T3-33_Router_Routing_VPN_Status.txt
+T3-38_Final_PreApply_Check.txt
+T3-40_PostHardening_Firewall_Verification.txt
+T3-41_EWS_HMI_PostHardening_Test.txt
+T3-42_HMI_PLC_Test_Preflight.txt
+T3-43_HMI_PLC_PostHardening_Test.txt
+T3-44_Default_Deny_Validation.txt
+T3-45_EWS_HMI_Default_Deny_Test.txt
+T3-46A_Simulation_Routing_Check.txt
+T3-46B_Simulation_Unauthorized_Source_Test.txt
+T3-46_Simulation_Preflight.txt
+T3-50_EWS_Password_Preflight.txt
+T3-51_EWS_Password_Change.txt
+T3-52_EWS_Password_Status_Verification.txt
+T3-53_Change_Log_Location.txt
+T3-54_Change_Log_Review.txt
+T3-55_Change_Log_Safety_Backup.txt
+T3-56_Team_Approval_Review.txt
+T3-57_Team_Approval_Final_Review.txt
+T3-58_Change_Log_Reconciliation.txt
+T3-59_Final_Change_Log_Review.txt
+T3-60A_PLC_Service_Verification.txt
+T3-61_Plant_Availability_Check.txt
+T3-63_Task3_Evidence_Inventory.txt

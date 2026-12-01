@@ -1,0 +1,14 @@
+===== T4-02C-A OFFLINE PCAP TOOLS PREFLIGHT =====
+2026-12-01T18:33:11+03:00
+===== EWS TOOLS =====
+/usr/bin/python3
+/usr/bin/text2pcap
+/usr/bin/tshark
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'scapy'
+===== HOST PYTHON TOOLS =====
+/usr/bin/python3
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'scapy'

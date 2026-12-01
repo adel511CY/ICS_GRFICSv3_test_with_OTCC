@@ -1,0 +1,9 @@
+===== T4-03M CREATE CUSTOM SURICATA RULES =====
+2026-12-02T01:04:15+03:00
+===== PROJECT FILE =====
+-rw-r--r--. 1 adel adel 559 Dec  2 01:04 /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Suricata_Rules/T4-03M_Custom_Modbus_Rules_For_IDS_UI.rules
+7a34258cdea89c6b84e71796622c28d3b122cb667bb90f8bbc37367edd3bd4d4  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Suricata_Rules/T4-03M_Custom_Modbus_Rules_For_IDS_UI.rules
+===== EWS ENGINEER FILE =====
+-rw-r--r--. 1 engineer engineer 559 Dec  1 22:04 /home/engineer/T4-03M_Custom_Modbus_Rules_For_IDS_UI.rules
+7a34258cdea89c6b84e71796622c28d3b122cb667bb90f8bbc37367edd3bd4d4  /home/engineer/T4-03M_Custom_Modbus_Rules_For_IDS_UI.rules
+===== FILE CREATION COMPLETED =====

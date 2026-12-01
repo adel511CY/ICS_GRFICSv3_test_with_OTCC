@@ -1,0 +1,40 @@
+===== T4-03F OPENPLC ACTIVE PROGRAM INVESTIGATION =====
+2026-12-01T19:18:39+03:00
+===== OPENPLC PROCESSES =====
+      1 /bin/bash /workdir/start_openplc.sh
+     15 ./core/openplc
+   5364 sh -c      echo "===== OPENPLC PROCESSES ====="     ps -eo pid,args | grep -E "[o]penplc|[p]lc"      echo "===== WORKDIR CONTENTS ====="     ls -lah /workdir      echo "===== DATABASE AND CONFIG FILES ====="     find /workdir -maxdepth 3 -type f \       \( -iname "*.db" -o -iname "*config*" -o -iname "*setting*" \) \       -print   
+   5371 grep -E [o]penplc|[p]lc
+===== WORKDIR CONTENTS =====
+total 60K
+drwxr-xr-x. 1 root root  23 Nov 11 23:05 .
+drwxr-xr-x. 1 root root  32 Nov 29 15:36 ..
+drwxr-xr-x. 1 root root  48 Nov 11 23:03 .venv
+-rwxr-xr-x. 1 root root 12K Nov 11 22:55 background_installer.sh
+-rwxr-xr-x. 1 root root  71 Nov 11 22:55 install.sh
+-rw-r--r--. 1 root root 40K Nov 11 23:05 install_log.txt
+-rwxr-xr-x. 1 root root 619 Nov 11 23:05 start_openplc.sh
+drwxr-xr-x. 1 root root  78 Nov 11 23:02 utils
+drwxr-xr-x. 1 root root  48 Nov 27 10:11 webserver
+===== DATABASE AND CONFIG FILES =====
+/workdir/webserver/core/Config0.c
+/workdir/webserver/core/Config0.h
+/workdir/webserver/core/Config0.o
+/workdir/webserver/static/settings-icon-64x64.png
+/workdir/webserver/openplc_default.db
+/workdir/webserver/mbconfig_default.cfg
+/workdir/utils/dnp3_src/DatabaseConfigView.ii
+/workdir/utils/dnp3_src/DatabaseConfigView.s
+/workdir/utils/dnp3_src/EventBufferConfig.ii
+/workdir/utils/dnp3_src/EventBufferConfig.s
+/workdir/utils/libmodbus_src/configure.ac
+/workdir/utils/libmodbus_src/config.h.in
+/workdir/utils/libmodbus_src/config.h.in~
+/workdir/utils/libmodbus_src/config.log
+/workdir/utils/libmodbus_src/config.status
+/workdir/utils/libmodbus_src/configure
+/workdir/utils/libmodbus_src/config.h
+/workdir/utils/matiec_src/configure.ac
+/workdir/utils/matiec_src/config.log
+/workdir/utils/matiec_src/config.status
+/workdir/utils/matiec_src/configure

@@ -1,0 +1,4 @@
+===== T3-53 CHANGE LOG FILES =====
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/00_Project_Admin/Change_Log.csv
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Change_Logs/T3-18_Firewall_Change_Request.md
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-53_Change_Log_Location.txt

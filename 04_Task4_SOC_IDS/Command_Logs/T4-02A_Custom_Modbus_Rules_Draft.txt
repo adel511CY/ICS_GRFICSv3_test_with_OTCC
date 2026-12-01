@@ -1,0 +1,12 @@
+===== T4-02A CUSTOM MODBUS RULES DRAFT =====
+2026-12-01T18:23:34+03:00
+===== SID CONFLICT CHECK =====
+No SID conflicts detected in current rule directory.
+===== COPY DRAFT TO TEMPORARY ROUTER PATH =====
+===== VALIDATE ONLY THE TWO CUSTOM RULES =====
+i: suricata: This is Suricata version 7.0.10 RELEASE running in SYSTEM mode
+W: runmodes: eve module 'ikev2' has been replaced by 'ike'
+i: suricata: Configuration provided was successfully loaded. Exiting.
+CUSTOM RULE VALIDATION EXIT CODE: 0
+===== RULE FILE HASH =====
+e4f4ca5c5614a0e5f5ed34238ba1f9e57daff6d356563a9c44e65fa1ff7612d6  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Suricata_Rules/T4-02_CECY412_Custom_Modbus.rules

@@ -1,0 +1,29 @@
+===== T4-02C-C SYNTHETIC MODBUS PCAP GENERATION =====
+2026-12-01T18:40:26+03:00
+===== GENERATE PCAPS =====
+FILE: /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Suricata_Rules/Test_PCAPs/T4-02C1_NonHMI_Modbus_Write.pcap
+TEST: Non-HMI source 192.168.95.45, Function Code 6
+PACKETS: 4
+MODBUS ADU: 00 01 00 00 00 06 01 06 00 01 00 02
+SIZE: 316
+SHA256: 136afbb4a95a708cc3d78bb04b61f4444ebde81a6586764c96b3acf4c80cb8f3
+
+FILE: /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Suricata_Rules/Test_PCAPs/T4-02C2_HMI_Modbus_FC16_Write.pcap
+TEST: HMI source 192.168.90.107, Function Code 16
+PACKETS: 4
+MODBUS ADU: 00 02 00 00 00 0b 01 10 00 01 00 02 04 00 01 00 02
+SIZE: 321
+SHA256: 07e0cef8a93981ea88faa19f880660be97c8983d910477ed12f1253ff947c374
+
+===== COPY PCAPS TO ROUTER TEST AREA =====
+===== PCAP READABILITY CHECK =====
+15:40:26.000000 IP 192.168.95.45.40001 > 192.168.95.2.502: Flags [S], seq 1000, win 64240, length 0
+15:40:26.010000 IP 192.168.95.2.502 > 192.168.95.45.40001: Flags [S.], seq 5000, ack 1001, win 64240, length 0
+15:40:26.020000 IP 192.168.95.45.40001 > 192.168.95.2.502: Flags [.], ack 1, win 64240, length 0
+15:40:26.030000 IP 192.168.95.45.40001 > 192.168.95.2.502: Flags [P.], seq 1:13, ack 1, win 64240, length 12
+reading from file /tmp/T4-02C1.pcap, link-type EN10MB (Ethernet), snapshot length 65535
+15:40:26.000000 IP 192.168.90.107.40002 > 192.168.95.2.502: Flags [S], seq 1000, win 64240, length 0
+15:40:26.010000 IP 192.168.95.2.502 > 192.168.90.107.40002: Flags [S.], seq 5000, ack 1001, win 64240, length 0
+15:40:26.020000 IP 192.168.90.107.40002 > 192.168.95.2.502: Flags [.], ack 1, win 64240, length 0
+15:40:26.030000 IP 192.168.90.107.40002 > 192.168.95.2.502: Flags [P.], seq 1:18, ack 1, win 64240, length 17
+reading from file /tmp/T4-02C2.pcap, link-type EN10MB (Ethernet), snapshot length 65535

@@ -1,0 +1,34 @@
+===== T4-02C-B PCAP GENERATION TOOL CHECK =====
+2026-12-01T18:33:58+03:00
+===== TEXT2PCAP VERSION =====
+bash: text2pcap: command not found...
+
+ * Waiting in queue... 
+ * Loading list of packages.... 
+The following packages have to be installed:
+ libsmi-0.4.8-43.el10.0.1.x86_64	A library to access SMI MIB information
+ speexdsp-1.2.1-8.el10.x86_64	A voice compression format (DSP)
+ wireshark-cli-1:4.4.2-10.el10_3.8.x86_64	Network traffic analyzer
+The transaction did not proceed.
+Failed to install packages: user declined simulation
+
+===== TEXT2PCAP OPTIONS =====
+bash: text2pcap: command not found...
+
+ * Waiting in queue... 
+The following packages have to be installed:
+ libsmi-0.4.8-43.el10.0.1.x86_64	A library to access SMI MIB information
+ speexdsp-1.2.1-8.el10.x86_64	A voice compression format (DSP)
+ wireshark-cli-1:4.4.2-10.el10_3.8.x86_64	Network traffic analyzer
+
+ * Waiting in queue... 
+ * Waiting for authentication... Failed to install packages: Failed to obtain authentication.
+
+===== TSHARK VERSION =====
+bash: tshark: command not found...
+
+ * Waiting in queue... 
+The following packages have to be installed:
+Failed to install packages: Failed to obtain authentication.
+===== PYTHON STANDARD LIBRARIES =====
+STANDARD LIBRARIES AVAILABLE

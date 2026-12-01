@@ -1,0 +1,9 @@
+===== T3-46 SIMULATION PREFLIGHT =====
+2026-11-30T22:45:17+03:00
+===== SIMULATION CONTAINER IDENTITY =====
+/simulation Status=running 172.18.0.3 192.168.95.45 
+===== AVAILABLE NETWORK TOOLS =====
+/usr/local/bin/python3
+/usr/bin/curl
+/usr/bin/nc
+/usr/bin/bash

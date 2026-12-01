@@ -1,0 +1,49 @@
+===== T4-01F SURICATA NETWORK VARIABLES =====
+2026-12-01T17:29:53+03:00
+===== ADDRESS VARIABLES =====
+    #HOME_NET: "[10.0.0.0/8]"
+    #HOME_NET: "[172.16.0.0/12]"
+    #HOME_NET: "any"
+
+    EXTERNAL_NET: "!$HOME_NET"
+    #EXTERNAL_NET: "any"
+
+    HTTP_SERVERS: "$HOME_NET"
+    SMTP_SERVERS: "$HOME_NET"
+    SQL_SERVERS: "$HOME_NET"
+    DNS_SERVERS: "$HOME_NET"
+    TELNET_SERVERS: "$HOME_NET"
+    AIM_SERVERS: "$EXTERNAL_NET"
+    DC_SERVERS: "$HOME_NET"
+    DNP3_SERVER: "$HOME_NET"
+    DNP3_CLIENT: "$HOME_NET"
+    MODBUS_CLIENT: "$HOME_NET"
+    MODBUS_SERVER: "$HOME_NET"
+    ENIP_CLIENT: "$HOME_NET"
+    ENIP_SERVER: "$HOME_NET"
+
+  port-groups:
+    HTTP_PORTS: "80"
+    SHELLCODE_PORTS: "!80"
+    ORACLE_PORTS: 1521
+    SSH_PORTS: 22
+===== HOME_NET REFERENCES =====
+15-vars:
+16-  # more specific is better for alert accuracy and performance
+17-  address-groups:
+18:    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
+19:    #HOME_NET: "[192.168.0.0/16]"
+20:    #HOME_NET: "[10.0.0.0/8]"
+21:    #HOME_NET: "[172.16.0.0/12]"
+22:    #HOME_NET: "any"
+23-
+24-    EXTERNAL_NET: "!$HOME_NET"
+25-    #EXTERNAL_NET: "any"
+26-
+27-    HTTP_SERVERS: "$HOME_NET"
+28-    SMTP_SERVERS: "$HOME_NET"
+29-    SQL_SERVERS: "$HOME_NET"
+30-    DNS_SERVERS: "$HOME_NET"
+===== MODBUS VARIABLES =====
+36:    MODBUS_CLIENT: "$HOME_NET"
+37:    MODBUS_SERVER: "$HOME_NET"

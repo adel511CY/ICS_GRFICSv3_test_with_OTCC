@@ -1,0 +1,25 @@
+===== T3-13 IPV6 FIREWALL VERIFICATION =====
+2026-11-29T22:47:22+03:00
+
+===== IPV6 SAVE OUTPUT AND EXIT STATUS =====
+ip6tables-save exit code: 0
+
+===== IPV6 RULE SPECIFICATIONS =====
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+ip6tables -S exit code: 0
+
+===== IPV6 FILTER TABLE =====
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+ip6tables -L exit code: 0
+
+===== IPV6 INTERFACES =====
+00000000000000000000000000000001 01 80 10 80       lo

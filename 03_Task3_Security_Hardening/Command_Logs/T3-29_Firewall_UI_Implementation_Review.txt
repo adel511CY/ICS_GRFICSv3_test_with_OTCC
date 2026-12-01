@@ -1,0 +1,258 @@
+===== T3-29 FIREWALL UI IMPLEMENTATION REVIEW =====
+2026-11-30T19:00:06+03:00
+
+===== ICS DEFAULT POLICY =====
+
+LOG_FILE = "/var/log/ulog/netfilter_log.json"
+SURICATA_EVE_FILE = "/var/log/suricata/eve.json"
+FIREWALL_RULES_PATH = "/etc/firewall/rules"
+CONFIG_PATH = "/etc/firewall/config.json"
+IDS_ALERTS_FILE = "/etc/suricata/alerts.json"
+IDS_RULES_FILE = "/etc/suricata/rules/local.rules"
+ICS_SUBNET = "192.168.95.0/24"   # trusted LAN — default allow outbound
+
+ARPMON_STATE = "/var/lib/arpmon/state.json"
+ARPMON_LOG   = "/var/log/arpmon/events.json"
+
+DNS_CONFIG_PATH = "/etc/firewall/dns_config.json"
+WG_CONF_DIR = "/etc/wireguard"
+DNS_HOSTS_PATH = "/etc/firewall/dns_hosts"
+DNS_BLOCKED_PATH = "/etc/firewall/dns_blocked.conf"
+
+===== RULE PARSING =====
+    """
+    return re.sub(r'(--ctstate )(\S+)',
+                  lambda m: m.group(1) + ','.join(sorted(m.group(2).split(','))),
+                  line)
+
+
+def parse_iptables_rules():
+    """Reconstruct pending_rules from the live FORWARD chain (used by Revert).
+
+    Scoped to FORWARD only — `iptables -S` with no chain lists every chain
+    in the filter table, which would otherwise pull in INPUT/OUTPUT and our
+    own LOGDROP/LOGREJECT logging chains. The stateful base rules, ICS
+    default-allow, and NAT-associated accepts (build_iptables_rules always
+    regenerates these itself) are excluded too, since re-adding them as
+    "user" pending_rules would just duplicate them on the next Apply.
+    """
+    raw = subprocess.check_output(["iptables", "-S", "FORWARD"], text=True).splitlines()
+    managed_lines = {
+        _normalize_ctstate("-A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT"),
+        _normalize_ctstate("-A FORWARD -m conntrack --ctstate INVALID -j DROP"),
+        f"-A FORWARD -s {ICS_SUBNET} -j ACCEPT",
+        "-A FORWARD -j LOGDROP",
+    }
+    managed_lines |= {
+        _nat_associated_forward_line(nr) for nr in nat_rules
+        if nr.get('enabled', True) and nr.get('auto_fw_rule', True)
+    }
+
+    idx = 0
+    rules = []
+    for line in raw:
+        if not line.startswith('-A FORWARD') or _normalize_ctstate(line) in managed_lines:
+            continue
+        idx += 1
+        parts = line.split()
+        # DROP/REJECT rules jump to LOGDROP/LOGREJECT (see build_iptables_rules),
+        # so the action must be un-prefixed back to match the rule schema.
+        target = parts[-1]
+        action = target[3:] if target.startswith('LOG') else target
+        rule = {
+            'index': idx,
+
+===== FIREWALL RULE GENERATION =====
+def build_iptables_rules(rules, nat_rules=None):
+    """Return an iptables-restore compatible *filter table ruleset for the given rule list.
+
+    nat_rules (port forwards, see build_nat_rules) each contribute one ACCEPT
+    line here when their auto_fw_rule flag is set — pfSense auto-adds an
+    associated filter-rule pass for every port forward by default, since
+    otherwise a DNAT would just get default-denied by the FORWARD chain.
+    """
+    nat_rules = nat_rules or []
+    lines = [
+        "*filter",
+        ":INPUT ACCEPT [0:0]",
+        ":FORWARD DROP [0:0]",
+        ":OUTPUT ACCEPT [0:0]",
+        ":LOGDROP - [0:0]",
+        ":LOGREJECT - [0:0]",
+        "-A LOGDROP -m limit --limit 5/second -j NFLOG --nflog-group 1 --nflog-prefix \"FW DROP: \" ",
+        "-A LOGDROP -j DROP",
+        "-A LOGREJECT -m limit --limit 5/second -j NFLOG --nflog-group 1 --nflog-prefix \"FW REJECT: \" ",
+        "-A LOGREJECT -j REJECT",
+        # Stateful base rules: pass return traffic, drop invalid packets
+        "-A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT",
+        "-A FORWARD -m conntrack --ctstate INVALID -j DROP",
+    ]
+    for r in rules:
+        proto = r['proto']
+        if proto == 'all':
+            line = f"-A FORWARD -s {r['src']} -d {r['dst']}"
+        else:
+            line = f"-A FORWARD -p {proto} -s {r['src']} -d {r['dst']}"
+        if r.get('iface_in'): line += f" -i {r['iface_in']}"
+        if r.get('iface_out'): line += f" -o {r['iface_out']}"
+        if r.get('dport') and proto in ['tcp', 'udp']: line += f" --dport {r['dport']}"
+        if r["action"] in ["DROP", "REJECT"]:
+            line += f" -j LOG{r['action']}"
+        else:
+            line += f" -j {r['action']}"
+        lines.append(line)
+    # Associated filter rules for enabled port forwards (pfSense-style
+    # "auto-add filter rule"). Matched on the forward's translated
+    # (post-DNAT) destination, since that's what the FORWARD chain actually
+    # sees after PREROUTING rewrites the packet.
+    for nr in nat_rules:
+        if not nr.get('enabled', True) or not nr.get('auto_fw_rule', True):
+            continue
+        lines.append(_nat_associated_forward_line(nr))
+    # No blanket accept for WireGuard interfaces: each tunnel is a normal,
+    # selectable interface (see _detect_interface_labels), so VPN traffic is
+    # scoped by the same per-interface rules above as any other zone —
+    # matches pfSense's model instead of trusting all decrypted VPN traffic.
+    # Default allow for ICS-originated traffic (trusted → untrusted).
+    # Match on source subnet rather than interface name — interface assignment
+    # is not deterministic in Docker containers.
+    lines.append(f"-A FORWARD -s {ICS_SUBNET} -j ACCEPT")
+    # Catch-all: log and drop everything else (untrusted inbound not matched above)
+    lines.append("-A FORWARD -j LOGDROP")
+    lines.append("COMMIT")
+    return "\n".join(lines) + "\n"
+
+
+===== APPLY AND REVERT IMPLEMENTATION =====
+            line += f" -d {r['dst']}"
+        line += f" --dport {r['ext_port']} -j DNAT --to-destination {r['target_ip']}:{r['target_port']}"
+        lines.append(line)
+    lines.append("COMMIT")
+    return "\n".join(lines) + "\n"
+
+
+def _apply_rules_now(rules, nat_rules=None):
+    """Write the iptables ruleset for `rules`/`nat_rules` to disk and load it. Returns the proc result."""
+    nat_rules = nat_rules or []
+    os.makedirs(os.path.dirname(FIREWALL_RULES_PATH), exist_ok=True)
+    rules_text = build_nat_rules(nat_rules) + build_iptables_rules(rules, nat_rules)
+    with open(FIREWALL_RULES_PATH, "w") as f:
+        f.write(rules_text)
+    subprocess.run(["iptables", "-F", "FORWARD"], check=False)
+    subprocess.run(["iptables", "-t", "nat", "-F", "PREROUTING"], check=False)
+    return subprocess.run(["iptables-restore", "-n", FIREWALL_RULES_PATH])
+
+
+@app.route("/apply", methods=["POST"])
+@login_required
+@admin_required
+def apply_changes():
+    load_config()
+    proc = _apply_rules_now(pending_rules, nat_rules)
+    if proc.returncode != 0:
+        flash("Error applying firewall rules!", "danger")
+    else:
+        flash("Firewall rules applied successfully.", "success")
+    save_config()
+    return redirect(url_for("index"))
+
+@app.route("/revert", methods=["POST"])
+@login_required
+@admin_required
+def revert_changes():
+    global pending_rules, dirty
+    pending_rules = parse_iptables_rules()
+    save_config()
+    dirty = False
+    flash("Reverted to active iptables configuration", "info")
+    return redirect(url_for("index"))
+
+
+@app.route("/nat")
+@login_required
+
+===== FIREWALL UI RULE FORM =====
+          <div class="col-md-4">
+            <label class="form-label">Protocol</label>
+            <select name="proto" class="form-select">
+              <option value="all">All</option>
+              <option>tcp</option>
+              <option>udp</option>
+              <option>icmp</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Source</label>
+            <input name="src" class="form-control" placeholder="e.g. 192.168.95.0/24 or any">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Destination</label>
+            <input name="dst" class="form-control" placeholder="e.g. 192.168.90.0/24 or any">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Destination Port (optional)</label>
+            <input name="dport" class="form-control" placeholder="80">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Action</label>
+            <select name="action" class="form-select">
+              <option value="ACCEPT">Allow</option>
+              <option value="DROP">Block</option>
+              <option value="REJECT">Reject</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Comment (optional)</label>
+            <input name="comment" class="form-control" placeholder="e.g. Allow HMI to PLC Modbus">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-success">Apply Rule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% set ns = namespace(row=0) %}
+
+{# Rules with no interface restriction — shown first as they affect all traffic #}
+{% set unbound = rules | selectattr("iface_in", "equalto", "") | list %}
+{% if unbound %}
+<h4 class="mt-4 text-danger">All Interfaces <small class="fs-6 fw-normal text-muted">(no interface restriction)</small></h4>
+<table class="table table-bordered table-sm align-middle">
+  <thead class="table-danger">
+    <tr><th>#</th><th>Src Address</th><th>Dst Address</th><th>Proto</th><th>Port</th><th>Action</th><th>Comment</th><th></th></tr>
+  </thead>
+  <tbody>
+  {% for r in unbound %}
+    {% set rule_idx = rules.index(r) %}
+    {% set ns.row = ns.row + 1 %}
+    <tr class="{{ 'table-warning' if r.action == 'ACCEPT' and r.src == '0.0.0.0/0' and r.dst == '0.0.0.0/0' else '' }}">
+      <td>{{ ns.row }}</td>
+      <td>{{ r.src }}</td>
+      <td>{{ r.dst }}</td>
+
+===== CURRENT PERSISTENT RULES =====
+*nat
+:PREROUTING ACCEPT [0:0]
+COMMIT
+*filter
+:INPUT ACCEPT [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+:LOGDROP - [0:0]
+:LOGREJECT - [0:0]
+-A LOGDROP -m limit --limit 5/second -j NFLOG --nflog-group 1 --nflog-prefix "FW DROP: " 
+-A LOGDROP -j DROP
+-A LOGREJECT -m limit --limit 5/second -j NFLOG --nflog-group 1 --nflog-prefix "FW REJECT: " 
+-A LOGREJECT -j REJECT
+-A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -s 0.0.0.0/0 -d 0.0.0.0/0 -j ACCEPT
+-A FORWARD -p tcp -s 192.168.90.107 -d 192.168.95.2 --dport 502 -j ACCEPT
+-A FORWARD -p tcp -s 192.168.95.5 -d 192.168.90.107 --dport 8080 -j ACCEPT
+-A FORWARD -s 192.168.95.0/24 -j ACCEPT
+-A FORWARD -j LOGDROP
+COMMIT

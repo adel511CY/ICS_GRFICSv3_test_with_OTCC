@@ -1,0 +1,133 @@
+===== T3-30 FIREWALL RULE MANAGEMENT REVIEW =====
+2026-11-30T19:08:00+03:00
+
+===== FIREWALL PAGE RULE CONTROLS =====
+  form.addEventListener('submit', e => {
+    if (!confirm('Delete this rule?')) e.preventDefault();
+  });
+});
+</script>
+
+{% endblock %}
+
+===== RULE MANAGEMENT ROUTES =====
+64:def _migrate_wg0_firewall_rule():
+66:    rules this version removes (see build_iptables_rules) used to give an
+333:pending_rules = []
+382:def parse_rule_lines(text):
+411:def load_builtin_rules():
+413:    for path in sorted(glob.glob(f"{RULES_DIR}/*.rules")):
+456:    global pending_rules, nat_rules, dirty, users, zones, ids_monitor, zone_iface_overrides, INTERFACE_LABELS
+460:            pending_rules = data.get("rules", [])
+475:        pending_rules = DEFAULT_RULES.copy()
+486:    data = {"rules": pending_rules, "nat_rules": nat_rules, "users": users, "zones": zones,
+750:@app.route("/login", methods=["GET", "POST"])
+767:@app.route("/logout")
+792:                  lambda m: m.group(1) + ','.join(sorted(m.group(2).split(','))),
+796:def parse_iptables_rules():
+797:    """Reconstruct pending_rules from the live FORWARD chain (used by Revert).
+804:    "user" pending_rules would just duplicate them on the next Apply.
+844:@app.route("/dashboard")
+845:@app.route("/")
+851:@app.route("/api/stats")
+866:@app.route("/states")
+874:@app.route("/api/states")
+883:@app.route("/firewall", endpoint="index")
+884:@app.route("/index")
+889:    return render_template("firewall.html", rules=pending_rules, labels=INTERFACE_LABELS, dirty=dirty, user=user)
+892:@app.route("/delete", methods=["POST"])
+895:def delete_rule():
+898:    if 0 <= idx < len(pending_rules):
+899:        del pending_rules[idx]
+905:@app.route("/add", methods=["POST"])
+908:def add_rule():
+934:    pending_rules.append(rule)
+941:@app.route("/move", methods=["POST"])
+944:def move_rule():
+950:        pending_rules[idx - 1], pending_rules[idx] = pending_rules[idx], pending_rules[idx - 1]
+951:    elif direction == "down" and idx < len(pending_rules) - 1:
+952:        pending_rules[idx + 1], pending_rules[idx] = pending_rules[idx], pending_rules[idx + 1]
+963:    regenerated from nat_rules, not user-authored pending_rules.
+972:def build_iptables_rules(rules, nat_rules=None):
+1032:def build_nat_rules(nat_rules):
+1057:def _apply_rules_now(rules, nat_rules=None):
+1069:@app.route("/apply", methods=["POST"])
+1074:    proc = _apply_rules_now(pending_rules, nat_rules)
+1082:@app.route("/revert", methods=["POST"])
+1086:    global pending_rules, dirty
+1087:    pending_rules = parse_iptables_rules()
+1094:@app.route("/nat")
+1152:@app.route("/nat/add", methods=["POST"])
+1155:def nat_add_rule():
+1169:@app.route("/nat/delete", methods=["POST"])
+1172:def nat_delete_rule():
+1182:@app.route("/nat/toggle", methods=["POST"])
+1185:def nat_toggle_rule():
+1195:@app.route("/nat/move", methods=["POST"])
+1198:def nat_move_rule():
+1211:@app.route("/ids")
+1240:@app.route("/ids/save_rules", methods=["POST"])
+1243:def save_rules():
+1259:@app.route("/firewall/logs")
+1267:@app.route("/dns")
+1278:@app.route("/dns/add_host", methods=["POST"])
+1296:@app.route("/dns/delete_host", methods=["POST"])
+1299:def dns_delete_host():
+1303:        removed = config["hosts"].pop(idx)
+1306:        flash(f"Host entry removed: {removed['hostname']}", "success")
+1310:@app.route("/dns/add_block", methods=["POST"])
+1328:@app.route("/dns/delete_block", methods=["POST"])
+1331:def dns_delete_block():
+1335:        removed = config["blocked"].pop(idx)
+1338:        flash(f"Block removed: {removed['domain']}", "success")
+1342:@app.route("/api/dns/queries")
+1365:@app.route("/vpn")
+1383:@app.route("/vpn/add_tunnel", methods=["POST"])
+1440:@app.route("/vpn/<name>/delete", methods=["POST"])
+1443:def vpn_delete_tunnel(name):
+1449:            os.remove(os.path.join(WG_CONF_DIR, f"{name}.conf"))
+1459:        flash(f"Tunnel '{name}' deleted.", "success")
+1463:@app.route("/vpn/<name>")
+1480:@app.route("/vpn/<name>/toggle", methods=["POST"])
+1502:@app.route("/vpn/<name>/add_peer", methods=["POST"])
+1533:@app.route("/vpn/<name>/delete_peer", methods=["POST"])
+1536:def vpn_delete_peer(name):
+1548:        removed = peers.pop(idx)
+1551:        flash(f"Peer '{removed['name']}' removed.", "success")
+1555:@app.route("/vpn/<name>/client_config/<int:idx>")
+1604:@app.route("/api/vpn/status")
+1621:@app.route("/diagnostics", methods=["GET", "POST"])
+1655:                # remove stale file — tcpdump drops to 'tcpdump' user before
+1658:                    os.remove(PCAP_PATH)
+1700:@app.route("/diagnostics/download_pcap")
+1717:@app.route("/arp")
+1756:@app.route("/firewall/logs/clear", methods=["POST"])
+1767:@app.route("/ids/clear_alerts", methods=["POST"])
+1778:@app.route("/dns/clear_queries", methods=["POST"])
+1789:@app.route("/arp/clear_events", methods=["POST"])
+1800:@app.route("/arp/clear_devices", methods=["POST"])
+1816:@app.route("/settings/users")
+1824:@app.route("/settings/export")
+1844:            "rules": pending_rules,
+1864:@app.route("/settings/import", methods=["POST"])
+1876:    global pending_rules, nat_rules, zones, ids_monitor, zone_iface_overrides, users, dirty
+1903:    pending_rules = firewall.get("rules", [])
+1912:    fw_proc = _apply_rules_now(pending_rules, nat_rules)
+1933:                os.remove(os.path.join(WG_CONF_DIR, f"{t['name']}.conf"))
+1949:@app.route("/interfaces")
+1959:@app.route("/settings/change_password", methods=["POST"])
+1979:@app.route("/settings/add_user", methods=["POST"])
+2001:@app.route("/settings/delete_user", methods=["POST"])
+2004:def delete_user():
+2008:        flash("Cannot delete your own account.", "danger")
+2012:        flash(f"User '{username}' deleted.", "success")
+2016:@app.route("/settings/zones/bind_builtin", methods=["POST"])
+2034:@app.route("/settings/zones/add", methods=["POST"])
+2065:@app.route("/settings/zones/delete", methods=["POST"])
+2068:def delete_zone():
+2075:        removed = zones.pop(idx)
+2078:            network = ipaddress.ip_network(removed["subnet"], strict=False)
+2081:                subprocess.run(["ip", "addr", "del", f"{hosts[0]}/{network.prefixlen}", "dev", removed["iface"]],
+2086:        flash(f"Zone '{removed.get('label', removed.get('iface'))}' removed.", "success")
+2090:@app.route("/settings/zones/ids_monitor", methods=["POST"])
+2111:_apply_rules_now(pending_rules, nat_rules)

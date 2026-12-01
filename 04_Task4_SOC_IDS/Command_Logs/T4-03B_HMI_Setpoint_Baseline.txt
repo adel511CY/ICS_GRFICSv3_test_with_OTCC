@@ -1,0 +1,10 @@
+===== T4-03B HMI SETPOINT BASELINE =====
+2026-12-01T19:01:55+03:00
+===== RECENT MODBUS WRITE ALERTS =====
+===== HMI AND PLC STATUS =====
+NAMES        STATUS
+router       Up 3 hours (healthy)
+EWS          Up 3 hours (healthy)
+simulation   Up 3 hours (healthy)
+plc          Up 3 hours (healthy)
+HMI          Up 3 hours (healthy)

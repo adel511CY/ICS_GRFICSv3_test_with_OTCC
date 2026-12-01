@@ -1,0 +1,8 @@
+===== T3-09 EWS TO HMI CONNECTIVITY TEST =====
+2026-11-29T22:34:30+03:00
+
+===== TCP CONNECTIVITY =====
+Connection to 192.168.90.107 8080 port [tcp/*] succeeded!
+
+===== HTTP RESPONSE =====
+HTTP Status: 302
