@@ -1,0 +1,203 @@
+===== T4-05G OPENPLC RUNTIME CONTROL FLOW =====
+2026-12-02T16:12:31+03:00
+
+===== RUNTIME CONTROL METHODS =====
+/workdir/webserver/openplc.py:78:    def start_runtime(self):
+/workdir/webserver/openplc.py:99:    def stop_runtime(self):
+/workdir/webserver/openplc.py:107:    def compile_program(self, st_file):
+/workdir/webserver/openplc.py:109:            self.stop_runtime()
+/workdir/webserver/openplc.py:174:    def compilation_status(self):
+/workdir/webserver/openplc.py:183:    def status(self):
+/workdir/webserver/startup_fix.py:11:rt.stop_runtime()
+/workdir/webserver/startup_fix.py:14:rt.start_runtime()
+/workdir/webserver/webserver.py:548:            dlog("START_PLC","Calling openplc_runtime.start_runtime()")
+/workdir/webserver/webserver.py:549:            openplc_runtime.start_runtime()
+/workdir/webserver/webserver.py:550:            dlog("START_PLC","Returned from start_runtime()")
+/workdir/webserver/webserver.py:580:            openplc_runtime.stop_runtime()
+/workdir/webserver/webserver.py:1034:def compile_program():
+/workdir/webserver/webserver.py:2605:                openplc_runtime.start_runtime()
+
+===== OPENPLC RUNTIME IMPLEMENTATION =====
+class UnexpectedEndOfStream(Exception): pass
+
+class runtime:
+    project_file = ""
+    project_name = ""
+    project_description = ""
+    runtime_status = "Stopped"
+    
+    def start_runtime(self):
+        if (self.status() == "Stopped"):
+            self.theprocess = subprocess.Popen(['./core/openplc'])  # XXX: iPAS
+            self.runtime_status = "Running"
+
+    def _rpc(self, msg, timeout=1000):
+        data = ""
+        if not self.runtime_status == "Running":
+            return data
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            s.connect(('localhost', 43628))
+            s.send(f'{msg}\n'.encode('utf-8'))
+            data = s.recv(timeout).decode('utf-8')
+            s.close()
+            self.runtime_status = "Running"
+        except socket.error as serr:
+            print(f'Socket error during {msg}, is the runtime active?')
+            self.runtime_status = "Stopped"
+        return data
+
+    def stop_runtime(self):
+        if (self.status() == "Running"):
+            self._rpc(f'quit()')
+            self.runtime_status = "Stopped"
+
+            while self.theprocess.poll() is None:  # XXX: iPAS, to prevent the defunct killed process.
+                time.sleep(1)  # https://www.reddit.com/r/learnpython/comments/776r96/defunct_python_process_when_using_subprocesspopen/
+    
+    def compile_program(self, st_file):
+        if (self.status() == "Running"):
+            self.stop_runtime()
+        
+        self.is_compiling = True
+        global compilation_status_str
+        global compilation_object
+        compilation_status_str = ""
+        
+        # Extract debug information from program
+        f = open('./st_files/' + st_file, "r")
+        combined_lines = f.read()
+        f.close()
+        combined_lines = combined_lines.split('\n')
+        program_lines = []
+        c_debug_lines = []
+
+        for line in combined_lines:
+            if line.startswith('(*DBG:') and line.endswith('*)'):
+                c_debug_lines.append(line[6:-2])
+            else:
+                program_lines.append(line)
+
+        if len(c_debug_lines) == 0:
+            c_debug = ''
+            # Could not find debug info on program uploaded
+            if os.path.isfile('./st_files/' + st_file + '.dbg'):
+                # Debugger info exists on file - open it
+                f = open('./st_files/' + st_file + '.dbg', "r")
+                c_debug = f.read()
+                f.close()
+            else:
+                # No debug info... probably a program generated from the old editor. Use the blank debug info just to compile the program
+                f = open('./core/debug.blank', "r")
+                c_debug = f.read()
+                f.close()
+
+            # Write c_debug file
+            f = open('./core/debug.cpp', "w")
+            f.write(c_debug)
+            f.close()
+
+            # Start compilation
+            a = subprocess.Popen(['./scripts/compile_program.sh', str(st_file)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            compilation_object = NonBlockingStreamReader(a.stdout)
+        else:
+            # Debug info was extracted from program
+            program = '\n'.join(program_lines)
+            c_debug = '\n'.join(c_debug_lines)
+
+            # Write c_debug file
+            f = open('./core/debug.cpp', "w")
+            f.write(c_debug)
+            f.close()
+
+            #Write program and debug files
+            f = open('./st_files/' + st_file, "w")
+            f.write(program)
+            f.close()
+            f = open('./st_files/' + st_file + '.dbg', "w")
+            f.write(c_debug)
+            f.close()
+
+            # Start compilation
+            a = subprocess.Popen(['./scripts/compile_program.sh', str(st_file)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            compilation_object = NonBlockingStreamReader(a.stdout)
+    
+    def compilation_status(self):
+        global compilation_status_str
+        global compilation_object
+        while compilation_object != None:
+            line = compilation_object.readline()
+            if not line: break
+            compilation_status_str += line
+        return compilation_status_str
+
+    def status(self):
+        if ('compilation_object' in globals()):
+            if (compilation_object.end_of_stream == False):
+                return "Compiling"
+
+        if not self._rpc('exec_time()', 10000):
+            self.runtime_status = "Stopped"
+
+        return self.runtime_status
+
+    def start_modbus(self, port_num):
+        return self._rpc(f'start_modbus({port_num})')
+
+    def stop_modbus(self):
+        return self._rpc(f'stop_modbus()')
+
+    def start_snap7(self):
+        return self._rpc(f'start_snap7()')
+
+    def stop_snap7(self):
+        return self._rpc(f'stop_snap7()')
+
+    def start_dnp3(self, port_num):
+        return self._rpc(f'start_dnp3({port_num})')
+        
+    def stop_dnp3(self):
+        return self._rpc(f'stop_dnp3()')
+                
+    def start_enip(self, port_num):
+        return self._rpc(f'start_enip({port_num})')
+
+    def stop_enip(self):
+        return self._rpc(f'stop_enip()')
+    
+    def start_pstorage(self, poll_rate):
+        return self._rpc(f'start_pstorage({poll_rate})')
+                
+    def stop_pstorage(self):
+        return self._rpc(f'stop_pstorage()')
+    
+    def logs(self):
+        return self._rpc(f'runtime_logs()',1000000)
+        
+    def exec_time(self):
+        return self._rpc(f'exec_time()',10000) or "N/A"
+
+===== PROGRAM CONTROL REFERENCES =====
+/workdir/webserver/openplc.py:78:    def start_runtime(self):
+/workdir/webserver/openplc.py:99:    def stop_runtime(self):
+/workdir/webserver/openplc.py:107:    def compile_program(self, st_file):
+/workdir/webserver/openplc.py:109:            self.stop_runtime()
+/workdir/webserver/openplc.py:112:        global compilation_status_str
+/workdir/webserver/openplc.py:114:        compilation_status_str = ""
+/workdir/webserver/openplc.py:150:            a = subprocess.Popen(['./scripts/compile_program.sh', str(st_file)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+/workdir/webserver/openplc.py:171:            a = subprocess.Popen(['./scripts/compile_program.sh', str(st_file)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+/workdir/webserver/openplc.py:174:    def compilation_status(self):
+/workdir/webserver/openplc.py:175:        global compilation_status_str
+/workdir/webserver/openplc.py:180:            compilation_status_str += line
+/workdir/webserver/openplc.py:181:        return compilation_status_str
+/workdir/webserver/startup_fix.py:5:compile_path = '/workdir/webserver/scripts/compile_program.sh'
+/workdir/webserver/startup_fix.py:11:rt.stop_runtime()
+/workdir/webserver/startup_fix.py:14:rt.start_runtime()
+/workdir/webserver/webserver.py:548:            dlog("START_PLC","Calling openplc_runtime.start_runtime()")
+/workdir/webserver/webserver.py:549:            openplc_runtime.start_runtime()
+/workdir/webserver/webserver.py:550:            dlog("START_PLC","Returned from start_runtime()")
+/workdir/webserver/webserver.py:580:            openplc_runtime.stop_runtime()
+/workdir/webserver/webserver.py:1034:def compile_program():
+/workdir/webserver/webserver.py:1062:            openplc_runtime.compile_program(st_file)
+/workdir/webserver/webserver.py:1072:        return openplc_runtime.compilation_status()
+/workdir/webserver/webserver.py:2605:                openplc_runtime.start_runtime()

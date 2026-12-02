@@ -1,0 +1,198 @@
+===== T4-05Q COMPILATION COMPLETION WORKFLOW =====
+2026-12-02T16:51:12+03:00
+
+===== COMPILATION PAGE JAVASCRIPT =====
+def draw_compiling_page():
+    return_str = draw_blank_page()
+    return_str += """
+                    <h2>Compiling program</h2>
+                    <textarea id='mytextarea' style='height:500px; resize:vertical'>
+loading logs...
+                    </textarea>
+                    <br><br><center><a href='dashboard' id='dashboard_button' class='button' style='background-color: #EDEDED; pointer-events: none; width: 310px; height: 53px; margin: 0px 20px 0px 20px;'><b>Go to Dashboard</b></a></center>
+                </div>
+            </div>
+        </div>
+    </body>
+
+    <script>
+        (function (global)
+        {
+            if(typeof (global) === "undefined")
+            {
+                throw new Error("window is undefined");
+            }
+
+            var _hash = "!";
+            var noBackPlease = function ()
+            {
+                global.location.href += "#";
+
+                // making sure we have the fruit available for juice....
+                // 50 milliseconds for just once do not cost much (^__^)
+                global.setTimeout(function ()
+                {
+                    global.location.href += "!";
+                }, 50);
+            };
+
+            // Earlier we had setInerval here....
+            global.onhashchange = function ()
+            {
+                if (global.location.hash !== _hash)
+                {
+                    global.location.hash = _hash;
+                }
+            };
+
+            global.onload = function ()
+            {
+                loadData();
+                noBackPlease();
+
+                // disables backspace on page except on input fields and textarea..
+                document.body.onkeydown = function (e)
+                {
+                    var elm = e.target.nodeName.toLowerCase();
+                    if (e.which === 8 && (elm !== 'input' && elm  !== 'textarea'))
+                    {
+                        e.preventDefault();
+                    }
+                    // stopping event bubbling up the DOM tree..
+                    e.stopPropagation();
+                };
+            };
+        })(window);
+
+        var req;
+
+        function loadData()
+        {
+            url = 'compilation-logs'
+            try
+            {
+                req = new XMLHttpRequest();
+            } catch (e)
+            {
+                try
+                {
+                    req = new ActiveXObject('Msxml2.XMLHTTP');
+                } catch (e)
+                {
+                    try
+                    {
+                        req = new ActiveXObject('Microsoft.XMLHTTP');
+                    } catch (oc)
+                    {
+                        alert('No AJAX Support');
+                        return;
+                    }
+                }
+            }
+
+            req.onreadystatechange = processReqChange;
+            req.open('GET', url, true);
+            req.send(null);
+        }
+
+        function processReqChange()
+        {
+            //If req shows 'complete'
+            if (req.readyState == 4)
+            {
+                compilation_logs = document.getElementById('mytextarea');
+                dashboard_button = document.getElementById('dashboard_button');
+
+                //If 'OK'
+                if (req.status == 200)
+                {
+                    //Update textarea text
+                    compilation_logs.value = req.responseText;
+                    if ((req.responseText.search("Compilation finished with errors!") != -1) || (req.responseText.search("Compilation finished successfully!") != -1))
+                    {
+                        dashboard_button.style.background='#0066FC'
+                        dashboard_button.style.pointerEvents='auto'
+                    }
+
+                    //Start a new update timer
+                    timeoutID = setTimeout('loadData()', 1000);
+                }
+                else
+                {
+                    compilation_logs.value = 'There was a problem retrieving the logs. Error: ' + req.statusText;
+                }
+
+===== DASHBOARD START AND STOP CONTROLS =====
+257-    global openplc_runtime
+258-    with runtime_lock:
+259-        status_str = ""
+260-        if (openplc_runtime.status() == "Running"):
+261-            status_str = "<center><h3 style='font-family:\"Roboto\", sans-serif; font-size:18px; color:white; padding:0px 0px 0px 0px;'>Status: <i>Running</i></span></center></h3>"
+262:            status_str += "<a href='stop_plc' class='button' style='width: 210px; height: 53px; margin: 0px 20px 0px 20px;'><b>Stop PLC</b></a>"
+263-        else:
+264-            status_str = "<center><h3 style='font-family:\"Roboto\", sans-serif; font-size:18px; color:white; padding:0px 0px 0px 0px;'>Status: <i>Stopped</i></span></center></h3>"
+265:            status_str += "<a href='start_plc' class='button' style='width: 210px; height: 53px; margin: 0px 20px 0px 20px;'><b>Start PLC</b></a>"
+266-
+267-        return status_str
+268-
+269-
+270-def draw_blank_page():
+271-    return_str = pages.w3_style + pages.dashboard_head + draw_top_div() + """
+272-            <div class='main'>
+273-                <div class='w3-sidebar w3-bar-block' style='width:250px; background-color:#1F1F1F'>
+274-                    <br>
+275-                    <br>
+276-                    <div class="w3-bar-item"><img src="/static/home-icon-64x64.png" alt="Dashboard" style="width:47px;height:32px;padding:0px 15px 0px 0px;float:left"><p style='font-family:"Roboto", sans-serif; font-size:20px; color:white;margin: 2px 0px 0px 0px'>Dashboard</p></div>
+277-                    <div class="w3-bar-item"><img src='/static/programs-icon-64x64.png' alt='Programs' style='width:47px;height:32px;padding:0px 15px 0px 0px;float:left'><p style='font-family:\"Roboto\", sans-serif; font-size:20px; color:white;margin: 2px 0px 0px 0px'>Programs</p></div>
+--
+527-        return 'Error opening DB'
+528-
+529-    return pages.login_head + pages.bad_login_body
+530-
+531-
+532:@app.route('/start_plc')
+533:def start_plc():
+534-    global openplc_runtime
+535-    with runtime_lock:
+536-
+537:        dlog("START_PLC","HTTP /start_plc entered")
+538-
+539-        if not flask_login.current_user.is_authenticated:
+540-            dlog("START_PLC","User not authenticated")
+541-            return flask.redirect(flask.url_for('login'))
+542-
+543-        try:
+544-            dlog("START_PLC","Stopping monitor")
+545-            monitor.stop_monitor()
+546-            dlog("START_PLC","Monitor stopped")
+547-
+548-            dlog("START_PLC","Calling openplc_runtime.start_runtime()")
+549-            openplc_runtime.start_runtime()
+--
+564-
+565-            dlog("START_PLC","Redirecting to dashboard")
+566-            return flask.redirect(flask.url_for('dashboard'))
+567-
+568-        except Exception as e:
+569:            dlog("START_PLC","EXCEPTION in /start_plc")
+570-            traceback.print_exc()
+571-            return f"Start PLC failed: {e}", 500
+572-
+573:@app.route('/stop_plc')
+574:def stop_plc():
+575-    global openplc_runtime
+576-    with runtime_lock:
+577-        if (flask_login.current_user.is_authenticated == False):
+578-            return flask.redirect(flask.url_for('login'))
+579-        else:
+580-            openplc_runtime.stop_runtime()
+581-            time.sleep(1)
+582-            monitor.stop_monitor()
+583-            return flask.redirect(flask.url_for('dashboard'))
+584-
+585-
+586-@app.route('/runtime_logs')
+
+===== RESTORE PROGRAM FILES =====
+-rw-r--r--. 1 root root 7575 Dec  2 13:38 /workdir/webserver/st_files/175835.st
+-rw-r--r--. 1 1000 1000 7847 Nov 27 10:11 /workdir/webserver/st_files/175835.st.dbg

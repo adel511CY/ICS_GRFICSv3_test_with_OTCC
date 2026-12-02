@@ -1,0 +1,41 @@
+===== T4-05A PLC BACKUP INVENTORY =====
+2026-12-02T14:45:58+03:00
+
+===== PLC BACKUP AND PROGRAM FILES =====
+2026-11-27 13:11 7575 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/PLC_Backup/T3-03_PreHardening_2026-11-29/326339.st
+2026-11-29 01:03 172347 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Captures/T2-18_HMI_PLC_Modbus.pcap
+2026-11-29 01:03 3103 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-12_PLC_Selected_Port_Scan.nmap
+2026-11-29 01:03 357 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-37_PLC_Modbus_Connectivity.txt
+2026-11-29 01:03 3747 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-12_PLC_Selected_Port_Scan_Run.txt
+2026-11-29 01:03 4156 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-12_PLC_Selected_Port_Scan.xml
+2026-11-29 01:03 454 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-12_PLC_Selected_Port_Scan.gnmap
+2026-11-29 18:25 1971 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-03_PLC_Program_Source_Inspection.txt
+2026-11-29 18:30 1682 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-03B_Active_PLC_Program_Identification.txt
+2026-11-29 18:39 585 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-03_PLC_Backup_SHA256.txt
+2026-11-29 22:39 2091 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Firewall/Backups/T3-11_PreChange_Firewall_Backup.txt
+2026-11-29 22:45 1087 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-12_Clean_Firewall_Backup.txt
+2026-11-29 22:57 388 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-16_Firewall_Backup_Validation.txt
+2026-11-29 22:59 691 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Firewall/Backups/T3-17_Filter_Ruleset_Backup.rules
+2026-11-30 22:33 384 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-42_HMI_PLC_Test_Preflight.txt
+2026-11-30 22:35 1322 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-43_HMI_PLC_PostHardening_Test.txt
+2026-12-01 00:35 467 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-55_Change_Log_Safety_Backup.txt
+2026-12-01 00:54 490 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-60A_PLC_Service_Verification.txt
+2026-12-01 19:15 1768 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03C_PLC_Program_File_Discovery.txt
+2026-12-01 19:17 1901 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03E_PLC_Program_Identification.txt
+2026-12-01 19:17 665 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03D_OpenPLC_ST_Discovery.txt
+2026-12-01 19:18 1942 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03F_OpenPLC_Active_Program_Investigation.txt
+2026-12-01 23:25 3406 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt
+2026-12-01 23:25 735 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt
+2026-12-01 23:27 9669 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03I_Active_PLC_Program_Source_Review.txt
+2026-12-02 01:39 4464 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03V_PLC_Modbus_Register_Map_Review.txt
+2026-12-02 01:40 6126 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03W_OpenPLC_Modbus_Server_Mapping.txt
+2026-12-02 01:41 4902 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03X_OpenPLC_Holding_Register_Mapping.txt
+2026-12-02 01:42 10955 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03Y_OpenPLC_Write_Memory_Mapping.txt
+2026-12-02 14:45 108 bytes /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-05A_PLC_Backup_Inventory.txt
+
+===== PLC CONTAINER MOUNTS =====
+volume /var/lib/docker/volumes/plc_volume/_data -> /docker_persistent
+
+
+===== PLC CONTAINER STATUS =====
+Name=plc Status=Up 28 minutes (healthy)

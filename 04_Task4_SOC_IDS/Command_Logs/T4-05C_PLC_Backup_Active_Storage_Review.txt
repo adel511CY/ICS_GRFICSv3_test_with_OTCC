@@ -1,0 +1,94 @@
+===== T4-05C PLC BACKUP AND ACTIVE STORAGE REVIEW =====
+2026-12-02T15:56:24+03:00
+
+===== COMPLETE BACKUP DIRECTORY =====
+326339.st | 7575 bytes
+326339.st.dbg | 7847 bytes
+active_program | 10 bytes
+
+===== BACKUP FILE HASHES =====
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/PLC_Backup/T3-03_PreHardening_2026-11-29/326339.st
+743ce2b06cb81a470b99186ebb820f301579bd4542b47abf96bbf071531cd3a1  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/PLC_Backup/T3-03_PreHardening_2026-11-29/326339.st.dbg
+4e2d05e710de50c4c4a542afb9d382114a61911f3677f866b6d5d677a35b5ee6  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/PLC_Backup/T3-03_PreHardening_2026-11-29/active_program
+
+===== CURRENT PLC PERSISTENT STORAGE =====
+/var/lib/docker/volumes/plc_volume/_data/active_program | 10 bytes
+/var/lib/docker/volumes/plc_volume/_data/dnp3.cfg | 2006 bytes
+/var/lib/docker/volumes/plc_volume/_data/mbconfig.cfg | 4101 bytes
+/var/lib/docker/volumes/plc_volume/_data/openplc.db | 53248 bytes
+/var/lib/docker/volumes/plc_volume/_data/persistent.file | 0 bytes
+/var/lib/docker/volumes/plc_volume/_data/st_files/326339.st | 7575 bytes
+/var/lib/docker/volumes/plc_volume/_data/st_files/326339.st.dbg | 7847 bytes
+/var/lib/docker/volumes/plc_volume/_data/st_files/655326.st | 6475 bytes
+/var/lib/docker/volumes/plc_volume/_data/st_files/655326.st.dbg | 6582 bytes
+/var/lib/docker/volumes/plc_volume/_data/st_files/690525.st | 6889 bytes
+/var/lib/docker/volumes/plc_volume/_data/st_files/690525.st.dbg | 7169 bytes
+/var/lib/docker/volumes/plc_volume/_data/st_files/blank_program.st | 270 bytes
+/var/lib/docker/volumes/plc_volume/_data/st_files/blank_program.st.dbg | 1711 bytes
+/var/lib/docker/volumes/plc_volume/_data/st_files/st_files | 0 bytes
+
+===== PREVIOUS ACTIVE PROGRAM INVESTIGATION =====
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-3-===== STARTUP SCRIPT =====
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-4-#!/bin/bash
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:5:if [ -d "/docker_persistent" ]; then
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:6:    mkdir -p /docker_persistent/st_files
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:7:    cp -vn /workdir/webserver/dnp3_default.cfg /docker_persistent/dnp3.cfg
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:8:    cp -vn /workdir/webserver/openplc_default.db /docker_persistent/openplc.db
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:9:    cp -vn /workdir/webserver/active_program_default /docker_persistent/active_program
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:10:    cp -vn /workdir/webserver/mbconfig_default.cfg /docker_persistent/mbconfig.cfg
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:11:    cp -vnr /workdir/webserver/st_files_default/* /docker_persistent/st_files/ || true
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-12-fi
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-13-cd "/workdir/webserver"
+--
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-19-drwxr-xr-x. 1 root root   23 Nov 11 23:05 ..
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-20-drwxr-xr-x. 2 root root   97 Nov 27 10:11 __pycache__
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:21:lrwxrwxrwx. 1 root root   33 Nov 11 23:05 active_program -> /docker_persistent/active_program
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:22:-rw-r--r--. 1 root root    9 Nov 11 22:55 active_program_default
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-23--rw-r--r--. 1 root root 4.5K Nov 11 22:55 check_openplc_db.py
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-24-drwxr-xr-x. 1 root root 4.0K Nov 11 23:05 core
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:25:lrwxrwxrwx. 1 root root   27 Nov 11 23:05 dnp3.cfg -> /docker_persistent/dnp3.cfg
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-26--rw-r--r--. 1 root root 2.0K Nov 11 22:55 dnp3_default.cfg
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-27--rwxr-xr-x. 1 root root 8.4M Nov 11 23:05 iec2c
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-28-drwxr-xr-x. 1 root root   45 Nov 11 22:55 lib
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:29:lrwxrwxrwx. 1 root root   31 Nov 11 23:05 mbconfig.cfg -> /docker_persistent/mbconfig.cfg
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-30--rw-r--r--. 1 root root 4.1K Nov 11 22:55 mbconfig_default.cfg
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-31--rw-r--r--. 1 root root 6.2K Nov 11 22:55 monitoring.py
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:32:lrwxrwxrwx. 1 root root   29 Nov 11 23:05 openplc.db -> /docker_persistent/openplc.db
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-33--rw-r--r--. 1 root root 7.3K Nov 11 22:55 openplc.py
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-34--rw-r--r--. 1 root root  52K Nov 11 22:55 openplc_default.db
+--
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-45-drwxr-xr-x. 3 root root  121 Nov 30 20:55 .
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-46-drwxr-xr-x. 1 root root   32 Nov 29 15:36 ..
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:47:-rw-r--r--. 1 root root   10 Nov 11 23:05 active_program
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-48--rw-r--r--. 1 root root 2.0K Nov 27 10:11 dnp3.cfg
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-49--rw-r--r--. 1 root root 4.1K Nov 27 10:11 mbconfig.cfg
+--
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-51--rw-r--r--. 1 root root    0 Nov 11 23:05 persistent.file
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt-52-drwxr-xr-x. 2 root root  188 Nov 27 10:11 st_files
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:53:/docker_persistent/active_program | 10 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:54:/docker_persistent/persistent.file | 0 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:55:/docker_persistent/st_files/326339.st | 7575 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:56:/docker_persistent/st_files/326339.st.dbg | 7847 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:57:/docker_persistent/st_files/655326.st | 6475 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:58:/docker_persistent/st_files/655326.st.dbg | 6582 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:59:/docker_persistent/st_files/690525.st | 6889 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:60:/docker_persistent/st_files/690525.st.dbg | 7169 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:61:/docker_persistent/st_files/blank_program.st | 270 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:62:/docker_persistent/st_files/blank_program.st.dbg | 1711 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:63:/docker_persistent/st_files/st_files | 0 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:64:/docker_persistent/dnp3.cfg | 2006 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:65:/docker_persistent/openplc.db | 53248 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03G_OpenPLC_Storage_Startup_Review.txt:66:/docker_persistent/mbconfig.cfg | 4101 bytes
+--
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt-2-2026-12-01T23:25:29+03:00
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt-3-===== ACTIVE PROGRAM IDENTIFIER =====
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt:4:326339.st
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt-5-
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt-6-===== ACTIVE PROGRAM LINK =====
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt:7:/docker_persistent/active_program
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt-8-===== MATCHING PROGRAM FILES =====
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt-9-total 56
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt:10:-rw-r--r--. 1 root root 7575 Nov 27 10:11 326339.st
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt:11:-rw-r--r--. 1 root root 7847 Nov 27 10:11 326339.st.dbg
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt-12--rw-r--r--. 1 root root 6475 Nov 27 10:11 655326.st
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-03H_Active_PLC_Program_Identification.txt-13--rw-r--r--. 1 root root 6582 Nov 27 10:11 655326.st.dbg

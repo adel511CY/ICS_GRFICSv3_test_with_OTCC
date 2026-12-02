@@ -1,0 +1,121 @@
+===== T4-05J OPENPLC UPLOAD AND DATABASE REVIEW =====
+2026-12-02T16:24:08+03:00
+
+===== UPLOAD HANDLER =====
+@app.route('/upload-program', methods=['GET', 'POST'])
+def upload_program():
+    if (flask_login.current_user.is_authenticated == False):
+        return flask.redirect(flask.url_for('login'))
+    else:
+        if (openplc_runtime.status() == "Compiling"): return draw_compiling_page()
+        if ('file' not in flask.request.files):
+            return draw_blank_page() + "<h2>Error</h2><p>You need to select a file to be uploaded!<br><br>Use the back-arrow on your browser to return</p></div></div></div></body></html>"
+        prog_file = flask.request.files['file']
+        if (prog_file.filename == ''):
+            return draw_blank_page() + "<h2>Error</h2><p>You need to select a file to be uploaded!<br><br>Use the back-arrow on your browser to return</p></div></div></div></body></html>"
+
+        filename = str(random.randint(1,1000000)) + ".st"
+        prog_file.save(os.path.join('st_files', filename))
+
+        return_str = pages.w3_style + pages.style + draw_top_div()
+        return_str += """
+            <div class='main'>
+                <div class='w3-sidebar w3-bar-block' style='width:250px; background-color:#1F1F1F'>
+                    <br>
+                    <br>
+                    <a href="dashboard" class="w3-bar-item w3-button"><img src="/static/home-icon-64x64.png" alt="Dashboard" style="width:47px;height:32px;padding:0px 15px 0px 0px;float:left"><p style='font-family:"Roboto", sans-serif; font-size:20px; color:white;margin: 2px 0px 0px 0px'>Dashboard</p></a>
+                    <a href="programs" class="w3-bar-item w3-button" style="background-color:#0066FC; padding-right:0px;padding-top:0px;padding-bottom:0px"><img src="/static/programs-icon-64x64.png" alt="Programs" style="width:47px;height:39px;padding:7px 15px 0px 0px;float:left"><img src="/static/arrow.png" style="width:17px;height:49px;padding:0px 0px 0px 0px;margin: 0px 0px 0px 0px; float:right"><p style='font-family:"Roboto", sans-serif; font-size:20px; color:white;margin: 10px 0px 0px 0px'>Programs</p></a>
+                    <a href='modbus' class='w3-bar-item w3-button'><img src='/static/modbus-icon-512x512.png' alt='Modbus' style='width:47px;height:32px;padding:0px 15px 0px 0px;float:left'><p style='font-family:\"Roboto\", sans-serif; font-size:20px; color:white;margin: 2px 0px 0px 0px'>Slave Devices</p></a>
+                    <a href='monitoring' class='w3-bar-item w3-button'><img src='/static/monitoring-icon-64x64.png' alt='Monitoring' style='width:47px;height:32px;padding:0px 15px 0px 0px;float:left'><p style='font-family:\"Roboto\", sans-serif; font-size:20px; color:white;margin: 2px 0px 0px 0px'>Monitoring</p></a>
+                    <a href='hardware' class='w3-bar-item w3-button'><img src='/static/hardware-icon-980x974.png' alt='Hardware' style='width:47px;height:32px;padding:0px 15px 0px 0px;float:left'><p style='font-family:\"Roboto\", sans-serif; font-size:20px; color:white;margin: 2px 0px 0px 0px'>Hardware</p></a>
+                    <a href='users' class='w3-bar-item w3-button'><img src='/static/users-icon-64x64.png' alt='Users' style='width:47px;height:32px;padding:0px 15px 0px 0px;float:left'><p style='font-family:\"Roboto\", sans-serif; font-size:20px; color:white;margin: 2px 0px 0px 0px'>Users</p></a>
+                    <a href='settings' class='w3-bar-item w3-button'><img src='/static/settings-icon-64x64.png' alt='Settings' style='width:47px;height:32px;padding:0px 15px 0px 0px;float:left'><p style='font-family:\"Roboto\", sans-serif; font-size:20px; color:white;margin: 2px 0px 0px 0px'>Settings</p></a>
+                    <a href='logout' class='w3-bar-item w3-button'><img src='/static/logout-icon-64x64.png' alt='Logout' style='width:47px;height:32px;padding:0px 15px 0px 0px;float:left'><p style='font-family:\"Roboto\", sans-serif; font-size:20px; color:white;margin: 2px 0px 0px 0px'>Logout</p></a>
+                    <br>
+                    <br>"""
+        return_str += draw_status()
+        return_str += """
+        </div>
+            <div style="margin-left:320px; margin-right:70px">
+                <div style="w3-container">
+                    <br>
+                    <h2>Program Info</h2>
+                    <br>
+                    <form id      = "uploadForm"
+                        enctype   = "multipart/form-data"
+                        action    = "upload-program-action"
+                        method    = "post"
+                        onsubmit  = "return validateForm()">
+
+                        <label for='prog_name'><b>Name</b></label>
+                        <input type='text' id='prog_name' name='prog_name' placeholder='My Program v1.0'>
+                        <label for='prog_descr'><b>Description</b></label>
+                        <textarea type='text' rows='10' style='resize:vertical' id='prog_descr' name='prog_descr' placeholder='Insert the program description here'></textarea>"""
+        return_str += "<label for='prog_file'><b>File</b></label><input type='text' id='program_file' name='program_file' value='" + filename + "' disabled>"
+        return_str += "<label for='prog_date'><b>Date Uploaded</b></label><input type='text' id='prog_date' name='prog_date' value='" + time.strftime('%b %d, %Y - %I:%M%p', time.localtime(int(time.time()))) + "' disabled>"
+        return_str += "<input type='hidden' value='" + filename + "' id='prog_file' name='prog_file'/>"
+        return_str += "<input type='hidden' value='" + str(int(time.time())) + "' id='epoch_time' name='epoch_time'/>"
+        return_str += """
+                        <br>
+                        <br>
+                        <center><input type="submit" class="button" style="font-weight:bold; width: 310px; height: 53px; margin: 0px 20px 0px 20px;" value="Upload program"></center>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </body>
+
+    <script type="text/javascript">
+        function validateForm()
+        {
+            var progname = document.forms["uploadForm"]["prog_name"].value;
+            if (progname == "")
+            {
+                alert("Program Name cannot be blank");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</html>"""
+
+        return return_str
+
+
+
+===== PROGRAM DATABASE METADATA =====
+Journal mode: delete
+
+Programs table:
+('Chemical Plant', '', '690525.st', 1758907672)
+('Chemical Reactor', '', '326339.st', 1768493681)
+
+Start run mode:
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+sqlite3.OperationalError: no such column: Name
+
+===== CURRENT PERSISTENT DATA FILES =====
+total 68
+drwxr-xr-x. 3 root root   121 Nov 30 23:55 .
+drwx-----x. 3 root root    19 Nov 27 13:10 ..
+-rw-r--r--. 1 root root    10 Nov 12 02:05 active_program
+-rw-r--r--. 1 root root  2006 Nov 27 13:11 dnp3.cfg
+-rw-r--r--. 1 root root  4101 Nov 27 13:11 mbconfig.cfg
+-rw-r--r--. 1 root root 53248 Nov 30 23:55 openplc.db
+-rw-r--r--. 1 root root     0 Nov 12 02:05 persistent.file
+drwxr-xr-x. 2 root root   188 Nov 27 13:11 st_files
+
+===== PROGRAM SOURCE AND DEBUG FILES =====
+total 56
+drwxr-xr-x. 2 root root  188 Nov 27 13:11 .
+drwxr-xr-x. 3 root root  121 Nov 30 23:55 ..
+-rw-r--r--. 1 root root 7575 Nov 27 13:11 326339.st
+-rw-r--r--. 1 root root 7847 Nov 27 13:11 326339.st.dbg
+-rw-r--r--. 1 root root 6475 Nov 27 13:11 655326.st
+-rw-r--r--. 1 root root 6582 Nov 27 13:11 655326.st.dbg
+-rw-r--r--. 1 root root 6889 Nov 27 13:11 690525.st
+-rw-r--r--. 1 root root 7169 Nov 27 13:11 690525.st.dbg
+-rw-r--r--. 1 root root  270 Nov 27 13:11 blank_program.st
+-rw-r--r--. 1 root root 1711 Nov 27 13:11 blank_program.st.dbg
+-rw-r--r--. 1 root root    0 Nov 27 13:11 st_files

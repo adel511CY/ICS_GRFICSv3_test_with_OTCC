@@ -1,0 +1,24 @@
+===== T4-04E ROUTER FIREWALL CHAIN ANALYSIS =====
+2026-12-02T14:35:26+03:00
+
+===== LOGDROP CHAIN RULES =====
+-N LOGDROP
+-A LOGDROP -m limit --limit 5/sec -j NFLOG --nflog-prefix "FW DROP: " --nflog-group 1
+-A LOGDROP -j DROP
+
+===== FORWARD CHAIN WITH COUNTERS =====
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1     4587  291K ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3        1    60 ACCEPT     6    --  *      *       192.168.90.107       192.168.95.2         tcp dpt:502
+4        0     0 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.107       tcp dpt:8080
+5        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+6        0     0 ACCEPT     0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+7        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+===== LOGDROP CHAIN WITH COUNTERS =====
+Chain LOGDROP (2 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 NFLOG      0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 5/sec burst 5 nflog-prefix "FW DROP: " nflog-group 1
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           

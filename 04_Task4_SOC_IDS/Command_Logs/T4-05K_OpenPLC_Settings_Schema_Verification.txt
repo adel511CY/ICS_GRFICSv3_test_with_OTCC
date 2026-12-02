@@ -1,0 +1,16 @@
+===== T4-05K OPENPLC SETTINGS SCHEMA =====
+2026-12-02T16:25:42+03:00
+===== SETTINGS TABLE COLUMNS =====
+(0, 'Key', 'TEXT', 1, None, 1)
+(1, 'Value', 'TEXT', 1, None, 0)
+
+===== START RUN MODE RECORD =====
+('Start_run_mode', 'true')
+
+===== ACTIVE PROGRAM DATABASE RECORD =====
+('Chemical Reactor', '', '326339.st')
+
+===== BACKUP SOURCE DEBUG INFORMATION =====
+Inline debug markers: 0
+Debug sidecar exists: True
+Debug sidecar size: 7847
