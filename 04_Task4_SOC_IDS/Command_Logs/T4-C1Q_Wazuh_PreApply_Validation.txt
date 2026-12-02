@@ -1,0 +1,37 @@
+===== T4-C1Q WAZUH FIREWALL PRE-APPLY VALIDATION =====
+2026-12-02T20:25:23+03:00
+
+===== PENDING CONFIGURATION RULES =====
+
+===== CURRENT LIVE FORWARD RULES =====
+-P FORWARD DROP
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -s 192.168.90.107/32 -d 192.168.95.2/32 -p tcp -m tcp --dport 502 -j ACCEPT
+-A FORWARD -s 192.168.95.5/32 -d 192.168.90.107/32 -p tcp -m tcp --dport 8080 -j ACCEPT
+-A FORWARD -j LOGDROP
+-A FORWARD -s 192.168.95.0/24 -j ACCEPT
+-A FORWARD -j LOGDROP
+
+===== PERSISTENT ACTIVE RULESET =====
+*nat
+:PREROUTING ACCEPT [0:0]
+COMMIT
+*filter
+:INPUT ACCEPT [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+:LOGDROP - [0:0]
+:LOGREJECT - [0:0]
+-A LOGDROP -m limit --limit 5/second -j NFLOG --nflog-group 1 --nflog-prefix "FW DROP: " 
+-A LOGDROP -j DROP
+-A LOGREJECT -m limit --limit 5/second -j NFLOG --nflog-group 1 --nflog-prefix "FW REJECT: " 
+-A LOGREJECT -j REJECT
+-A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -p tcp -s 192.168.90.107 -d 192.168.95.2 --dport 502 -j ACCEPT
+-A FORWARD -p tcp -s 192.168.95.5 -d 192.168.90.107 --dport 8080 -j ACCEPT
+-A FORWARD -s 0.0.0.0/0 -d 0.0.0.0/0 -j LOGDROP
+-A FORWARD -s 192.168.95.0/24 -j ACCEPT
+-A FORWARD -j LOGDROP
+COMMIT

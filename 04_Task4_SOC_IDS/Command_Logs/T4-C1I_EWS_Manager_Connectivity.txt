@@ -1,0 +1,32 @@
+===== T4-C1I EWS TO WAZUH MANAGER CONNECTIVITY =====
+2026-12-02T18:51:57+03:00
+
+===== REGISTERED WAZUH AGENTS =====
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: scadalts, IP: any, Active
+
+
+===== EWS TCP CONNECTION TO MANAGER =====
+FAIL: TCP 1514 not reachable
+
+===== EWS AGENT CONNECTION LOG =====
+2026/12/02 15:44:35 wazuh-agentd: INFO: Requesting a key from server: 192.168.90.20
+2026/12/02 15:46:50 wazuh-agentd: ERROR: (1208): Unable to connect to enrollment service at '[192.168.90.20]:1515'
+2026/12/02 15:46:55 wazuh-agentd: INFO: Requesting a key from server: 192.168.90.20
+2026/12/02 15:49:10 wazuh-agentd: ERROR: (1208): Unable to connect to enrollment service at '[192.168.90.20]:1515'
+2026/12/02 15:49:20 wazuh-agentd: INFO: Requesting a key from server: 192.168.90.20
+2026/12/02 15:51:34 wazuh-agentd: ERROR: (1208): Unable to connect to enrollment service at '[192.168.90.20]:1515'
+2026/12/02 15:51:49 wazuh-agentd: INFO: Requesting a key from server: 192.168.90.20
+
+===== CURRENT ROUTER FORWARD RULES =====
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1     6146  389K ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3       14   840 ACCEPT     6    --  *      *       192.168.90.107       192.168.95.2         tcp dpt:502
+4        0     0 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.107       tcp dpt:8080
+5       47  2820 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+6        0     0 ACCEPT     0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+7        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           

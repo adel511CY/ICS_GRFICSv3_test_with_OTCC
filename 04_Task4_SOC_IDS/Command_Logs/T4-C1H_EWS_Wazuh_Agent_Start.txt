@@ -1,0 +1,53 @@
+===== T4-C1H EWS WAZUH AGENT START =====
+2026-12-02T18:44:31+03:00
+
+===== VERIFY MANAGER DNS =====
+172.18.0.8      wazuh
+
+===== START EWS WAZUH AGENT =====
+Starting Wazuh v4.14.4...
+Started wazuh-execd...
+Started wazuh-agentd...
+Started wazuh-syscheckd...
+Started wazuh-logcollector...
+Started wazuh-modulesd...
+Completed.
+
+===== EWS AGENT STATUS =====
+wazuh-modulesd is running...
+wazuh-logcollector is running...
+wazuh-syscheckd is running...
+wazuh-agentd is running...
+wazuh-execd is running...
+
+===== EWS AGENT LOGS =====
+2026/12/02 15:44:35 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/httpd/logs'
+2026/12/02 15:44:35 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/utmpx'
+2026/12/02 15:44:35 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/wtmpx'
+2026/12/02 15:44:35 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/cups/certs'
+2026/12/02 15:44:35 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/dumpdates'
+2026/12/02 15:44:35 wazuh-syscheckd: INFO: (6206): Ignore 'file' entry '/etc/svc/volatile'
+2026/12/02 15:44:35 wazuh-syscheckd: INFO: (6207): Ignore 'file' sregex '.log$|.swp$'
+2026/12/02 15:44:35 wazuh-syscheckd: INFO: (6004): No diff for file: '/etc/ssl/private.key'
+2026/12/02 15:44:35 wazuh-syscheckd: INFO: (6016): Directory set for real time monitoring: '/home/engineer/Desktop'.
+2026/12/02 15:44:35 wazuh-syscheckd: INFO: (6000): Starting daemon...
+2026/12/02 15:44:35 wazuh-syscheckd: INFO: (6010): File integrity monitoring scan frequency: 43200 seconds
+2026/12/02 15:44:35 wazuh-syscheckd: INFO: (6008): File integrity monitoring scan started.
+2026/12/02 15:44:36 wazuh-logcollector: INFO: Monitoring output of command(360): df -P
+2026/12/02 15:44:36 wazuh-logcollector: INFO: Monitoring full output of command(360): netstat -tulpn | sed 's/\([[:alnum:]]\+\)\ \+[[:digit:]]\+\ \+[[:digit:]]\+\ \+\(.*\):\([[:digit:]]*\)\ \+\([0-9\.\:\*]\+\).\+\ \([[:digit:]]*\/[[:alnum:]\-]*\).*/\1 \2 == \3 == \4 \5/' | sort -k 4 -g | sed 's/ == \(.*\) ==/:\1/' | sed 1,2d
+2026/12/02 15:44:36 wazuh-logcollector: INFO: Monitoring full output of command(360): last -n 20
+2026/12/02 15:44:36 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/ossec/logs/active-responses.log'.
+2026/12/02 15:44:37 wazuh-modulesd: INFO: Started (pid: 848).
+2026/12/02 15:44:37 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+2026/12/02 15:44:37 wazuh-modulesd:control: INFO: Starting control thread.
+2026/12/02 15:44:37 wazuh-modulesd:ciscat: INFO: Module disabled. Exiting...
+2026/12/02 15:44:37 sca: INFO: Module started.
+2026/12/02 15:44:37 sca: INFO: Loaded policy '/var/ossec/ruleset/sca/cis_ubuntu22-04.yml'
+2026/12/02 15:44:37 wazuh-modulesd:osquery: INFO: Module disabled. Exiting...
+2026/12/02 15:44:37 wazuh-logcollector: INFO: (1950): Analyzing file: '/var/log/dpkg.log'.
+2026/12/02 15:44:38 sca: INFO: Starting Security Configuration Assessment scan.
+2026/12/02 15:44:38 wazuh-logcollector: INFO: Started (pid: 837).
+2026/12/02 15:44:39 sca: INFO: Starting evaluation of policy: '/var/ossec/ruleset/sca/cis_ubuntu22-04.yml'
+2026/12/02 15:44:40 wazuh-modulesd:syscollector: INFO: Module started.
+2026/12/02 15:44:40 wazuh-modulesd:syscollector: INFO: Starting evaluation.
+2026/12/02 15:44:48 wazuh-logcollector: INFO: (9203): Monitoring journal entries.

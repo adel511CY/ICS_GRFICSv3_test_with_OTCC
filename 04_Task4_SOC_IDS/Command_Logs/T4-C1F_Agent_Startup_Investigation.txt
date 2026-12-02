@@ -1,0 +1,101 @@
+===== T4-C1F AGENT STARTUP INVESTIGATION =====
+2026-12-02T18:39:32+03:00
+
+===== EWS PROCESS TREE =====
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 15:23 ?        00:00:02 /usr/bin/python3 /usr/bin/supervisord -n -c /etc/supervisor/supervisord.conf
+root          13       1  0 15:24 ?        00:00:00 bash /opt/noVNC/utils/novnc_proxy --vnc localhost:5900 --listen 6080
+root          16       1  0 15:24 ?        00:00:02 /usr/bin/python3 /opt/noise_floor/ews_nudge.py
+root          25      13  0 15:24 ?        00:00:05 python3 -m websockify --web /opt/noVNC 6080 localhost:5900
+root          67       1  0 15:24 ?        00:00:01 /usr/bin/Xvfb :1 -screen 0 1280x720x24 -ac +extension GLX +render -noreset
+root          68       1  0 15:24 ?        00:00:00 su - engineer -c export DISPLAY=:1; exec startxfce4
+engineer      69      68  0 15:24 ?        00:00:00 xfce4-session
+root          72       1  0 15:24 ?        00:00:04 x11vnc -display :1 -forever -shared -rfbport 5900 -repeat -noxdamage -o /var/log/x11vnc.log
+engineer      98       1  0 15:24 ?        00:00:00 dbus-launch --autolaunch 2f5857e33b666dceb7c0e99a6af4f688 --binary-syntax --close-stderr
+engineer      99       1  0 15:24 ?        00:00:00 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+engineer     102       1  0 15:24 ?        00:00:00 /usr/bin/dbus-launch --sh-syntax --exit-with-session xfce4-session
+engineer     103       1  0 15:24 ?        00:00:00 /usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+engineer     107       1  0 15:24 ?        00:00:02 /usr/lib/x86_64-linux-gnu/xfce4/xfconf/xfconfd
+engineer     117      69  0 15:24 ?        00:00:01 xfwm4
+engineer     140      69  0 15:24 ?        00:00:00 xfsettingsd
+engineer     143      69  0 15:24 ?        00:00:07 xfce4-panel
+engineer     147      69  0 15:24 ?        00:00:00 Thunar --daemon
+engineer     153      69  0 15:24 ?        00:00:01 xfdesktop
+engineer     157     143  0 15:24 ?        00:00:00 /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libsystray.so 6 29360136 systray Status Tray Plugin Provides status notifier items (application indicators) and legacy systray items
+engineer     162     143  0 15:24 ?        00:00:03 /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libpulseaudio-plugin.so 8 29360137 pulseaudio PulseAudio Plugin Adjust the audio volume of the PulseAudio sound system
+engineer     163     143  0 15:24 ?        00:00:00 /usr/lib/x86_64-linux-gnu/xfce4/panel/wrapper-2.0 /usr/lib/x86_64-linux-gnu/xfce4/panel/plugins/libactions.so 14 29360138 actions Action Buttons Log out, lock or other system actions
+root         590       0  0 15:39 ?        00:00:00 ps -ef
+
+===== EWS STARTUP CONFIGURATION REFERENCES =====
+/etc/init.d/wazuh-agent:3:# Copyright (C) 2015, Wazuh Inc.
+/etc/init.d/wazuh-agent:4:# OSSEC         Controls Wazuh
+/etc/init.d/wazuh-agent:16:# Short-Description: Start and stop Wazuh
+/etc/init.d/wazuh-agent:17:# Description:       Controls Wazuh daemons
+/etc/init.d/wazuh-agent:21:WAZUH_HOME=/var/ossec
+/etc/init.d/wazuh-agent:22:WAZUH_CONTROL="$WAZUH_HOME/bin/wazuh-control"
+/etc/init.d/wazuh-agent:25:    ${WAZUH_CONTROL} start
+/etc/init.d/wazuh-agent:29:    ${WAZUH_CONTROL} stop
+/etc/init.d/wazuh-agent:33:    ${WAZUH_CONTROL} status
+/usr/local/bin/start.sh:13:if getent hosts wazuh >/dev/null 2>&1; then
+/usr/local/bin/start.sh:14:    /var/ossec/bin/wazuh-control start || true
+/usr/local/bin/start.sh:16:    echo "[EWS] Wazuh not in DNS, skipping agent start"
+
+===== EWS AGENT LOG =====
+total 0
+-rw-rw----. 1 wazuh wazuh 0 Nov 11 23:16 active-responses.log
+-rw-rw----. 1 root  wazuh 0 Nov 11 23:16 ossec.log
+drwxr-x---. 2 wazuh wazuh 6 Mar 13  2026 wazuh
+
+===== ZEEK PROCESS TREE =====
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 15:23 ?        00:00:01 /usr/bin/python3 /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf
+root           7       1  0 15:23 ?        00:00:00 sleep infinity
+root           9       1  1 15:23 ?        00:00:12 /bin/bash /usr/lib/grfics/zeek-start.sh
+root         377       9  0 15:39 ?        00:00:00 sleep 5
+root         378       0 85 15:39 ?        00:00:00 ps -ef
+
+===== ZEEK STARTUP SCRIPT =====
+#!/bin/bash
+set -e
+
+# Pre-create the logs the Wazuh agent ships (zeek/Dockerfile). The agent
+# misses the lines that create a file it's watching - the first PLC program
+# upload after a Zeek start never reached Wazuh - but follows an existing
+# file from its first line, and Zeek writes into an existing file in place.
+# Before the mirror wait, so the files exist as early as possible.
+touch /usr/local/zeek/logs/notice.log /usr/local/zeek/logs/http.log \
+      /usr/local/zeek/logs/modbus_detailed.log
+
+# Mirroring is opt-in (see enable-mirror.sh) - the "mirror0" interface only
+# exists once an instructor has run that script on the host. Wait for it
+# rather than erroring out, and go back to waiting if it disappears
+# (disable-mirror.sh deletes the veth pair, which removes mirror0 from
+# inside this container too). supervisord's autorestart handles actually
+# restarting this script when zeek exits; this loop just avoids a hard
+# failure while nothing has been enabled yet.
+while ! ip link show mirror0 >/dev/null 2>&1; do
+    sleep 5
+done
+
+echo "grfics: mirror0 is up, starting zeek"
+cd /usr/local/zeek/logs
+# -C: mirror0 is a veth (virtual device), which - like loopback - typically
+# has checksum offloading, so packets arrive with checksums the kernel
+# never bothered to (re)compute. Zeek's default checksum validation reads
+# that as corruption and silently discards every packet (confirmed live:
+# zero protocol-level logs of any kind, e.g. no modbus.log against real
+# PLC traffic, until this flag was added). This isn't specific to the mock
+# testing that first surfaced it - it's inherent to how any veth-based
+# mirror looks to Zeek, so it belongs here permanently, not as a one-off
+# workaround.
+exec /usr/local/zeek/bin/zeek -C -i mirror0 local
+
+===== ZEEK AGENT LOG =====
+total 0
+-rw-rw----. 1 wazuh wazuh 0 Nov 11 23:02 active-responses.log
+-rw-rw----. 1 root  wazuh 0 Nov 11 23:02 ossec.log
+drwxr-x---. 2 wazuh wazuh 6 Mar 13  2026 wazuh
+
+===== CONTAINER ENTRYPOINTS =====
+/EWS Entrypoint=["/usr/local/bin/start.sh"] Cmd=["supervisord","-n","-c","/etc/supervisor/supervisord.conf"]
+/zeek Entrypoint=null Cmd=["/usr/bin/supervisord","-c","/etc/supervisor/conf.d/supervisord.conf"]

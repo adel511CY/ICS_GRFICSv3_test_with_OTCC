@@ -1,0 +1,15 @@
+===== T4-C1S FIREWALL BACKUP HASH AND INTEGRITY =====
+2026-12-02T19:56:36+03:00
+
+===== BACKUP HASHES =====
+7f94873227f80d1c436ed09ff0e2c3608b87ef8d4fe7c7f624a0929799f5eca8  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Firewall_Backups/Pre_Wazuh_Change_2026-12-02/config.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Firewall_Backups/Pre_Wazuh_Change_2026-12-02/ip6tables-live-before.rules
+81f11c207207a65677f9b9f67855991e2117468d4917e751a33742dd344c2c46  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Firewall_Backups/Pre_Wazuh_Change_2026-12-02/iptables-live-before.rules
+707c280b5abc33cac1050c91c02a1961ee1be481dfd2026cea71d94bef0dad10  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Firewall_Backups/Pre_Wazuh_Change_2026-12-02/rules
+
+===== PERSISTENT CONFIG COMPARISON =====
+PASS: Rules match
+PASS: Config matches
+
+===== IPV6 SAVE COMMAND STATUS =====
+ip6tables-save exit code: 0

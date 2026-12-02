@@ -1,0 +1,67 @@
+===== T4-C1Q2 POST-APPLY FIREWALL VALIDATION =====
+2026-12-02T20:43:18+03:00
+
+===== 1. ACTIVE FORWARD RULES =====
+-P FORWARD DROP
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -s 192.168.90.107/32 -d 192.168.95.2/32 -p tcp -m tcp --dport 502 -j ACCEPT
+-A FORWARD -s 192.168.95.5/32 -d 192.168.90.107/32 -p tcp -m tcp --dport 8080 -j ACCEPT
+-A FORWARD -s 192.168.95.5/32 -d 192.168.90.20/32 -p tcp -m tcp --dport 1514 -j ACCEPT
+-A FORWARD -s 192.168.95.5/32 -d 192.168.90.20/32 -p tcp -m tcp --dport 1515 -j ACCEPT
+-A FORWARD -j LOGDROP
+-A FORWARD -s 192.168.95.0/24 -j ACCEPT
+-A FORWARD -j LOGDROP
+
+===== 2. FORWARD RULE COUNTERS =====
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1     4162 1510K ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3        0     0 ACCEPT     6    --  *      *       192.168.90.107       192.168.95.2         tcp dpt:502
+4        0     0 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.107       tcp dpt:8080
+5        1    60 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.20        tcp dpt:1514
+6        1    60 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.20        tcp dpt:1515
+7        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+8        0     0 ACCEPT     0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+9        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+===== 3. PERSISTENT ACTIVE RULESET =====
+*filter
+:INPUT ACCEPT [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+:LOGDROP - [0:0]
+:LOGREJECT - [0:0]
+-A LOGDROP -m limit --limit 5/second -j NFLOG --nflog-group 1 --nflog-prefix "FW DROP: " 
+-A LOGDROP -j DROP
+-A LOGREJECT -m limit --limit 5/second -j NFLOG --nflog-group 1 --nflog-prefix "FW REJECT: " 
+-A LOGREJECT -j REJECT
+-A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -p tcp -s 192.168.90.107 -d 192.168.95.2 --dport 502 -j ACCEPT
+-A FORWARD -p tcp -s 192.168.95.5 -d 192.168.90.107 --dport 8080 -j ACCEPT
+-A FORWARD -p tcp -s 192.168.95.5 -d 192.168.90.20 --dport 1514 -j ACCEPT
+-A FORWARD -p tcp -s 192.168.95.5 -d 192.168.90.20 --dport 1515 -j ACCEPT
+-A FORWARD -s 0.0.0.0/0 -d 0.0.0.0/0 -j LOGDROP
+-A FORWARD -s 192.168.95.0/24 -j ACCEPT
+-A FORWARD -j LOGDROP
+COMMIT
+
+===== 4. EWS TO WAZUH TCP CONNECTIVITY =====
+--- Testing TCP port 1514 ---
+TCP 1514: PASS
+--- Testing TCP port 1515 ---
+TCP 1515: PASS
+
+===== 5. FACTORY CONTAINER STATUS =====
+NAMES        STATUS
+wazuh        Up 2 hours
+zeek         Up 2 hours
+router       Up 3 hours (healthy)
+EWS          Up 2 hours (healthy)
+simulation   Up 2 hours (healthy)
+plc          Up 2 hours (healthy)
+HMI          Up 2 hours (healthy)
+
+===== END OF T4-C1Q2 =====

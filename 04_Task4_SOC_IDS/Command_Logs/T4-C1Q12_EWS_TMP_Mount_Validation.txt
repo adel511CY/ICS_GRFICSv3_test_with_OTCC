@@ -1,0 +1,15 @@
+===== T4-C1Q12 EWS TMP MOUNT VALIDATION =====
+2026-12-02T22:20:30+03:00
+
+===== 1. EXACT /tmp MOUNT CHECK =====
+findmnt_exit_code=1
+
+===== 2. TMP.MOUNT ENABLEMENT =====
+[fake-systemctl] is-enabled tmp.mount
+systemctl_exit_code=0
+
+===== 3. FILESYSTEM CURRENTLY SERVING /tmp =====
+Filesystem     Type     Size  Used Avail Use% Mounted on
+overlay        overlay  130G   54G   77G  42% /
+
+===== END OF T4-C1Q12 =====

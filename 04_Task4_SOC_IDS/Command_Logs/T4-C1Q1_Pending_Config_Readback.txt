@@ -1,0 +1,81 @@
+===== T4-C1Q1 PENDING FIREWALL CONFIG READBACK =====
+2026-12-02T20:28:44+03:00
+
+===== PERSISTENT CONFIGURATION JSON =====
+{
+  "rules": [
+    {
+      "iface_in": "",
+      "iface_out": null,
+      "src": "192.168.90.107",
+      "dst": "192.168.95.2",
+      "proto": "tcp",
+      "dport": "502",
+      "action": "ACCEPT",
+      "comment": ""
+    },
+    {
+      "iface_in": "",
+      "iface_out": null,
+      "src": "192.168.95.5",
+      "dst": "192.168.90.107",
+      "proto": "tcp",
+      "dport": "8080",
+      "action": "ACCEPT",
+      "comment": ""
+    },
+    {
+      "iface_in": "",
+      "iface_out": null,
+      "src": "192.168.95.5",
+      "dst": "192.168.90.20",
+      "proto": "tcp",
+      "dport": "1514",
+      "action": "ACCEPT",
+      "comment": "Wazuh EWS Agent Communication"
+    },
+    {
+      "iface_in": "",
+      "iface_out": null,
+      "src": "192.168.95.5",
+      "dst": "192.168.90.20",
+      "proto": "tcp",
+      "dport": "1515",
+      "action": "ACCEPT",
+      "comment": "Wazuh EWS Agent Enrollment"
+    },
+    {
+      "iface_in": "",
+      "iface_out": null,
+      "src": "0.0.0.0/0",
+      "dst": "0.0.0.0/0",
+      "proto": "all",
+      "dport": "",
+      "action": "DROP",
+      "comment": "Default Deny - Unmatched Forwarded Traffic"
+    }
+  ],
+  "nat_rules": [],
+  "users": [
+    {
+      "username": "admin",
+      "password_hash": "pbkdf2:sha256:260000$rHUqchoRhhyiz5Mq$eb9b3b919632ad847324f2a7bffbf44fc0c8ca23d7abf8a002e8b2ed9154f2fe",
+      "role": "admin"
+    }
+  ],
+  "zones": [],
+  "ids_monitor": {
+    "LAN": false,
+    "DMZ": true
+  },
+  "zone_iface_overrides": {}
+}
+===== CONFIGURATION FILE METADATA =====
+  File: /etc/firewall/config.json
+  Size: 1484      	Blocks: 8          IO Block: 4096   regular file
+Device: 253,0	Inode: 108287318   Links: 1
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-12-02 17:28:44.594017643 +0000
+Modify: 2026-12-02 17:17:06.951286984 +0000
+Change: 2026-12-02 17:17:06.951286984 +0000
+ Birth: 2026-11-27 10:11:14.739158880 +0000

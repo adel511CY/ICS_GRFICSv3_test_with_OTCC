@@ -1,0 +1,112 @@
+===== T4-C1G WAZUH AGENT DNS AND CONNECTIVITY =====
+2026-12-02T18:42:30+03:00
+
+===== EWS DNS RESOLUTION =====
+172.18.0.8      wazuh
+
+===== EWS STARTUP SCRIPT =====
+#!/bin/bash
+set -e
+
+# Setup VNC password if not present
+mkdir -p /home/${USERNAME}/.vnc
+if [ ! -f /home/${USERNAME}/.vnc/passwd ]; then
+  echo "${VNC_PASSWORD}" | x11vnc -storepasswd - /home/${USERNAME}/.vnc/passwd
+  chown -R ${USERNAME}:${USERNAME} /home/${USERNAME}/.vnc
+fi
+
+route add -net 192.168.90.0/24 gw 192.168.95.200
+
+if getent hosts wazuh >/dev/null 2>&1; then
+    /var/ossec/bin/wazuh-control start || true
+else
+    echo "[EWS] Wazuh not in DNS, skipping agent start"
+fi
+
+exec "$@"
+
+===== EWS AGENT STATUS =====
+wazuh-modulesd not running...
+wazuh-logcollector not running...
+wazuh-syscheckd not running...
+wazuh-agentd not running...
+wazuh-execd not running...
+
+===== EWS STARTUP LOG REFERENCES =====
+[EWS] Wazuh not in DNS, skipping agent start
+[EWS] Wazuh not in DNS, skipping agent start
+[EWS] Wazuh not in DNS, skipping agent start
+[EWS] Wazuh not in DNS, skipping agent start
+[EWS] Wazuh not in DNS, skipping agent start
+[EWS] Wazuh not in DNS, skipping agent start
+[EWS] Wazuh not in DNS, skipping agent start
+[EWS] Wazuh not in DNS, skipping agent start
+[EWS] Wazuh not in DNS, skipping agent start
+[EWS] Wazuh not in DNS, skipping agent start
+
+===== WAZUH MANAGER LISTENING PORTS =====
+LISTEN 0      2048         0.0.0.0:55000      0.0.0.0:*          
+LISTEN 0      128          0.0.0.0:1514       0.0.0.0:*          
+LISTEN 0      128          0.0.0.0:1515       0.0.0.0:*          
+LISTEN 0      2048            [::]:55000         [::]:*          
+
+===== ZEEK DNS AND MIRROR INTERFACE =====
+172.18.0.8      wazuh
+Device "mirror0" does not exist.
+
+===== ZEEK SUPERVISOR CONFIGURATION =====
+/etc/supervisor/conf.d/supervisord.conf
+[supervisord]
+nodaemon=true
+user=root
+logfile=/var/log/supervisor/supervisord.log
+
+[program:zeek]
+command=/usr/lib/grfics/zeek-start.sh
+autostart=true
+autorestart=true
+stdout_logfile=/var/log/supervisor/zeek-stdout.log
+stderr_logfile=/var/log/supervisor/zeek-stderr.log
+
+[program:wazuh-agent]
+command=/bin/bash -c "if getent hosts wazuh >/dev/null 2>&1; then /var/ossec/bin/wazuh-control start; else echo '[zeek] Wazuh not in DNS, skipping agent start'; fi; sleep infinity"
+autostart=true
+autorestart=false
+stdout_logfile=/var/log/supervisor/wazuh-agent.log
+stderr_logfile=/var/log/supervisor/wazuh-agent.err
+/etc/supervisor/supervisord.conf
+; supervisor config file
+
+[unix_http_server]
+file=/var/run/supervisor.sock   ; (the path to the socket file)
+chmod=0700                       ; sockef file mode (default 0700)
+
+[supervisord]
+logfile=/var/log/supervisor/supervisord.log ; (main log file;default $CWD/supervisord.log)
+pidfile=/var/run/supervisord.pid ; (supervisord pidfile;default supervisord.pid)
+childlogdir=/var/log/supervisor            ; ('AUTO' child log dir, default $TEMP)
+
+; the below section must remain in the config file for RPC
+; (supervisorctl/web interface) to work, additional interfaces may be
+; added by defining them in separate rpcinterface: sections
+[rpcinterface:supervisor]
+supervisor.rpcinterface_factory = supervisor.rpcinterface:make_main_rpcinterface
+
+[supervisorctl]
+serverurl=unix:///var/run/supervisor.sock ; use a unix:// URL  for a unix socket
+
+; The [include] section can just contain the "files" setting.  This
+; setting can list multiple files (separated by whitespace or
+; newlines).  It can also contain wildcards.  The filenames are
+; interpreted as relative to this file.  Included files *cannot*
+; include files themselves.
+
+[include]
+files = /etc/supervisor/conf.d/*.conf
+
+===== CURRENT WAZUH AGENTS =====
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: wazuh (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: scadalts, IP: any, Active
+
