@@ -1,0 +1,22 @@
+===== T4-02C-D CUSTOM RULE ATTACK DETECTION =====
+2026-12-01T18:42:32+03:00
+
+===== TEST 1 =====
+i: suricata: This is Suricata version 7.0.10 RELEASE running in USER mode
+W: runmodes: eve module 'ikev2' has been replaced by 'ike'
+i: threads: Threads created -> RX: 1 W: 4 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: pcap: read 1 file, 4 packets, 228 bytes
+SURICATA EXIT CODE: 0
+===== ALERT LOG =====
+12/01/2026-15:40:26.000000  [**] [1:9900401:1] CECY412: Modbus write to PLC from non-HMI source [**] [Classification: Potentially Bad Traffic] [Priority: 2] {TCP} 192.168.95.45:40001 -> 192.168.95.2:502
+
+===== TEST 2 =====
+i: suricata: This is Suricata version 7.0.10 RELEASE running in USER mode
+W: runmodes: eve module 'ikev2' has been replaced by 'ike'
+i: threads: Threads created -> RX: 1 W: 4 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: pcap: read 1 file, 4 packets, 233 bytes
+SURICATA EXIT CODE: 0
+===== ALERT LOG =====
+12/01/2026-15:40:26.000000  [**] [1:9900402:1] CECY412: HMI Modbus Function Code 16 multiple register write [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 192.168.90.107:40002 -> 192.168.95.2:502

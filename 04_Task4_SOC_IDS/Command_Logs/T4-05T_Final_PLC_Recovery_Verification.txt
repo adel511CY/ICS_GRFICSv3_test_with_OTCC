@@ -1,0 +1,24 @@
+===== T4-05T FINAL PLC RECOVERY VERIFICATION =====
+2026-12-02T17:14:33+03:00
+
+===== CONTAINER HEALTH =====
+State=running Health=healthy
+
+===== ACTIVE PROGRAM =====
+287255.st
+
+===== ACTIVE PROGRAM HASH =====
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /workdir/webserver/st_files/287255.st
+
+===== DEBUG SIDECAR STATUS =====
+ls: cannot access '/workdir/webserver/st_files/287255.st.dbg': No such file or directory
+
+===== RUNTIME PROCESS =====
+grep: warning: stray \ before /
+   6027 Sl   ./core/openplc
+
+===== HMI =====
+HTTP 302
+
+===== SIMULATION =====
+HTTP 200

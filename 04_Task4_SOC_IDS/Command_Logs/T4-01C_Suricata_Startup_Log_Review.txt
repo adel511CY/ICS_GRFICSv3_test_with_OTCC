@@ -1,0 +1,48 @@
+===== T4-01C SURICATA STARTUP LOG REVIEW =====
+2026-12-01T17:17:23+03:00
+===== SURICATA VERSION =====
+This is Suricata version 7.0.10 RELEASE
+===== LOG DIRECTORY =====
+61:default-log-dir: /var/log/suricata/
+345:  # In normal mode a pcap file "filename" is created in the default-log-dir,
+461:      # are contained within the "default-log-dir".
+1133:# given by the parameter "default-log-dir", with engine reporting
+===== AVAILABLE SURICATA LOGS =====
+/var/log/suricata/suricata-stdout.log | 3852 bytes
+/var/log/suricata/suricata-stderr.log | 159813 bytes
+/var/log/suricata/suricata.log | 204147 bytes
+/var/log/suricata/fast.log | 2340 bytes
+/var/log/suricata/alerts.json | 9428 bytes
+/var/log/suricata/eve.json | 145480719 bytes
+/var/log/suricata/stats.log | 70393040 bytes
+===== CAPTURE AND INTERFACE MESSAGES =====
+[30 - Suricata-Main] 2026-11-27 10:11:14 Warning: af-packet: eth1: AF_PACKET tpacket-v3 is recommended for non-inline operation
+[29 - Suricata-Main] 2026-11-27 14:03:52 Warning: ioctl: eth2: failed to set SIOCETHTOOL ioctl: Operation not supported
+[29 - Suricata-Main] 2026-11-27 14:03:52 Warning: ioctl: eth2: failed to set SIOCETHTOOL ioctl: Operation not supported
+[29 - Suricata-Main] 2026-11-27 14:03:52 Warning: af-packet: eth2: AF_PACKET tpacket-v3 is recommended for non-inline operation
+[29 - Suricata-Main] 2026-11-27 14:03:52 Info: runmodes: eth2: creating 4 threads
+[36 - Suricata-Main] 2026-11-28 14:33:18 Warning: ioctl: eth2: failed to set SIOCETHTOOL ioctl: Operation not supported
+[36 - Suricata-Main] 2026-11-28 14:33:18 Warning: ioctl: eth2: failed to set SIOCETHTOOL ioctl: Operation not supported
+[36 - Suricata-Main] 2026-11-28 14:33:18 Warning: af-packet: eth2: AF_PACKET tpacket-v3 is recommended for non-inline operation
+[36 - Suricata-Main] 2026-11-28 14:33:18 Info: runmodes: eth2: creating 4 threads
+[29 - Suricata-Main] 2026-11-29 13:22:39 Warning: ioctl: eth2: failed to set SIOCETHTOOL ioctl: Operation not supported
+[29 - Suricata-Main] 2026-11-29 13:22:39 Warning: ioctl: eth2: failed to set SIOCETHTOOL ioctl: Operation not supported
+[29 - Suricata-Main] 2026-11-29 13:22:39 Warning: af-packet: eth2: AF_PACKET tpacket-v3 is recommended for non-inline operation
+[29 - Suricata-Main] 2026-11-29 13:22:39 Info: runmodes: eth2: creating 4 threads
+[35 - Suricata-Main] 2026-11-29 14:47:12 Warning: ioctl: eth2: failed to set SIOCETHTOOL ioctl: Operation not supported
+[35 - Suricata-Main] 2026-11-29 14:47:12 Warning: ioctl: eth2: failed to set SIOCETHTOOL ioctl: Operation not supported
+[35 - Suricata-Main] 2026-11-29 14:47:12 Warning: af-packet: eth2: AF_PACKET tpacket-v3 is recommended for non-inline operation
+[35 - Suricata-Main] 2026-11-29 14:47:12 Info: runmodes: eth2: creating 4 threads
+[29 - Suricata-Main] 2026-11-29 20:35:13 Warning: ioctl: eth0: failed to set SIOCETHTOOL ioctl: Operation not supported
+[29 - Suricata-Main] 2026-11-29 20:35:13 Warning: ioctl: eth0: failed to set SIOCETHTOOL ioctl: Operation not supported
+[29 - Suricata-Main] 2026-11-29 20:35:13 Warning: af-packet: eth0: AF_PACKET tpacket-v3 is recommended for non-inline operation
+[29 - Suricata-Main] 2026-11-29 20:35:13 Info: runmodes: eth0: creating 4 threads
+[38 - Suricata-Main] 2026-11-30 10:40:11 Warning: af-packet: eth1: AF_PACKET tpacket-v3 is recommended for non-inline operation
+[36 - Suricata-Main] 2026-11-30 22:36:11 Warning: ioctl: eth2: failed to set SIOCETHTOOL ioctl: Operation not supported
+[36 - Suricata-Main] 2026-11-30 22:36:11 Warning: ioctl: eth2: failed to set SIOCETHTOOL ioctl: Operation not supported
+[36 - Suricata-Main] 2026-11-30 22:36:11 Warning: af-packet: eth2: AF_PACKET tpacket-v3 is recommended for non-inline operation
+[36 - Suricata-Main] 2026-11-30 22:36:11 Info: runmodes: eth2: creating 4 threads
+[29 - Suricata-Main] 2026-12-01 13:12:20 Warning: ioctl: eth2: failed to set SIOCETHTOOL ioctl: Operation not supported
+[29 - Suricata-Main] 2026-12-01 13:12:20 Warning: ioctl: eth2: failed to set SIOCETHTOOL ioctl: Operation not supported
+[29 - Suricata-Main] 2026-12-01 13:12:20 Warning: af-packet: eth2: AF_PACKET tpacket-v3 is recommended for non-inline operation
+[29 - Suricata-Main] 2026-12-01 13:12:20 Info: runmodes: eth2: creating 4 threads

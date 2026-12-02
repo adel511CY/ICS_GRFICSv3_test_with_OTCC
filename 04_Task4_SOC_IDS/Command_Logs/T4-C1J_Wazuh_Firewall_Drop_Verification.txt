@@ -1,0 +1,28 @@
+===== T4-C1J WAZUH FIREWALL DROP VERIFICATION =====
+2026-12-02T18:54:12+03:00
+
+===== FORWARD COUNTERS BEFORE TEST =====
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1     6684  423K ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3       15   900 ACCEPT     6    --  *      *       192.168.90.107       192.168.95.2         tcp dpt:502
+4        0     0 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.107       tcp dpt:8080
+5       50  3000 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+6        0     0 ACCEPT     0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+7        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+===== EWS TO WAZUH TCP PORT TESTS =====
+TCP 1514: FAIL
+TCP 1515: FAIL
+
+===== FORWARD COUNTERS AFTER TEST =====
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1     6737  426K ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3       15   900 ACCEPT     6    --  *      *       192.168.90.107       192.168.95.2         tcp dpt:502
+4        0     0 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.107       tcp dpt:8080
+5       59  3540 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+6        0     0 ACCEPT     0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+7        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           

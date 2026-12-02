@@ -1,0 +1,15 @@
+===== T4-C1R BACKUP COMPLETION =====
+2026-12-02T19:55:41+03:00
+
+===== SAVE LIVE IPV4 RULESET =====
+
+===== SAVE LIVE IPV6 RULESET =====
+
+===== BACKUP CONTENTS =====
+config.json | 1009 bytes
+ip6tables-live-before.rules | 0 bytes
+iptables-live-before.rules | 1928 bytes
+rules | 748 bytes
+
+===== BACKUP SHA256 =====
+sha256sum: '/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Firewall_Backups/Pre_Wazuh_Change_2026-12-02/*': No such file or directory

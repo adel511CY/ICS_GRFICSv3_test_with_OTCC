@@ -1,0 +1,128 @@
+===== T4-05I OPENPLC RESTORE SIDE EFFECTS =====
+2026-12-02T16:19:12+03:00
+
+===== DELETE PERSISTENT FILE IMPLEMENTATION =====
+135-                            openplc_runtime.stop_pstorage()
+136-                            delete_persistent_file()
+137-            except Error as e:
+138-                print("error connecting to the database" + str(e))
+139-        else:
+140-            print("Error opening DB")
+141-
+142-
+143:def delete_persistent_file():
+144-    if (os.path.isfile("persistent.file")):
+145-        os.remove("persistent.file")
+146-    print("persistent.file removed!")
+147-
+148-
+149-def generate_mbconfig():
+150-    database = "openplc.db"
+151-    conn = create_connection(database)
+152-    if (conn != None):
+153-        try:
+154-            cur = conn.cursor()
+155-            cur.execute("SELECT COUNT(*) FROM Slave_dev")
+156-            row = cur.fetchone()
+157-            num_devices = int(row[0])
+158-            mbconfig = 'Num_Devices = "' + str(num_devices) + '"'
+159-            cur.close()
+160-
+161-            cur=conn.cursor()
+162-            cur.execute("SELECT * FROM Settings")
+163-            rows = cur.fetchall()
+164-            cur.close()
+165-
+166-            for row in rows:
+167-                if (row[0] == "Slave_polling"):
+168-                    slave_polling = str(row[1])
+
+===== COMPILATION PAGE IMPLEMENTATION =====
+287-                <div style="margin-left:320px; margin-right:70px">
+288-                <div style="w3-container">
+289-                    <br>"""
+290-    return return_str
+291-
+292:def draw_compiling_page():
+293-    return_str = draw_blank_page()
+294-    return_str += """
+295-                    <h2>Compiling program</h2>
+296-                    <textarea id='mytextarea' style='height:500px; resize:vertical'>
+297-loading logs...
+298-                    </textarea>
+299-                    <br><br><center><a href='dashboard' id='dashboard_button' class='button' style='background-color: #EDEDED; pointer-events: none; width: 310px; height: 53px; margin: 0px 20px 0px 20px;'><b>Go to Dashboard</b></a></center>
+300-                </div>
+301-            </div>
+302-        </div>
+303-    </body>
+304-
+305-    <script>
+306-        (function (global)
+307-        {
+308-            if(typeof (global) === "undefined")
+309-            {
+310-                throw new Error("window is undefined");
+311-            }
+312-
+313-            var _hash = "!";
+314-            var noBackPlease = function ()
+315-            {
+316-                global.location.href += "#";
+317-
+318-                // making sure we have the fruit available for juice....
+319-                // 50 milliseconds for just once do not cost much (^__^)
+320-                global.setTimeout(function ()
+321-                {
+322-                    global.location.href += "!";
+323-                }, 50);
+324-            };
+325-
+326-            // Earlier we had setInerval here....
+327-            global.onhashchange = function ()
+328-            {
+329-                if (global.location.hash !== _hash)
+330-                {
+331-                    global.location.hash = _hash;
+332-                }
+333-            };
+334-
+335-            global.onload = function ()
+336-            {
+337-                loadData();
+
+===== UPLOAD PROGRAM ROUTES =====
+917-        else:
+918-            return 'Error connecting to the database. Make sure that your openplc.db file is not corrupt.'
+919-
+920-
+921:@app.route('/upload-program', methods=['GET', 'POST'])
+922-def upload_program():
+923-    if (flask_login.current_user.is_authenticated == False):
+924-        return flask.redirect(flask.url_for('login'))
+925-    else:
+926-        if (openplc_runtime.status() == "Compiling"): return draw_compiling_page()
+927-        if ('file' not in flask.request.files):
+928-            return draw_blank_page() + "<h2>Error</h2><p>You need to select a file to be uploaded!<br><br>Use the back-arrow on your browser to return</p></div></div></div></body></html>"
+929-        prog_file = flask.request.files['file']
+930-        if (prog_file.filename == ''):
+931-            return draw_blank_page() + "<h2>Error</h2><p>You need to select a file to be uploaded!<br><br>Use the back-arrow on your browser to return</p></div></div></div></body></html>"
+932-
+933-        filename = str(random.randint(1,1000000)) + ".st"
+--
+997-
+998-        return return_str
+999-
+1000-
+1001:@app.route('/upload-program-action', methods=['GET', 'POST'])
+1002-def upload_program_action():
+1003-    if (flask_login.current_user.is_authenticated == False):
+1004-        return flask.redirect(flask.url_for('login'))
+1005-    else:
+1006-        if (openplc_runtime.status() == "Compiling"): return draw_compiling_page()
+1007-        prog_name = flask.request.form['prog_name']
+1008-        prog_descr = flask.request.form['prog_descr']
+1009-        prog_file = flask.request.form['prog_file']
+1010-        epoch_time = flask.request.form['epoch_time']
+1011-
+1012-        (prog_name, prog_descr, prog_file, epoch_time) = sanitize_input(prog_name, prog_descr, prog_file, epoch_time)
+1013-

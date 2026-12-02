@@ -1,0 +1,82 @@
+===== T3-57 TEAM IDENTITY =====
+===== LATEST FIREWALL APPROVAL RECORD =====
+### Implementation Requirements
+
+- Preserve the existing IPv4 FORWARD default policy DROP.
+- Remove the unrestricted forwarding ACCEPT rule.
+- Remove the broad source-based ICS ACCEPT rule.
+- Preserve the existing LOGDROP chain.
+- Preserve Docker NAT rules.
+- Preserve Router INPUT and OUTPUT policies.
+- Do not modify host firewalld, SELinux, or Tailscale.
+- Verify plant availability after each change.
+
+Approval Status: PENDING
+Implementation Status: NOT STARTED
+No firewall changes have been applied.
+
+## 11. T3-34 - Verified UI Implementation Clarification
+
+The Firewall UI does not provide a conntrack-state field for
+user-defined rules. Therefore, the specific HMI-to-PLC and
+EWS-to-HMI ACCEPT rules are restricted by IP addresses,
+protocol and destination port, without an explicit ctstate NEW.
+
+The application-generated stateful rules appear before
+user-defined rules in this order:
+- ESTABLISHED,RELATED - ACCEPT
+- INVALID - DROP
+
+The final proposed user-defined rule order is:
+1. HMI 192.168.90.107 to PLC 192.168.95.2, TCP/502 - ACCEPT
+2. EWS 192.168.95.5 to HMI 192.168.90.107, TCP/8080 - ACCEPT
+3. Any source to any destination, all protocols - DROP (LOGDROP)
+
+The application automatically appends the broad ICS subnet
+ACCEPT rule after user-defined rules. The proposed catch-all
+DROP is intended to precede and prevent unmatched forwarded
+traffic from reaching that automatic allowance.
+
+No user-defined NAT port-forward rules were found.
+Docker NAT rules remain outside the change scope.
+
+Router interfaces at T3-33:
+- eth0: ICS 192.168.95.200
+- eth1: DMZ 192.168.90.200
+- eth2: Admin 172.18.0.2
+
+No WireGuard interface or configuration was found inside Router.
+Host Tailscale is not part of this Router forwarding change.
+
+Availability warning:
+The application flushes the FORWARD chain before reloading rules.
+A brief forwarding interruption is possible during Apply.
+Plant availability must be monitored and rollback must be ready.
+
+This is a technical clarification to the team-approved policy.
+The revised implementation details require team acknowledgement
+before applying the change.
+
+Implementation status: NOT STARTED
+
+## 12. Final Technical Revision Approval
+
+Approval: APPROVED
+Approved by: All three team members
+Approval date: 2026-11-30
+
+Approved user-defined rule order:
+1. HMI 192.168.90.107 to PLC 192.168.95.2, TCP/502 - ACCEPT
+2. EWS 192.168.95.5 to HMI 192.168.90.107, TCP/8080 - ACCEPT
+3. Any to Any, all protocols - DROP (LOGDROP)
+
+Application-generated rules remain in their actual order:
+1. ESTABLISHED,RELATED - ACCEPT
+2. INVALID - DROP
+
+The automatic ICS subnet ACCEPT rule is generated after
+user-defined rules. The catch-all DROP must precede it.
+
+No firewall changes have been applied yet.
+Implementation remains pending.
+

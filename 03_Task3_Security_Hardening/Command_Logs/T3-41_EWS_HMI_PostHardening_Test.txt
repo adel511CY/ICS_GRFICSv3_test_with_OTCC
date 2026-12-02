@@ -1,0 +1,19 @@
+===== T3-41 EWS TO HMI POST-HARDENING TEST =====
+2026-11-30T22:31:30+03:00
+
+===== TCP CONNECTION TEST =====
+Connection to 192.168.90.107 8080 port [tcp/*] succeeded!
+
+===== HTTP RESPONSE TEST =====
+HTTP Status: 302
+
+===== FIREWALL FORWARD COUNTERS =====
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1     1062 67556 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3        0     0 ACCEPT     6    --  *      *       192.168.90.107       192.168.95.2         tcp dpt:502
+4        2   120 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.107       tcp dpt:8080
+5        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+6        0     0 ACCEPT     0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+7        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           

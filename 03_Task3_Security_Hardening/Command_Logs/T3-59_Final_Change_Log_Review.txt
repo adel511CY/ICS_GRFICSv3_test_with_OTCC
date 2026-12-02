@@ -1,0 +1,51 @@
+===== T3-59 FINAL CHANGE LOG REVIEW =====
+
+--- Entry 1 ---
+Date: 2026-11-25
+Change: Remove Podman 6.1.4 and related packages
+Reason: Docker Engine installation prerequisite; no Podman containers, images or volumes found
+Made by: Not recorded in original log
+Approved by: Not recorded in original log
+Result: Original record states approved for removal. Duplicate malformed entry consolidated; original preserved in Change_Log_PreRepair_2026-12-01.csv
+
+--- Entry 2 ---
+Date: 2026-11-30
+Change: Replace unrestricted IPv4 FORWARD allow-all with least-privilege rules and LOGDROP
+Reason: Permit required HMI-to-PLC TCP/502 and EWS-to-HMI TCP/8080 traffic; block unmatched forwarded traffic
+Made by: عادل عوض المقاطي
+Approved by: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+Result: Applied. Permitted flows verified in T3-41 and T3-43; denied flows hit LOGDROP in T3-44, T3-45 and T3-46B. HMI live values remained normal after application. Approved change request CR-T3-18.
+
+--- Entry 3 ---
+Date: 2026-11-30
+Change: Change HMI administrator password
+Reason: Remove default credentials identified during Task 2.6
+Made by: عادل عوض المقاطي
+Approved by: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+Result: Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+
+--- Entry 4 ---
+Date: 2026-11-30
+Change: Change PLC password
+Reason: Remove default credentials identified during Task 2.6
+Made by: عادل عوض المقاطي
+Approved by: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+Result: Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+
+--- Entry 5 ---
+Date: 2026-11-30
+Change: Change Firewall administrator password
+Reason: Remove default credentials identified during Task 2.6
+Made by: عادل عوض المقاطي
+Approved by: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+Result: Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+
+--- Entry 6 ---
+Date: 2026-12-01
+Change: Change EWS engineer account password
+Reason: Strengthen the Engineering Workstation account credentials
+Made by: عادل عوض المقاطي
+Approved by: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+Result: passwd reported password updated successfully; T3-52 confirmed password status P and EWS running. New password not recorded.
+
+Total entries: 6

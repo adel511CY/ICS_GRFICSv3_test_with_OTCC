@@ -1,0 +1,29 @@
+===== T3-03C PERSISTENT PROGRAM VERIFICATION =====
+2026-11-29T18:31:55+03:00
+
+===== PERSISTENT ACTIVE PROGRAM =====
+326339.st$
+
+===== PERSISTENT PROGRAM FILES =====
+total 56K
+drwxr-xr-x. 2 root root  188 Nov 27 10:11 .
+drwxr-xr-x. 3 root root  121 Nov 27 10:11 ..
+-rw-r--r--. 1 root root 7.4K Nov 27 10:11 326339.st
+-rw-r--r--. 1 root root 7.7K Nov 27 10:11 326339.st.dbg
+-rw-r--r--. 1 root root 6.4K Nov 27 10:11 655326.st
+-rw-r--r--. 1 root root 6.5K Nov 27 10:11 655326.st.dbg
+-rw-r--r--. 1 root root 6.8K Nov 27 10:11 690525.st
+-rw-r--r--. 1 root root 7.1K Nov 27 10:11 690525.st.dbg
+-rw-r--r--. 1 root root  270 Nov 27 10:11 blank_program.st
+-rw-r--r--. 1 root root 1.7K Nov 27 10:11 blank_program.st.dbg
+-rw-r--r--. 1 root root    0 Nov 27 10:11 st_files
+
+===== PROGRAM STORAGE LINKS =====
+drwxr-xr-x. 2 root root 188 Nov 27 10:11 /docker_persistent/st_files
+lrwxrwxrwx. 1 root root  33 Nov 11 23:05 /workdir/webserver/active_program -> /docker_persistent/active_program
+lrwxrwxrwx. 1 root root  29 Nov 11 23:05 /workdir/webserver/openplc.db -> /docker_persistent/openplc.db
+drwxr-xr-x. 1 root root 188 Nov 11 22:55 /workdir/webserver/st_files
+
+===== ACTIVE PROGRAM FILE CANDIDATE =====
+-rw-r--r--. 1 root root 7575 Nov 27 10:11 /docker_persistent/st_files/326339.st
+-rw-r--r--. 1 root root 7575 Nov 11 22:55 /workdir/webserver/st_files/326339.st

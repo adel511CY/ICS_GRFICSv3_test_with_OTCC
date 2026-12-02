@@ -1,0 +1,441 @@
+===== T4-05H OPENPLC COMPILE AND START ROUTES =====
+2026-12-02T16:14:26+03:00
+
+===== PROGRAM MANAGEMENT ROUTES =====
+    conn = create_connection(database)
+    if (conn != None):
+        try:
+            cur = conn.cursor()
+            cur.execute("SELECT username, password, name, pict_file FROM Users")
+            rows = cur.fetchall()
+            cur.close()
+            conn.close()
+
+            for row in rows:
+                if (row[0] == username):
+                    if (row[1] == password):
+                        user = User()
+                        user.id = row[0]
+                        user.name = row[2]
+                        user.pict_file = str(row[3])
+                        flask_login.login_user(user)
+                        return flask.redirect(flask.url_for('dashboard'))
+                    else:
+                        return pages.login_head + pages.bad_login_body
+
+            return pages.login_head + pages.bad_login_body
+
+        except Error as e:
+            print("error connecting to the database" + str(e))
+            return 'Error opening DB'
+    else:
+        return 'Error opening DB'
+
+    return pages.login_head + pages.bad_login_body
+
+
+@app.route('/start_plc')
+def start_plc():
+    global openplc_runtime
+    with runtime_lock:
+
+        dlog("START_PLC","HTTP /start_plc entered")
+
+        if not flask_login.current_user.is_authenticated:
+            dlog("START_PLC","User not authenticated")
+            return flask.redirect(flask.url_for('login'))
+
+        try:
+            dlog("START_PLC","Stopping monitor")
+            monitor.stop_monitor()
+            dlog("START_PLC","Monitor stopped")
+
+            dlog("START_PLC","Calling openplc_runtime.start_runtime()")
+            openplc_runtime.start_runtime()
+            dlog("START_PLC","Returned from start_runtime()")
+
+            dlog("START_PLC","Sleeping 1s")
+            time.sleep(1)
+
+            dlog("START_PLC","Calling configure_runtime()")
+            configure_runtime()
+            dlog("START_PLC","Returned from configure_runtime()")
+
+            dlog("START_PLC","Monitor cleanup")
+            monitor.cleanup()
+
+            dlog("START_PLC","Parsing ST file")
+            monitor.parse_st(openplc_runtime.project_file)
+
+            dlog("START_PLC","Redirecting to dashboard")
+            return flask.redirect(flask.url_for('dashboard'))
+
+        except Exception as e:
+            dlog("START_PLC","EXCEPTION in /start_plc")
+            traceback.print_exc()
+            return f"Start PLC failed: {e}", 500
+
+@app.route('/stop_plc')
+def stop_plc():
+    global openplc_runtime
+    with runtime_lock:
+        if (flask_login.current_user.is_authenticated == False):
+            return flask.redirect(flask.url_for('login'))
+        else:
+            openplc_runtime.stop_runtime()
+            time.sleep(1)
+            monitor.stop_monitor()
+            return flask.redirect(flask.url_for('dashboard'))
+
+
+@app.route('/runtime_logs')
+def runtime_logs():
+    global openplc_runtime
+    with runtime_lock:
+        if (flask_login.current_user.is_authenticated == False):
+            return flask.redirect(flask.url_for('login'))
+        else:
+            try:
+                logs = openplc_runtime.logs()
+                return logs
+            except Exception as e:
+                dlog("RUNTIME_LOGS", f"EXCEPTION {e}")
+                return ""
+
+
+
+@app.route('/upload-program-action', methods=['GET', 'POST'])
+def upload_program_action():
+    if (flask_login.current_user.is_authenticated == False):
+        return flask.redirect(flask.url_for('login'))
+    else:
+        if (openplc_runtime.status() == "Compiling"): return draw_compiling_page()
+        prog_name = flask.request.form['prog_name']
+        prog_descr = flask.request.form['prog_descr']
+        prog_file = flask.request.form['prog_file']
+        epoch_time = flask.request.form['epoch_time']
+
+        (prog_name, prog_descr, prog_file, epoch_time) = sanitize_input(prog_name, prog_descr, prog_file, epoch_time)
+
+        database = "openplc.db"
+        conn = create_connection(database)
+        if (conn != None):
+            try:
+                cur = conn.cursor()
+                cur.execute("INSERT INTO Programs (Name, Description, File, Date_upload) VALUES (?, ?, ?, ?)", (prog_name, prog_descr, prog_file, epoch_time))
+                conn.commit()
+                cur.close()
+                conn.close()
+                #Redirect back to the compiling page
+                return '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=/compile-program?file=' + prog_file + '"></head></html>'
+
+            except Error as e:
+                print("error connecting to the database" + str(e))
+                return 'Error connecting to the database. Make sure that your openplc.db file is not corrupt.<br><br>Error: ' + str(e)
+        else:
+            return 'Error connecting to the database. Make sure that your openplc.db file is not corrupt.'
+
+
+@app.route('/compile-program', methods=['GET', 'POST'])
+def compile_program():
+    global openplc_runtime
+    with runtime_lock:
+        if (flask_login.current_user.is_authenticated == False):
+            return flask.redirect(flask.url_for('login'))
+        else:
+            if (openplc_runtime.status() == "Compiling"): return draw_compiling_page()
+            st_file = flask.request.args.get('file')
+
+            #load information about the program being compiled into the openplc_runtime object
+            database = "openplc.db"
+            conn = create_connection(database)
+            if (conn != None):
+                try:
+                    cur = conn.cursor()
+                    cur.execute("SELECT * FROM Programs WHERE File=?", (st_file,))
+                    row = cur.fetchone()
+                    openplc_runtime.project_name = str(row[1])
+                    openplc_runtime.project_description = str(row[2])
+                    openplc_runtime.project_file = str(row[3])
+                    cur.close()
+                    conn.close()
+                except Error as e:
+                    print("error connecting to the database" + str(e))
+            else:
+                print("error connecting to the database")
+
+            delete_persistent_file()
+            openplc_runtime.compile_program(st_file)
+
+            return draw_compiling_page()
+
+
+@app.route('/compilation-logs', methods=['GET', 'POST'])
+def compilation_logs():
+    if (flask_login.current_user.is_authenticated == False):
+        return flask.redirect(flask.url_for('login'))
+    else:
+        return openplc_runtime.compilation_status()
+
+
+@app.route('/modbus', methods=['GET', 'POST'])
+def modbus():
+    if (flask_login.current_user.is_authenticated == False):
+        return flask.redirect(flask.url_for('login'))
+    else:
+        monitor.stop_monitor()
+        if (openplc_runtime.status() == "Compiling"): return draw_compiling_page()
+        return_str = pages.w3_style + pages.style + draw_top_div()
+        return_str += """
+            <div class='main'>
+                <div class='w3-sidebar w3-bar-block' style='width:250px; background-color:#1F1F1F'>
+                    <br>
+                    <br>
+                    <a href="dashboard" class="w3-bar-item w3-button"><img src="/static/home-icon-64x64.png" alt="Dashboard" style="width:47px;height:32px;padding:0px 15px 0px 0px;float:left"><p style='font-family:"Roboto", sans-serif; font-size:20px; color:white;margin: 2px 0px 0px 0px'>Dashboard</p></a>
+                    <a href="programs" class="w3-bar-item w3-button"><img src="/static/programs-icon-64x64.png" alt="Programs" style="width:47px;height:32px;padding:0px 15px 0px 0px;float:left"><p style='font-family:"Roboto", sans-serif; font-size:20px; color:white;margin: 2px 0px 0px 0px'>Programs</p></a>
+                    <a href="modbus" class="w3-bar-item w3-button" style="background-color:#0066FC; padding-right:0px;padding-top:0px;padding-bottom:0px"><img src="/static/modbus-icon-512x512.png" alt="Modbus" style="width:47px;height:39px;padding:7px 15px 0px 0px;float:left"><img src="/static/arrow.png" style="width:17px;height:49px;padding:0px 0px 0px 0px;margin: 0px 0px 0px 0px; float:right"><p style='font-family:"Roboto", sans-serif; font-size:20px; color:white;margin: 10px 0px 0px 0px'>Slave Devices</p></a>
+
+===== RUNTIME START REFERENCES =====
+
+    database = "openplc.db"
+    conn = create_connection(database)
+    if (conn != None):
+        try:
+            cur = conn.cursor()
+            cur.execute("SELECT * FROM Programs WHERE File=?", (st_file,))
+            #cur.execute("SELECT * FROM Programs")
+            row = cur.fetchone()
+            openplc_runtime.project_name = str(row[1])
+            print('Starting with program ' + openplc_runtime.project_name)
+            openplc_runtime.project_description = str(row[2])
+            openplc_runtime.project_file = str(row[3])
+
+            cur.execute("SELECT * FROM Settings")
+            rows = cur.fetchall()
+            cur.close()
+            conn.close()
+
+            for row in rows:
+                if (row[0] == "Start_run_mode"):
+                    start_run = str(row[1])
+
+            if (start_run == 'true'):
+                print("Initializing OpenPLC in RUN mode...")
+                openplc_runtime.start_runtime()
+                time.sleep(1)
+                configure_runtime()
+                monitor.parse_st(openplc_runtime.project_file)
+
+            app.run(debug=False, host='0.0.0.0', threaded=True, port=8080)
+
+        except Error as e:
+            print("error connecting to the database" + str(e))
+    else:
+        print("error connecting to the database")
+===== COMPILATION SCRIPT =====
+#!/bin/bash
+if [ $# -eq 0 ]; then
+    echo "Error: You must provide a file to be compiled as argument"
+    exit 1
+fi
+
+#move into the scripts folder if you're not there already
+cd scripts &>/dev/null
+
+OPENPLC_PLATFORM=$(cat openplc_platform)
+ETHERCAT_OPT=$(cat ethercat)
+OPENPLC_DRIVER=$(cat openplc_driver)
+
+#store the active program filename
+echo "$1" > ../active_program
+
+#compiling the ST file into C
+cd ..
+echo "Generating C files..."
+./iec2c -f -l -p -r -R -a ./st_files/"$1"
+if [ $? -ne 0 ]; then
+    echo "Error generating C files"
+    echo "Compilation finished with errors!"
+    exit 1
+fi
+
+# stick reference to ethercat_src in there for CoE access etc functionality that needs to be accessed from PLC
+if [ "$ETHERCAT_OPT" = "ethercat" ]; then
+    sed -i '7s/^/#include "ethercat_src.h" /' Res0.c
+fi
+
+# I prefer copying every time these two (small files) because could be useful to have a copy of them for testing
+echo "Including Siemens S7 Protocol via snap7"
+cp -f ../utils/snap7_src/wrapper/oplc_snap7.* ./core
+
+echo "Moving Files..."
+mv -f POUS.c POUS.h LOCATED_VARIABLES.h VARIABLES.csv Config0.c Config0.h Res0.c ./core/
+if [ $? -ne 0 ]; then
+    echo "Error moving files"
+    echo "Compilation finished with errors!"
+    exit 1
+fi
+
+if [ "$ETHERCAT_OPT" = "ethercat" ]; then
+    echo "Including EtherCAT"
+    ETHERCAT_INC="-L../../utils/ethercat_src/build/lib -lethercat_src -I../../utils/ethercat_src/src -D _ethercat_src"
+else
+    ETHERCAT_INC=""
+fi
+
+#compiling for each platform
+cd core
+if [ "$OPENPLC_PLATFORM" = "win" ]; then
+    echo "Compiling for Windows"
+    echo "Generating object files..."
+    g++ -I ./lib -c Config0.c -w
+    if [ $? -ne 0 ]; then
+        echo "Error compiling C files"
+        echo "Compilation finished with errors!"
+        exit 1
+    fi
+    g++ -I ./lib -c Res0.c -w
+    if [ $? -ne 0 ]; then
+        echo "Error compiling C files"
+        echo "Compilation finished with errors!"
+        exit 1
+    fi
+    echo "Generating glueVars..."
+    ./glue_generator
+    echo "Compiling main program..."
+    g++ *.cpp *.o -o openplc -I ./lib -pthread -fpermissive -I /usr/local/include/modbus -L /usr/local/lib snap7.lib -lmodbus -w 
+    if [ $? -ne 0 ]; then
+        echo "Error compiling C files"
+        echo "Compilation finished with errors!"
+        exit 1
+    fi
+    echo "Compilation finished successfully!"
+    exit 0
+    
+elif [ "$OPENPLC_PLATFORM" = "linux" ]; then
+    echo "Compiling for Linux"
+    echo "Generating object files..."
+    if [ "$OPENPLC_DRIVER" = "sl_rp4" ]; then
+        g++ -std=gnu++11 -I ./lib -c Config0.c -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w -DSL_RP4
+    else
+        g++ -std=gnu++11 -I ./lib -c Config0.c -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w
+    fi
+    if [ $? -ne 0 ]; then
+        echo "Error compiling C files"
+        echo "Compilation finished with errors!"
+        exit 1
+    fi
+    if [ "$OPENPLC_DRIVER" = "sl_rp4" ]; then
+        g++ -std=gnu++11 -I ./lib -c Res0.c -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w $ETHERCAT_INC -DSL_RP4
+    else
+        g++ -std=gnu++11 -I ./lib -c Res0.c -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w $ETHERCAT_INC 
+    fi
+    if [ $? -ne 0 ]; then
+        echo "Error compiling C files"
+        echo "Compilation finished with errors!"
+        exit 1
+    fi
+    echo "Generating glueVars..."
+    ./glue_generator
+    echo "Compiling main program..."
+    if [ "$OPENPLC_DRIVER" = "sl_rp4" ]; then
+        g++ -std=gnu++11 *.cpp *.o -o openplc -I ./lib -pthread -fpermissive `pkg-config --cflags --libs libmodbus` -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w $ETHERCAT_INC -DSL_RP4
+    else
+        g++ -std=gnu++11 *.cpp *.o -o openplc -I ./lib -pthread -fpermissive `pkg-config --cflags --libs libmodbus` -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w $ETHERCAT_INC 
+    fi
+    if [ $? -ne 0 ]; then
+        echo "Error compiling C files"
+        echo "Compilation finished with errors!"
+        exit 1
+    fi
+    echo "Compilation finished successfully!"
+    exit 0
+    
+elif [ "$OPENPLC_PLATFORM" = "rpi" ]; then
+    echo "Compiling for Raspberry Pi"
+    echo "Generating object files..."
+    if [ "$OPENPLC_DRIVER" = "sequent" ]; then
+        g++ -std=gnu++11 -I ./lib -c Config0.c -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w -DSEQUENT
+    else
+        g++ -std=gnu++11 -I ./lib -c Config0.c -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w
+    fi
+    if [ $? -ne 0 ]; then
+        echo "Error compiling C files"
+        echo "Compilation finished with errors!"
+        exit 1
+    fi
+    if [ "$OPENPLC_DRIVER" = "sequent" ]; then
+        g++ -std=gnu++11 -I ./lib -c Res0.c -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w -DSEQUENT
+    else
+        g++ -std=gnu++11 -I ./lib -c Res0.c -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w
+    fi
+    if [ $? -ne 0 ]; then
+        echo "Error compiling C files"
+        echo "Compilation finished with errors!"
+        exit 1
+    fi
+    echo "Generating glueVars..."
+    ./glue_generator
+    echo "Compiling main program..."
+    if [ "$OPENPLC_DRIVER" = "sequent" ]; then
+        g++ -DSEQUENT -std=gnu++11 *.cpp *.o -o openplc -I ./lib -lrt -lwiringPi -lpthread -fpermissive `pkg-config --cflags --libs libmodbus` -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w 
+    else
+        g++ -std=gnu++11 *.cpp *.o -o openplc -I ./lib -lrt -lwiringPi -lpthread -fpermissive `pkg-config --cflags --libs libmodbus` -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w
+    fi
+    if [ $? -ne 0 ]; then
+        echo "Error compiling C files"
+        echo "Compilation finished with errors!"
+        exit 1
+    fi
+    echo "Compilation finished successfully!"
+    exit 0
+
+elif [ "$OPENPLC_PLATFORM" = "opi" ]; then
+    WIRINGOP_INC="-I/usr/local/include -L/usr/local/lib -lwiringPi -lwiringPiDev"
+    echo "Compiling for Orange Pi"
+    echo "Generating object files..."
+    g++ -std=gnu++11 -I ./lib -c Config0.c -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w $WIRINGOP_INC
+    if [ $? -ne 0 ]; then
+        echo "Error compiling C files"
+        echo "Compilation finished with errors!"
+        exit 1
+    fi
+    g++ -std=gnu++11 -I ./lib -c Res0.c -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w $WIRINGOP_INC
+    if [ $? -ne 0 ]; then
+        echo "Error compiling C files"
+        echo "Compilation finished with errors!"
+        exit 1
+    fi
+    echo "Generating glueVars..."
+    ./glue_generator
+    echo "Compiling main program..."
+    g++ -std=gnu++11 *.cpp *.o -o openplc -I ./lib -lrt -lpthread -fpermissive `pkg-config --cflags --libs libmodbus` -lsnap7 -lasiodnp3 -lasiopal -lopendnp3 -lopenpal -w $WIRINGOP_INC
+    if [ $? -ne 0 ]; then
+        echo "Error compiling C files"
+        echo "Compilation finished with errors!"
+        exit 1
+    fi
+    echo "Compilation finished successfully!"
+    exit 0
+
+else
+    echo "Error: Undefined platform! OpenPLC can only compile for Windows, Linux and Raspberry Pi environments"
+    echo "Compilation finished with errors!"
+    exit 1
+fi
+
+===== STARTUP FIX SCRIPT =====
+import subprocess
+import openplc
+import time
+
+compile_path = '/workdir/webserver/scripts/compile_program.sh'
+active_program = subprocess.check_output(['cat','/workdir/webserver/active_program']).decode().strip()
+
+output = subprocess.check_output([compile_path,active_program])
+
+rt = openplc.runtime()
+rt.stop_runtime()
+time.sleep(3)
+
+rt.start_runtime()

@@ -1,0 +1,18 @@
+===== T4-05D ACTIVE PLC PROGRAM COMPARISON =====
+2026-12-02T15:57:46+03:00
+
+===== CURRENT ACTIVE PROGRAM IDENTIFIER =====
+326339.st
+
+===== BACKUP ACTIVE PROGRAM IDENTIFIER =====
+326339.st
+
+===== SOURCE PROGRAM HASH COMPARISON =====
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /var/lib/docker/volumes/plc_volume/_data/st_files/326339.st
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/PLC_Backup/T3-03_PreHardening_2026-11-29/326339.st
+SOURCE RESULT: EXACT MATCH
+
+===== DEBUG FILE HASH COMPARISON =====
+743ce2b06cb81a470b99186ebb820f301579bd4542b47abf96bbf071531cd3a1  /var/lib/docker/volumes/plc_volume/_data/st_files/326339.st.dbg
+743ce2b06cb81a470b99186ebb820f301579bd4542b47abf96bbf071531cd3a1  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/PLC_Backup/T3-03_PreHardening_2026-11-29/326339.st.dbg
+DEBUG RESULT: EXACT MATCH

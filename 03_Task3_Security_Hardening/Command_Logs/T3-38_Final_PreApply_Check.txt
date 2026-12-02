@@ -1,0 +1,35 @@
+===== T3-38 FINAL PRE-APPLY CHECK =====
+2026-11-30T22:05:30+03:00
+
+===== CONTAINER HEALTH =====
+NAME         IMAGE                          COMMAND                  SERVICE      CREATED      STATUS                 PORTS
+EWS          fortiphyd/grfics-workstation   "/usr/local/bin/star…"   ews          3 days ago   Up 8 hours (healthy)   5900/tcp, 0.0.0.0:6080->6080/tcp, [::]:6080->6080/tcp
+HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          3 days ago   Up 8 hours (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+plc          fortiphyd/grfics-plc           "/workdir/start_open…"   plc          3 days ago   Up 8 hours (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+router       fortiphyd/grfics-router        "/entrypoint.sh /usr…"   router       3 days ago   Up 8 hours (healthy)   0.0.0.0:51820->51820/udp, [::]:51820->51820/udp
+simulation   fortiphyd/grfics-simulation    "/entrypoint.sh /usr…"   simulation   3 days ago   Up 8 hours (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+
+===== ROUTER INTERFACES =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth2@if11        UP             172.18.0.2/16 
+eth0@if8         UP             192.168.95.200/24 192.168.95.1/24 
+eth1@if7         UP             192.168.90.200/24 192.168.90.1/24 
+
+===== PENDING RULES BACKUP =====
+-rw-r--r--. 1 adel adel 699 Nov 30 22:05 /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Firewall/Backups/T3-38_PreApply_Pending_Rules.json
+
+===== ROLLBACK BACKUP VALIDATION =====
+Rollback validation exit code: 0
+
+===== ROLLBACK BACKUP SHA256 =====
+6fd59d9c855546994156fad809701c8019e74010a1a9854c6b83d601d3e0f844  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Firewall/Backups/T3-27_PostApply_Filter_Checkpoint.rules
+
+===== CURRENT ACTIVE FORWARD RULES =====
+-P FORWARD DROP
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -j ACCEPT
+-A FORWARD -s 192.168.90.107/32 -d 192.168.95.2/32 -p tcp -m tcp --dport 502 -j ACCEPT
+-A FORWARD -s 192.168.95.5/32 -d 192.168.90.107/32 -p tcp -m tcp --dport 8080 -j ACCEPT
+-A FORWARD -s 192.168.95.0/24 -j ACCEPT
+-A FORWARD -j LOGDROP

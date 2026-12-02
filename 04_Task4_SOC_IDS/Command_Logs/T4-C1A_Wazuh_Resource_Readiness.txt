@@ -1,0 +1,113 @@
+===== T4-C1A WAZUH RESOURCE READINESS =====
+2026-12-02T17:23:33+03:00
+
+===== MEMORY =====
+               total        used        free      shared  buff/cache   available
+Mem:            10Gi       2.8Gi       4.7Gi        37Mi       3.2Gi       7.6Gi
+Swap:          3.9Gi          0B       3.9Gi
+
+===== SWAP =====
+NAME      TYPE      SIZE USED PRIO
+/dev/dm-1 partition 3.9G   0B   -2
+
+===== CPU =====
+4
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Model name:                              AMD Ryzen 5 3400G with Radeon Vega Graphics
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+NUMA node0 CPU(s):                       0-3
+
+===== DISK SPACE =====
+Filesystem           Size  Used Avail Use% Mounted on
+/dev/mapper/rl-root  130G   21G  110G  16% /
+
+===== CURRENT DOCKER RESOURCE USAGE =====
+CONTAINER ID   NAME         CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+cdebdd016ee2   router       11.97%    184.4MiB / 10.37GiB   1.74%     4.22MB / 3.97MB   161MB / 57MB     15
+e64ee6c1fe8d   EWS          1.03%     477MiB / 10.37GiB     4.49%     10.9MB / 2.97MB   627MB / 139kB    50
+f11d93166c94   simulation   45.39%    210.4MiB / 10.37GiB   1.98%     137MB / 83.8MB    202MB / 6.04MB   19
+253c94586588   plc          11.53%    124MiB / 10.37GiB     1.17%     76.6MB / 139MB    208MB / 4.56MB   7
+8ec5822a5c07   HMI          7.21%     1.065GiB / 10.37GiB   10.28%    1.56MB / 2.62MB   739MB / 621MB    83
+
+===== WAZUH COMPOSE CONFIGURATION =====
+218-      c-dmz-net:
+219-        ipv4_address: 192.168.90.250
+220-        priority: 100
+221-
+222:  wazuh:
+223:    profiles: [siem]
+224:    image: fortiphyd/grfics-wazuh
+225:    container_name: wazuh
+226:    hostname: wazuh
+227-    build:
+228:      context: ./wazuh
+229-      args:
+230-        BUILD_VERSION: ${BUILD_VERSION:-unknown}
+231-        BUILD_CREATED: ${BUILD_CREATED:-unknown}
+232-    restart: unless-stopped
+233-    ports:
+234:      - "1514:1514"     # Wazuh agent enrollment
+235:      - "1515:1515"     # Wazuh agent communication
+236:      - "55000:55000"   # Wazuh REST API
+237-      - "5601:5601"     # Dashboard HTTP
+238-    cap_add:
+239-      - NET_ADMIN
+240-    volumes:
+241:      - wazuh_manager_data:/var/ossec
+242:      - wazuh_indexer_data:/var/lib/wazuh-indexer
+243-    dns:
+244-      - 192.168.90.200
+245-    networks:
+246-      a-grfics-admin:
+247-        priority: 10
+248-      c-dmz-net:
+249-        ipv4_address: 192.168.90.20
+250-        priority: 100
+251-
+252-  zeek:
+253:    profiles: [siem]
+254-    image: fortiphyd/grfics-zeek
+255-    container_name: zeek
+256-    hostname: zeek
+257-    build:
+258-      context: ./zeek
+259-      args:
+260-        BUILD_VERSION: ${BUILD_VERSION:-unknown}
+261-        BUILD_CREATED: ${BUILD_CREATED:-unknown}
+--
+282-    # IP, not an admin-bridge one) - it does NOT capture traffic. Traffic
+283-    # visibility comes entirely from a "mirror0" interface that only
+284-    # exists once an instructor separately runs zeek/enable-mirror.sh on
+285-    # the host (see docs/zeek-network-mirroring-design.md). Same [siem]
+286:    # profile as wazuh, since it's useless without a manager to ship logs
+287-    # to.
+288-
+289-  arp-churn-device:
+290-    # Never started directly - this entry exists only so `docker compose
+291-    # build` produces the image locally. simulation/noise_floor/
+292-    # arp_churn.py creates/destroys short-lived containers from this
+293-    # image via the Docker API for the noise floor's benign ARP churn
+294-    # event (docs/cyber-vs-physical-fault-injection-design.md §5). The
+295-    # "never" profile is never passed to `--profile`, so a plain
+296-    # `docker compose up` (with or without `--profile siem`) never starts
+297-    # it even by accident.
+298:    profiles: [never]
+299-    image: fortiphyd/grfics-arp-churn-device
+300-    build:
+301-      context: ./arp-churn-device
+302-      args:
+303-        BUILD_VERSION: ${BUILD_VERSION:-unknown}
+304-        BUILD_CREATED: ${BUILD_CREATED:-unknown}
+305-
+306-networks:
+--
+340-  plc_volume:
+341-    name: plc_volume
+342-  router_config:
+343-    name: router_config
+344:  wazuh_manager_data:
+345:    name: wazuh_manager_data
+346:  wazuh_indexer_data:
+347:    name: wazuh_indexer_data

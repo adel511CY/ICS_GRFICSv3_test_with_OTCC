@@ -1,0 +1,103 @@
+===== T4-01E BUILT-IN MODBUS RULE DETAILS =====
+2026-12-01T17:25:31+03:00
+===== SURICATA MODBUS EVENTS =====
+     1	# Modbus Protocol version field is incorrect (Modbus version = 0)
+     2	alert modbus any any -> any any (msg:"SURICATA Modbus invalid Protocol version"; app-layer-event:modbus.invalid_protocol_id; classtype:protocol-command-decode; sid:2250001; rev:2;)
+     3	# Response (answer) we didn't see a Request for. Could be packet loss.
+     4	alert modbus any any -> any any (msg:"SURICATA Modbus unsolicited response"; app-layer-event:modbus.unsolicited_response; classtype:protocol-command-decode; sid:2250002; rev:2;)
+     5	# Malformed request or response. Malformed means length field is wrong
+     6	alert modbus any any -> any any (msg:"SURICATA Modbus invalid Length"; app-layer-event:modbus.invalid_length; classtype:protocol-command-decode; sid:2250003; rev:2;)
+     7	# Modbus Function code is incorrect
+     8	alert modbus any any -> any any (msg:"SURICATA Modbus invalid Function code"; app-layer-event:modbus.invalid_function_code; classtype:protocol-command-decode; sid:2250005; rev:2;)
+     9	# Modbus Request/Response value field is incorrect
+    10	alert modbus any any -> any any (msg:"SURICATA Modbus invalid Value"; app-layer-event:modbus.invalid_value; classtype:protocol-command-decode; sid:2250006; rev:2;)
+    11	# Modbus Exception code is incorrect
+    12	alert modbus any any -> any any (msg:"SURICATA Modbus Exception code invalid"; flow:to_client; app-layer-event:modbus.invalid_exception_code; classtype:protocol-command-decode; sid:2250007; rev:2;)
+    13	# Value field in Modbus Response does not match with Modbus Request
+    14	# Disabled by GRFICS, see grfics_modbus.rules: alert modbus any any -> any any (msg:"SURICATA Modbus Data mismatch"; flow:to_client; app-layer-event:modbus.value_mismatch; classtype:protocol-command-decode; sid:2250008; rev:2;)
+    15	# Request Flood Detected
+    16	alert modbus any any -> any any (msg:"SURICATA Modbus Request flood detected"; flow:to_server; app-layer-event:modbus.flooded; classtype:protocol-command-decode; sid:2250009; rev:2;)
+===== GRFICS MODBUS RULES =====
+     1	# Replacement for Suricata's bundled "SURICATA Modbus Data mismatch" rule
+     2	# (sid 2250008 in modbus-events.rules), which the router image comments out.
+     3	#
+     4	# Suricata 7.0.10's Modbus parser (sawp-modbus) checks every plain read
+     5	# response's length with the coil formula (ceil(quantity / 8) bytes), so a
+     6	# correct register read response (2 bytes per register) is always flagged
+     7	# as a value mismatch. Here that was ~1 false alert per second from the
+     8	# HMI's normal FC3/FC4 polling, ~97% of all IDS alerts. Reproduced offline
+     9	# with spec-exact traffic (no OpenPLC involved).
+    10	#
+    11	# These rules keep the mismatch check for the function types the parser
+    12	# gets right - writes (whose response must echo the request), coil reads
+    13	# and discrete-input reads - and skip register reads. Validated offline
+    14	# against crafted traffic: no alerts on correct FC1/FC3/FC4/FC6 exchanges;
+    15	# alerts on a wrong FC6 echo, a wrong FC16 quantity echo and a short FC1
+    16	# response.
+    17	#
+    18	# The `modbus:` keyword only inspects requests, so these rules can't carry
+    19	# flow:to_client (Suricata rejects the mix); the mismatch event is still
+    20	# raised by the response, and the alert is logged on the next client packet.
+    21	#
+    22	# Once Suricata ships a parser that sizes register reads correctly, delete
+    23	# this file and re-enable sid 2250008 (router/Dockerfile and the router
+    24	# .deb postinst) - otherwise real register-read mismatches stay invisible.
+    25	
+    26	alert modbus any any -> any any (msg:"GRFICS: Modbus response does not match write request"; app-layer-event:modbus.value_mismatch; modbus: access write; classtype:protocol-command-decode; sid:9000002; rev:1;)
+    27	alert modbus any any -> any any (msg:"GRFICS: Modbus coil read response does not match request"; app-layer-event:modbus.value_mismatch; modbus: access read coils; classtype:protocol-command-decode; sid:9000003; rev:1;)
+    28	alert modbus any any -> any any (msg:"GRFICS: Modbus discrete input read response does not match request"; app-layer-event:modbus.value_mismatch; modbus: access read discretes; classtype:protocol-command-decode; sid:9000004; rev:1;)
+===== GRFICS CYBER INJECTION RULES =====
+     1	# GRFICSv3 custom detection rules for the cyber fault-injection scenarios.
+     2	# See docs/cyber-vs-physical-fault-injection-design.md.
+     3	#
+     4	# Deliberately not trying to distinguish "authorized" from "unauthorized"
+     5	# writes here - Modbus has no authentication, and a compromised HMI can
+     6	# issue a write that looks identical on the wire to a legitimate operator
+     7	# action (same source IP, same protocol, same everything). No content-based
+     8	# or source-based Suricata rule can reliably tell those apart. Instead this
+     9	# logs every Modbus write, unconditionally, so the actual "tell" is a
+    10	# frequency anomaly visible in Wazuh: baseline write rate vs. the burst rate
+    11	# during an attack. That's checkable regardless of how legitimate the
+    12	# traffic looks at the protocol level.
+    13	
+    14	alert modbus any any -> $MODBUS_SERVER 502 (msg:"GRFICS: Modbus Write Command Detected"; modbus: access write; classtype:misc-activity; priority:3; sid:9000001; rev:1;)
+===== QUICKDRAW MODBUS RULES =====
+    65	############################################################
+    66	# Alert on a command that was is via Redpoint Nmap NSE on TCP/1911
+    67	alert tcp any any -> any 1911 (content: "|66 6f 78|"; offset: 0; depth: 3; content: "|78 70 76 6d 2d 30 6f 6d 64 63 30 31 78 6d 79|"; offset: 59; depth: 15; msg: "Discovery Attempt Via Redpoint Nmap NSE Script (Niagara Fox TCP/1911)";sid:1111101;priority:3;rev:1;)
+    68	# Alert on a command that was is via Redpoint Nmap NSE on TCP/4911
+    69	alert tcp any any -> any 4911 (content: "|66 6f 78|"; offset: 0; depth: 3; content: "|78 70 76 6d 2d 30 6f 6d 64 63 30 31 78 6d 79|"; offset: 59; depth: 15; msg: "Discovery Attempt Via Redpoint Nmap NSE Script (Niagara Fox TCP/4911)";sid:1111102;priority:3;rev:1;)
+    70	############################################################
+    71	# MODBUS
+    72	############################################################
+    73	alert tcp $MODBUS_CLIENT any -> $MODBUS_SERVER 502 (flow:from_client,established; content:"|00 00|"; offset:2; depth:2; content:"|08 00 04|"; offset:7; depth:3; msg:"SCADA_IDS: Modbus TCP - Force Listen Only Mode"; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:attempted-dos; sid:1111001; rev:2; priority:1;)
+    74	alert tcp $MODBUS_CLIENT any -> $MODBUS_SERVER 502 (flow:from_client,established; content:"|00 00|"; offset:2; depth:2; content:"|08 00 01|"; offset:7; depth:3; msg:"SCADA_IDS: Modbus TCP - Restart Communications Option"; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:attempted-dos; sid:1111002; rev:2; priority:1;)
+    75	alert tcp $MODBUS_CLIENT any -> $MODBUS_SERVER 502 (flow:from_client,established; content:"|00 00|"; offset:2; depth:2; content:"|08 00 0A|"; offset:7; depth:3; msg:"SCADA_IDS: Modbus TCP - Clear Counters and Diagnostic Registers"; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:misc-attack; sid:1111003; rev:2; priority:3;)
+    76	alert tcp $MODBUS_CLIENT any -> $MODBUS_SERVER 502 (flow:from_client,established; content:"|00 00|"; offset:2; depth:2; content:"|2B|"; offset:7; depth:1; msg:"SCADA_IDS: Modbus TCP - Read Device Identification"; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:attempted-recon; sid:1111004; rev:2; priority:3;)
+    77	alert tcp $MODBUS_CLIENT any -> $MODBUS_SERVER 502 (flow:from_client,established; content:"|00 00|"; offset:2; depth:2; content:"|11|"; offset:7; depth:1; msg:"SCADA_IDS: Modbus TCP - Report Server Information"; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:attempted-recon; sid:1111005; rev:2; priority:3;)
+    78	alert tcp !$MODBUS_CLIENT any -> $MODBUS_SERVER 502 (flow:from_client,established; content:"|00 00|"; offset:2; depth:2; pcre:"/[\S\s]{3}(\x01|\x02|\x03|\x04|\x07|\x0B|\x0C|\x11|\x14|\x17|\x18|\x2B)/iAR"; msg:"SCADA_IDS: Modbus TCP - Unauthorized Read Request to a PLC"; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:bad-unknown; sid:1111006; rev:1; priority:2;)
+    79	alert tcp !$MODBUS_CLIENT any -> $MODBUS_SERVER 502 (flow:from_client,established; content:"|00 00|"; offset:2; depth:2; pcre:"/[\S\s]{3}(\x05|\x06|\x0F|\x10|\x15|\x16)/iAR"; msg:"SCADA_IDS: Modbus TCP - Unauthorized Write Request to a PLC"; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:bad-unknown; sid:1111007; rev:1; priority:1;)
+    80	alert tcp $MODBUS_CLIENT any <> $MODBUS_SERVER 502 (flow:established; dsize:>300; msg:"SCADA_IDS: Modbus TCP - Illegal Packet Size, Possible DOS Attack"; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:non-standard-protocol; sid:1111008; rev:1; priority:1;)
+    81	alert tcp $MODBUS_CLIENT any <> $MODBUS_SERVER 502 (flow:established; pcre:"/[\S\s]{2}(?!\x00\x00)/iAR"; msg:"SCADA_IDS: Modbus TCP - Non-Modbus Communication on TCP Port 502"; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:non-standard-protocol; sid:1111009; rev:1; priority:1;)
+    82	alert tcp $MODBUS_SERVER 502 -> $MODBUS_CLIENT any (flow:established; content:"|00 00|"; offset:2; depth:2; content:"|06|"; offset:8; depth:1; byte_test: 1, >=, 0x80, 7; msg:"SCADA_IDS: Modbus TCP - Slave Device Busy Exception Code Delay"; threshold: type threshold, track by_src, count 3, seconds 60; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:successful-dos; sid:1111010; rev:2; priority:2;)
+    83	alert tcp $MODBUS_SERVER 502 -> $MODBUS_CLIENT any (flow:established; content:"|00 00|"; offset:2; depth:2; content:"|05|"; offset:8; depth:1; byte_test: 1, >=, 0x80, 7; msg:"SCADA_IDS: Modbus TCP - Acknowledge Exception Code Delay"; threshold: type threshold, track by_src, count 3, seconds 60; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:successful-dos; sid:1111011; rev:2; priority:2;)
+    84	# Disabled by GRFICS: in Suricata, isdataat:0,relative is still true when
+    85	# byte_jump lands exactly at the end of a correctly sized Modbus frame, so
+    86	# this matches well-formed traffic. Applied to the reassembled raw stream it
+    87	# fired once per 2560-byte chunk on the HMI's normal polling. Suricata's own
+    88	# protocol-aware "SURICATA Modbus invalid Length" (sid 2250003,
+    89	# modbus-events.rules) covers wrong length fields instead.
+    90	# alert tcp $MODBUS_SERVER 502 <> $MODBUS_CLIENT any (flow:established; byte_jump:2,4; isdataat:0,relative; msg:"SCADA_IDS: Modbus TCP - Incorrect Packet Length, Possible DOS Attack"; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:non-standard-protocol; sid:1111012; rev:1; priority:2;)
+    91	alert tcp $MODBUS_SERVER 502 -> $MODBUS_CLIENT any (flow:established; content:"|00 00|"; offset:2; depth:2; byte_test: 1, >=, 0x80, 7; content:"|02|"; offset:8; depth:1; msg:"SCADA_IDS: Modbus TCP - Points List Scan"; threshold: type threshold, track by_src, count 5, seconds 60; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:attempted-recon; sid:1111013; rev:2; priority:2;)
+    92	alert tcp $MODBUS_SERVER 502 -> $MODBUS_CLIENT any (flow:established; content:"|00 00|"; offset:2; depth:2; byte_test: 1, >=, 0x80, 7; content:"|01|"; offset:8; depth:1; msg:"SCADA_IDS: Modbus TCP - Function Code Scan"; threshold: type threshold, track by_src, count 3, seconds 60; reference:url,digitalbond.com/tools/quickdraw/modbus-tcp-rules; classtype:attempted-recon; sid:1111014; rev:2; priority:2;)
+    93	############################################################
+    94	# MODICON
+    95	############################################################
+    96	# Alert on a ladder Logic download has begun
+    97	alert tcp any any -> any 502 (flow: established,to_server; content: "|00 5a 01 34 00 01|"; msg: "Schneider Modicon Function Code 90 - Download Ladder Logic Started";sid:1111015;priority:2; threshold:type limit, track by_src, count 1 , seconds 60;rev:1;)
+    98	# Alert on Ladder Logic upload to Modicon PLC over Function Code 90
+    99	alert udp any any -> any 502 (flow: established,to_server; content: "|00 5a 00 58 02 01 00 00 00 00 00 fb 00|"; msg: "Schneider Modicon Function Code 90 - Upload Ladder Logic Started";sid:1111016;priority:2;threshold:type limit, track by_src, count 1 , seconds 60;rev:1;)
+   100	# Alert on Ladder Logic Upload from NOT an authorised Client. (e.g. engineering workstation with unity pro)
+===== MODBUS CLIENT AND SERVER VARIABLES =====
+/etc/suricata/suricata.yaml:36:    MODBUS_CLIENT: "$HOME_NET"
+/etc/suricata/suricata.yaml:37:    MODBUS_SERVER: "$HOME_NET"

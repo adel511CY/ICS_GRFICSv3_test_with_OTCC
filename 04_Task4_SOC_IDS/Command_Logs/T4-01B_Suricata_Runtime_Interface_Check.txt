@@ -1,0 +1,92 @@
+===== T4-01B SURICATA RUNTIME INTERFACE CHECK =====
+2026-12-01T17:14:39+03:00
+===== ROUTER INTERFACES =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if9         UP             172.18.0.2/16 
+eth1@if8         UP             192.168.95.200/24 192.168.95.1/24 
+eth2@if7         UP             192.168.90.200/24 192.168.90.1/24 
+===== ROUTER ROUTING =====
+default via 172.18.0.1 dev eth0 
+172.18.0.0/16 dev eth0 proto kernel scope link src 172.18.0.2 
+192.168.90.0/24 dev eth2 proto kernel scope link src 192.168.90.200 
+192.168.95.0/24 dev eth1 proto kernel scope link src 192.168.95.200 
+===== SURICATA RUNNING COMMAND =====
+     29 /usr/bin/suricata -i eth2 -c /etc/suricata/suricata.yaml
+===== SURICATA CONFIGURATION =====
+594-
+595-# Linux high speed capture support
+596:af-packet:
+597-  - interface: eth0
+598-    # Number of receive threads. "auto" uses the number of cores
+599-    #threads: auto
+600-    # Default clusterid. AF_PACKET will load balance packets based on flow.
+601-    cluster-id: 99
+602-    # Default AF_PACKET cluster type. AF_PACKET can load balance per flow or per hash.
+603-    # This is only supported for Linux kernel > 3.1
+604-    # possible value are:
+605-    #  * cluster_flow: all packets of a given flow are sent to the same socket
+606-    #  * cluster_cpu: all packets treated in kernel by a CPU are sent to the same socket
+607-    #  * cluster_qm: all packets linked by network card to a RSS queue are sent to the same
+608-    #  socket. Requires at least Linux 3.14.
+609-    #  * cluster_ebpf: eBPF file load balancing. See doc/userguide/capture-hardware/ebpf-xdp.rst for
+610-    #  more info.
+611-    # Recommended modes are cluster_flow on most boxes and cluster_cpu or cluster_qm on system
+--
+674-
+675-# Cross platform libpcap capture support
+676:pcap:
+677-  - interface: eth0
+678-    # On Linux, pcap will try to use mmap'ed capture and will use "buffer-size"
+679-    # as total memory used by the ring. So set this to something bigger
+680-    # than 1% of your bandwidth.
+681-    #buffer-size: 16777216
+682-    #bpf-filter: "tcp and port 25"
+683-    # Choose checksum verification mode for the interface. At the moment
+684-    # of the capture, some packets may have an invalid checksum due to
+685-    # the checksum computation being offloaded to the network card.
+686-    # Possible values are:
+687-    #  - yes: checksum validation is forced
+688-    #  - no: checksum validation is disabled
+689-    #  - auto: Suricata uses a statistical approach to detect when
+690-    #  checksum off-loading is used. (default)
+691-    # Warning: 'capture.checksum-validation' must be set to yes to have any validation
+--
+958-    # It is important to enable detection port and define Modbus port
+959-    # to avoid false positives
+960:    modbus:
+961-      # How many unanswered Modbus requests are considered a flood.
+962-      # If the limit is reached, the app-layer-event:modbus.flooded; will match.
+963-      #request-flood: 500
+964-
+965-      enabled: yes
+966-      detection-ports:
+967-        dp: 502
+968-      # According to MODBUS Messaging on TCP/IP Implementation Guide V1.0b, it
+969-      # is recommended to keep the TCP connection opened with a remote device
+970-      # and not to open and close it for each MODBUS/TCP transaction. In that
+971-      # case, it is important to set the depth of the stream reassembling as
+972-      # unlimited (stream.reassembly.depth: 0)
+973-
+974-      # Stream reassembly size for modbus. By default track it completely.
+975-      stream-depth: 0
+--
+1925-##
+1926-
+1927:default-rule-path: /etc/suricata/rules
+1928-
+1929:rule-files:
+1930-  - "*.rules"
+1931-
+1932-##
+1933-## Auxiliary configuration files.
+1934-##
+1935-
+1936-classification-file: /etc/suricata/classification.config
+1937-reference-config-file: /etc/suricata/reference.config
+1938-# threshold-file: /etc/suricata/threshold.config
+1939-
+1940-##
+1941-## Include other configs
+1942-##
+1943-
+1944-# Includes:  Files included here will be handled as if they were in-lined

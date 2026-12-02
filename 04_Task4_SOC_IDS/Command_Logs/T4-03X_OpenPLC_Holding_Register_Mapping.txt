@@ -1,0 +1,156 @@
+===== T4-03X OPENPLC HOLDING REGISTER MAPPING =====
+2026-12-02T01:41:18+03:00
+===== HOLDING REGISTER READ HANDLER =====
+    }
+    else
+    {
+        MessageLength = ByteDataLength + 9;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Implementation of Modbus/TCP Read Holding Registers
+//-----------------------------------------------------------------------------
+void ReadHoldingRegisters(unsigned char *buffer, int bufferSize)
+{
+    int Start, WordDataLength, ByteDataLength;
+    int mb_error = ERR_NONE;
+
+    //this request must have at least 12 bytes. If it doesn't, it's a corrupted message
+    if (bufferSize < 12)
+    {
+        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+        return;
+    }
+
+    Start = word(buffer[8],buffer[9]);
+    WordDataLength = word(buffer[10],buffer[11]);
+    ByteDataLength = WordDataLength * 2;
+
+    //asked for too many registers
+    if (ByteDataLength > 255)
+    {
+        ModbusError(buffer, ERR_ILLEGAL_DATA_ADDRESS);
+        return;
+    }
+
+    //preparing response
+    buffer[4] = highByte(ByteDataLength + 3);
+    buffer[5] = lowByte(ByteDataLength + 3); //Number of bytes after this one
+    buffer[8] = ByteDataLength;     //Number of bytes of data
+
+    pthread_mutex_lock(&bufferLock);
+    for(int i = 0; i < WordDataLength; i++)
+    {
+        int position = Start + i;
+        if (position < MIN_16B_RANGE)  
+        {
+            if (int_output[position] != NULL)
+            {
+                buffer[ 9 + i * 2] = highByte(*int_output[position]);
+                buffer[10 + i * 2] = lowByte(*int_output[position]);
+            }
+            else
+            {
+                buffer[ 9 + i * 2] = 0;
+                buffer[10 + i * 2] = 0;
+            }
+        }
+        //accessing memory
+        //16-bit registers
+        else if (position >= MIN_16B_RANGE && position <= MAX_16B_RANGE)
+        {
+            if (int_memory[position - MIN_16B_RANGE] != NULL)
+            {
+                buffer[ 9 + i * 2] = highByte(*int_memory[position - MIN_16B_RANGE]);
+                buffer[10 + i * 2] = lowByte(*int_memory[position - MIN_16B_RANGE]);
+            }
+            else
+            {
+                buffer[ 9 + i * 2] = 0;
+                buffer[10 + i * 2] = 0;
+            }
+        }
+        //32-bit registers
+===== HOLDING REGISTER WRITE HANDLER =====
+
+
+//-----------------------------------------------------------------------------
+// Implementation of Modbus/TCP Write Holding Register
+//-----------------------------------------------------------------------------
+void WriteRegister(unsigned char *buffer, int bufferSize)
+{
+    int Start;
+    int mb_error = ERR_NONE;
+
+    //this request must have at least 12 bytes. If it doesn't, it's a corrupted message
+    if (bufferSize < 12)
+    {
+        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+        return;
+    }
+
+    Start = word(buffer[8],buffer[9]);
+
+    pthread_mutex_lock(&bufferLock);
+    mb_error = writeToRegisterWithoutLocking(Start, word(buffer[10], buffer[11]));
+    pthread_mutex_unlock(&bufferLock);
+
+    if (mb_error != ERR_NONE)
+    {
+        ModbusError(buffer, mb_error);
+    }
+    else
+    {
+        buffer[4] = 0;
+        buffer[5] = 6; //Number of bytes after this one.
+        MessageLength = 12;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Implementation of Modbus/TCP Write Multiple Coils
+//-----------------------------------------------------------------------------
+void WriteMultipleCoils(unsigned char *buffer, int bufferSize)
+{
+    int Start, ByteDataLength, CoilDataLength;
+    int mb_error = ERR_NONE;
+
+    //this request must have at least 12 bytes. If it doesn't, it's a corrupted message
+    if (bufferSize < 12)
+    {
+        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+        return;
+    }
+
+    Start = word(buffer[8],buffer[9]);
+    CoilDataLength = word(buffer[10],buffer[11]);
+    ByteDataLength = CoilDataLength / 8;
+    if(ByteDataLength * 8 < CoilDataLength) ByteDataLength++;
+
+    //this request must have all the bytes it wants to write. If it doesn't, it's a corrupted message
+    if ( (bufferSize < (13 + ByteDataLength)) || (buffer[12] != ByteDataLength) )
+    {
+        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+        return;
+    }
+
+    //preparing response
+    buffer[4] = 0;
+    buffer[5] = 6; //Number of bytes after this one.
+
+    pthread_mutex_lock(&bufferLock);
+    for(int i = 0; i < ByteDataLength ; i++)
+    {
+        for(int j = 0; j < 8; j++)
+        {
+            int position = Start + i * 8 + j;
+            if (position < MAX_COILS)
+            {
+                if (bool_output[position/8][position%8] != NULL) *bool_output[position/8][position%8] = bitRead(buffer[13 + i], j);
+            }
+            else //invalid address
+            {
+                mb_error = ERR_ILLEGAL_DATA_ADDRESS;
+            }
+        }

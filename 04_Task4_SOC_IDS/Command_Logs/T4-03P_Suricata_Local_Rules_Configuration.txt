@@ -1,0 +1,31 @@
+===== T4-03P SURICATA LOCAL RULES CONFIGURATION =====
+2026-12-02T01:11:22+03:00
+===== RULE FILES CONFIGURATION =====
+1926-
+1927-default-rule-path: /etc/suricata/rules
+1928-
+1929:rule-files:
+1930-  - "*.rules"
+1931-
+1932-##
+1933-## Auxiliary configuration files.
+1934-##
+1935-
+1936-classification-file: /etc/suricata/classification.config
+1937-reference-config-file: /etc/suricata/reference.config
+1938-# threshold-file: /etc/suricata/threshold.config
+1939-
+1940-##
+1941-## Include other configs
+1942-##
+1943-
+1944-# Includes:  Files included here will be handled as if they were in-lined
+1945-# in this configuration file. Files with relative pathnames will be
+1946-# searched for in the same directory as this configuration file. You may
+1947-# use absolute pathnames too.
+1948-# You can specify more than 2 configuration files, if needed.
+1949-#include: include1.yaml
+1950-#include: include2.yaml
+===== SURICATA RUNNING PROCESS =====
+     35 Tue Dec  1 20:05:10 2026 /usr/bin/suricata -i eth2 -c /etc/suricata/suricata.yaml
+  11814 Tue Dec  1 22:11:22 2026 sh -c      echo "===== RULE FILES CONFIGURATION ====="     grep -n -A25 -B3 "rule-files:" /etc/suricata/suricata.yaml      echo "===== SURICATA RUNNING PROCESS ====="     ps -eo pid,lstart,args | grep "[s]uricata"   

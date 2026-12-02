@@ -1,0 +1,304 @@
+===== T4-C1M FIREWALL RULE MANAGEMENT REVIEW =====
+2026-12-02T19:22:48+03:00
+
+===== FIREWALL CONFIG LOAD AND SAVE =====
+        with open(path, "r") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def save_json(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(data, f, indent=2)
+
+
+DEFAULT_RULES = [
+    {
+        "iface_in": "",
+        "iface_out": "",
+        "src": "0.0.0.0/0",
+        "dst": "0.0.0.0/0",
+        "proto": "all",
+        "dport": "",
+        "action": "ACCEPT",
+        "comment": "TEMP - allow all traffic for troubleshooting - DO NOT LEAVE IN PRODUCTION",
+    }
+]
+
+def load_config():
+    global pending_rules, nat_rules, dirty, users, zones, ids_monitor, zone_iface_overrides, INTERFACE_LABELS
+    if os.path.exists(CONFIG_PATH):
+        with open(CONFIG_PATH) as f:
+            data = json.load(f)
+            pending_rules = data.get("rules", [])
+            nat_rules = data.get("nat_rules", [])
+            zones = data.get("zones", [])
+            ids_monitor = {**DEFAULT_IDS_MONITOR, **data.get("ids_monitor", {})}
+            zone_iface_overrides = data.get("zone_iface_overrides", {})
+            if "users" in data:
+                users = data["users"]
+            elif "auth" in data:
+                # migrate legacy plaintext single-user record
+                old = data["auth"]
+                users = [{"username": old["username"],
+                          "password_hash": generate_password_hash(old["password"]),
+                          "role": "admin"}]
+                save_config()
+    else:
+        pending_rules = DEFAULT_RULES.copy()
+        nat_rules = []
+        zones = []
+        ids_monitor = DEFAULT_IDS_MONITOR.copy()
+        zone_iface_overrides = {}
+        save_config()
+    dirty = False
+    INTERFACE_LABELS = _detect_interface_labels()
+
+
+def save_config():
+    data = {"rules": pending_rules, "nat_rules": nat_rules, "users": users, "zones": zones,
+            "ids_monitor": ids_monitor, "zone_iface_overrides": zone_iface_overrides}
+    with open(CONFIG_PATH, "w") as f:
+        json.dump(data, f, indent=2)
+
+
+# --- traffic stats helpers ---
+
+_iface_prev = {}  # {iface: (monotonic_time, {rx_bytes, rx_packets, tx_bytes, tx_packets})}
+
+def read_proc_net_dev():
+    stats = {}
+    try:
+        with open('/proc/net/dev') as f:
+            for line in f.readlines()[2:]:
+
+===== RULE ADD AND MOVE HANDLERS =====
+@app.route("/firewall", endpoint="index")
+@app.route("/index")
+@login_required
+def firewall():
+    global dirty
+    user = session.get("username")
+    return render_template("firewall.html", rules=pending_rules, labels=INTERFACE_LABELS, dirty=dirty, user=user)
+
+
+@app.route("/delete", methods=["POST"])
+@login_required
+@admin_required
+def delete_rule():
+    global dirty
+    idx = int(request.form["rule_num"])
+    if 0 <= idx < len(pending_rules):
+        del pending_rules[idx]
+        save_config()
+        dirty = True
+    return redirect(url_for("index"))
+
+
+@app.route("/add", methods=["POST"])
+@login_required
+@admin_required
+def add_rule():
+    global dirty
+    iface_in = request.form.get("iface_in") 
+    iface_out = request.form.get("iface_out") 
+    src = request.form.get("src") or "0.0.0.0/0" 
+    dst = request.form.get("dst") or "0.0.0.0/0" 
+    proto = request.form.get("proto") 
+    dport = request.form.get("dport") 
+    action = request.form.get("action")
+    if not src or src.lower() == "any": 
+        src = "0.0.0.0/0" 
+    if not dst or dst.lower() == "any": 
+        dst = "0.0.0.0/0" 
+
+    comment = request.form.get("comment", "").strip()
+    rule = {
+        "iface_in": iface_in,
+        "iface_out": iface_out,
+        "src": src,
+        "dst": dst,
+        "proto": proto,
+        "dport": dport,
+        "action": action,
+        "comment": comment,
+    }
+
+    pending_rules.append(rule)
+    save_config()
+    dirty = True
+
+    return redirect(url_for("index"))
+
+
+@app.route("/move", methods=["POST"])
+@login_required
+@admin_required
+def move_rule():
+    global dirty
+    idx = int(request.form["rule_num"])
+    direction = request.form["direction"]
+
+    if direction == "up" and idx > 0:
+        pending_rules[idx - 1], pending_rules[idx] = pending_rules[idx], pending_rules[idx - 1]
+    elif direction == "down" and idx < len(pending_rules) - 1:
+        pending_rules[idx + 1], pending_rules[idx] = pending_rules[idx], pending_rules[idx + 1]
+
+    save_config()
+    dirty = True
+    return redirect(url_for("index"))
+
+
+def _nat_associated_forward_line(nr):
+    """The FORWARD ACCEPT line build_iptables_rules() auto-adds for a port
+    forward with auto_fw_rule set. Factored out so parse_iptables_rules()
+    can recognize and exclude these framework-managed lines too — they're
+    regenerated from nat_rules, not user-authored pending_rules.
+    """
+    line = f"-A FORWARD -i {nr['iface_in']} -p {nr['proto']}"
+    if nr.get('src') and nr['src'] not in ('', '0.0.0.0/0'):
+        line += f" -s {nr['src']}"
+    line += f" -d {nr['target_ip']} --dport {nr['target_port']} -j ACCEPT"
+    return line
+
+
+def build_iptables_rules(rules, nat_rules=None):
+
+===== RULE BUILD AND APPLY LOGIC =====
+def build_iptables_rules(rules, nat_rules=None):
+    """Return an iptables-restore compatible *filter table ruleset for the given rule list.
+
+    nat_rules (port forwards, see build_nat_rules) each contribute one ACCEPT
+    line here when their auto_fw_rule flag is set — pfSense auto-adds an
+    associated filter-rule pass for every port forward by default, since
+    otherwise a DNAT would just get default-denied by the FORWARD chain.
+    """
+    nat_rules = nat_rules or []
+    lines = [
+        "*filter",
+        ":INPUT ACCEPT [0:0]",
+        ":FORWARD DROP [0:0]",
+        ":OUTPUT ACCEPT [0:0]",
+        ":LOGDROP - [0:0]",
+        ":LOGREJECT - [0:0]",
+        "-A LOGDROP -m limit --limit 5/second -j NFLOG --nflog-group 1 --nflog-prefix \"FW DROP: \" ",
+        "-A LOGDROP -j DROP",
+        "-A LOGREJECT -m limit --limit 5/second -j NFLOG --nflog-group 1 --nflog-prefix \"FW REJECT: \" ",
+        "-A LOGREJECT -j REJECT",
+        # Stateful base rules: pass return traffic, drop invalid packets
+        "-A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT",
+        "-A FORWARD -m conntrack --ctstate INVALID -j DROP",
+    ]
+    for r in rules:
+        proto = r['proto']
+        if proto == 'all':
+            line = f"-A FORWARD -s {r['src']} -d {r['dst']}"
+        else:
+            line = f"-A FORWARD -p {proto} -s {r['src']} -d {r['dst']}"
+        if r.get('iface_in'): line += f" -i {r['iface_in']}"
+        if r.get('iface_out'): line += f" -o {r['iface_out']}"
+        if r.get('dport') and proto in ['tcp', 'udp']: line += f" --dport {r['dport']}"
+        if r["action"] in ["DROP", "REJECT"]:
+            line += f" -j LOG{r['action']}"
+        else:
+            line += f" -j {r['action']}"
+        lines.append(line)
+    # Associated filter rules for enabled port forwards (pfSense-style
+    # "auto-add filter rule"). Matched on the forward's translated
+    # (post-DNAT) destination, since that's what the FORWARD chain actually
+    # sees after PREROUTING rewrites the packet.
+    for nr in nat_rules:
+        if not nr.get('enabled', True) or not nr.get('auto_fw_rule', True):
+            continue
+        lines.append(_nat_associated_forward_line(nr))
+    # No blanket accept for WireGuard interfaces: each tunnel is a normal,
+    # selectable interface (see _detect_interface_labels), so VPN traffic is
+    # scoped by the same per-interface rules above as any other zone —
+    # matches pfSense's model instead of trusting all decrypted VPN traffic.
+    # Default allow for ICS-originated traffic (trusted → untrusted).
+    # Match on source subnet rather than interface name — interface assignment
+    # is not deterministic in Docker containers.
+    lines.append(f"-A FORWARD -s {ICS_SUBNET} -j ACCEPT")
+    # Catch-all: log and drop everything else (untrusted inbound not matched above)
+    lines.append("-A FORWARD -j LOGDROP")
+    lines.append("COMMIT")
+    return "\n".join(lines) + "\n"
+
+
+def build_nat_rules(nat_rules):
+    """Return an iptables-restore compatible *nat table PREROUTING stanza
+    (the DNAT half of a port forward, pfSense-style).
+
+    POSTROUTING is deliberately left out of this stanza: it's owned by
+    network-init.py's rebuild_nat() and WireGuard's per-tunnel masquerade
+    calls (_ensure_wg_masquerade). iptables-restore -n (noflush) only
+    flushes/replaces chains actually listed in the file being restored, so
+    omitting POSTROUTING here leaves those other rules untouched.
+    """
+    lines = ["*nat", ":PREROUTING ACCEPT [0:0]"]
+    for r in nat_rules:
+        if not r.get('enabled', True):
+            continue
+        line = f"-A PREROUTING -i {r['iface_in']} -p {r['proto']}"
+        if r.get('src') and r['src'] not in ('', '0.0.0.0/0'):
+            line += f" -s {r['src']}"
+        if r.get('dst'):
+            line += f" -d {r['dst']}"
+        line += f" --dport {r['ext_port']} -j DNAT --to-destination {r['target_ip']}:{r['target_port']}"
+        lines.append(line)
+    lines.append("COMMIT")
+    return "\n".join(lines) + "\n"
+
+
+def _apply_rules_now(rules, nat_rules=None):
+    """Write the iptables ruleset for `rules`/`nat_rules` to disk and load it. Returns the proc result."""
+    nat_rules = nat_rules or []
+    os.makedirs(os.path.dirname(FIREWALL_RULES_PATH), exist_ok=True)
+    rules_text = build_nat_rules(nat_rules) + build_iptables_rules(rules, nat_rules)
+    with open(FIREWALL_RULES_PATH, "w") as f:
+        f.write(rules_text)
+    subprocess.run(["iptables", "-F", "FORWARD"], check=False)
+    subprocess.run(["iptables", "-t", "nat", "-F", "PREROUTING"], check=False)
+    return subprocess.run(["iptables-restore", "-n", FIREWALL_RULES_PATH])
+
+
+@app.route("/apply", methods=["POST"])
+@login_required
+@admin_required
+def apply_changes():
+    load_config()
+    proc = _apply_rules_now(pending_rules, nat_rules)
+    if proc.returncode != 0:
+        flash("Error applying firewall rules!", "danger")
+    else:
+        flash("Firewall rules applied successfully.", "success")
+    save_config()
+    return redirect(url_for("index"))
+
+@app.route("/revert", methods=["POST"])
+@login_required
+@admin_required
+def revert_changes():
+    global pending_rules, dirty
+    pending_rules = parse_iptables_rules()
+    save_config()
+    dirty = False
+    flash("Reverted to active iptables configuration", "info")
+    return redirect(url_for("index"))
+
+
+===== PROJECT CHANGE LOG FILES =====
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/00_Project_Admin/Change_Log.csv | 2336 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/00_Project_Admin/Change_Log_PreRepair_2026-12-01.csv | 597 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-51_EWS_Password_Change.txt | 437 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-53_Change_Log_Location.txt | 352 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-54_Change_Log_Review.txt | 753 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-55_Change_Log_Safety_Backup.txt | 467 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-58_Change_Log_Reconciliation.txt | 288 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-59_Final_Change_Log_Review.txt | 2760 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-69_Final_Change_Record_Check.txt | 689 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-71_Change_Request_Status_Clarification.txt | 268 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Firewall/Backups/T3-11_PreChange_Firewall_Backup.txt | 2091 bytes
+/home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Change_Logs/T3-18_Firewall_Change_Request.md | 9592 bytes

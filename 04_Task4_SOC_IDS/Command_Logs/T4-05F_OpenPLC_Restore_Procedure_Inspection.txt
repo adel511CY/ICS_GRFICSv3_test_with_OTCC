@@ -1,0 +1,70 @@
+===== T4-05F OPENPLC RESTORE PROCEDURE INSPECTION =====
+2026-12-02T16:06:13+03:00
+
+===== OPENPLC PROGRAM MANAGEMENT ROUTES =====
+103-
+104-            while self.theprocess.poll() is None:  # XXX: iPAS, to prevent the defunct killed process.
+105-                time.sleep(1)  # https://www.reddit.com/r/learnpython/comments/776r96/defunct_python_process_when_using_subprocesspopen/
+106-    
+107:    def compile_program(self, st_file):
+108-        if (self.status() == "Running"):
+109-            self.stop_runtime()
+110-        
+111-        self.is_compiling = True
+--
+113-        global compilation_object
+114-        compilation_status_str = ""
+115-        
+116-        # Extract debug information from program
+117:        f = open('./st_files/' + st_file, "r")
+118-        combined_lines = f.read()
+119-        f.close()
+120-        combined_lines = combined_lines.split('\n')
+121-        program_lines = []
+--
+128-                program_lines.append(line)
+129-
+130-        if len(c_debug_lines) == 0:
+131-            c_debug = ''
+132:            # Could not find debug info on program uploaded
+133:            if os.path.isfile('./st_files/' + st_file + '.dbg'):
+134-                # Debugger info exists on file - open it
+135:                f = open('./st_files/' + st_file + '.dbg', "r")
+136-                c_debug = f.read()
+137-                f.close()
+138-            else:
+139:                # No debug info... probably a program generated from the old editor. Use the blank debug info just to compile the program
+140-                f = open('./core/debug.blank', "r")
+141-                c_debug = f.read()
+142-                f.close()
+143-
+--
+146-            f.write(c_debug)
+147-            f.close()
+148-
+149-            # Start compilation
+150:            a = subprocess.Popen(['./scripts/compile_program.sh', str(st_file)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+151-            compilation_object = NonBlockingStreamReader(a.stdout)
+152-        else:
+153-            # Debug info was extracted from program
+154-            program = '\n'.join(program_lines)
+--
+159-            f.write(c_debug)
+160-            f.close()
+161-
+162-            #Write program and debug files
+163:            f = open('./st_files/' + st_file, "w")
+164-            f.write(program)
+165-            f.close()
+166:            f = open('./st_files/' + st_file + '.dbg', "w")
+167-            f.write(c_debug)
+168-            f.close()
+169-
+170-            # Start compilation
+171:            a = subprocess.Popen(['./scripts/compile_program.sh', str(st_file)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+172-            compilation_object = NonBlockingStreamReader(a.stdout)
+173-    
+174-    def compilation_status(self):
+175-        global compilation_status_str
+
+===== OPENPLC WEB SERVER ROUTES =====

@@ -1,0 +1,35 @@
+{
+  "rules": [
+    {
+      "iface_in": "",
+      "iface_out": null,
+      "src": "192.168.90.107",
+      "dst": "192.168.95.2",
+      "proto": "tcp",
+      "dport": "502",
+      "action": "ACCEPT",
+      "comment": ""
+    },
+    {
+      "iface_in": "",
+      "iface_out": null,
+      "src": "192.168.95.5",
+      "dst": "192.168.90.107",
+      "proto": "tcp",
+      "dport": "8080",
+      "action": "ACCEPT",
+      "comment": ""
+    },
+    {
+      "iface_in": "",
+      "iface_out": null,
+      "src": "0.0.0.0/0",
+      "dst": "0.0.0.0/0",
+      "proto": "all",
+      "dport": "",
+      "action": "DROP",
+      "comment": "Default Deny - Unmatched Forwarded Traffic"
+    }
+  ],
+  "nat_rules": []
+}

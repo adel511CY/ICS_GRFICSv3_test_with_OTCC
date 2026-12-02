@@ -1,0 +1,102 @@
+===== T4-03Z CONFIRM MODBUS WRITE ADDRESS =====
+2026-12-02T01:42:59+03:00
+/workdir/webserver/core/modbus.cpp-563-        MessageLength = 12;
+/workdir/webserver/core/modbus.cpp-564-    }
+/workdir/webserver/core/modbus.cpp-565-}
+/workdir/webserver/core/modbus.cpp-566-
+/workdir/webserver/core/modbus.cpp-567-/**
+/workdir/webserver/core/modbus.cpp-568- * @brief Write a word to a register at the given position. The caller must hold the `bufferLock`.
+/workdir/webserver/core/modbus.cpp-569- *
+/workdir/webserver/core/modbus.cpp-570- * @param position The position of the register.
+/workdir/webserver/core/modbus.cpp-571- * @param value The word to write to the register.
+/workdir/webserver/core/modbus.cpp-572- *
+/workdir/webserver/core/modbus.cpp-573- * @return An error code, if an error occurred.
+/workdir/webserver/core/modbus.cpp-574- */
+/workdir/webserver/core/modbus.cpp:575:int writeToRegisterWithoutLocking(int position, uint16_t value)
+/workdir/webserver/core/modbus.cpp-576-{
+/workdir/webserver/core/modbus.cpp-577-    //analog outputs
+/workdir/webserver/core/modbus.cpp-578-    if (position < MIN_16B_RANGE) 
+/workdir/webserver/core/modbus.cpp-579-    {
+/workdir/webserver/core/modbus.cpp-580-        if (int_output[position] != NULL) *int_output[position] = value;
+/workdir/webserver/core/modbus.cpp-581-    }
+/workdir/webserver/core/modbus.cpp-582-    //accessing memory
+/workdir/webserver/core/modbus.cpp-583-    //16-bit registers
+/workdir/webserver/core/modbus.cpp-584-    else if (position >= MIN_16B_RANGE && position <= MAX_16B_RANGE)
+/workdir/webserver/core/modbus.cpp-585-    {
+/workdir/webserver/core/modbus.cpp-586-        if (int_memory[position - MIN_16B_RANGE] != NULL) *int_memory[position - MIN_16B_RANGE] = value;
+/workdir/webserver/core/modbus.cpp-587-    }
+--
+/workdir/webserver/core/modbus.cpp-638-    int mb_error = ERR_NONE;
+/workdir/webserver/core/modbus.cpp-639-
+/workdir/webserver/core/modbus.cpp-640-    //this request must have at least 12 bytes. If it doesn't, it's a corrupted message
+/workdir/webserver/core/modbus.cpp-641-    if (bufferSize < 12)
+/workdir/webserver/core/modbus.cpp-642-    {
+/workdir/webserver/core/modbus.cpp-643-        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+/workdir/webserver/core/modbus.cpp-644-        return;
+/workdir/webserver/core/modbus.cpp-645-    }
+/workdir/webserver/core/modbus.cpp-646-
+/workdir/webserver/core/modbus.cpp-647-    Start = word(buffer[8],buffer[9]);
+/workdir/webserver/core/modbus.cpp-648-
+/workdir/webserver/core/modbus.cpp-649-    pthread_mutex_lock(&bufferLock);
+/workdir/webserver/core/modbus.cpp:650:    mb_error = writeToRegisterWithoutLocking(Start, word(buffer[10], buffer[11]));
+/workdir/webserver/core/modbus.cpp-651-    pthread_mutex_unlock(&bufferLock);
+/workdir/webserver/core/modbus.cpp-652-
+/workdir/webserver/core/modbus.cpp-653-    if (mb_error != ERR_NONE)
+/workdir/webserver/core/modbus.cpp-654-    {
+/workdir/webserver/core/modbus.cpp-655-        ModbusError(buffer, mb_error);
+/workdir/webserver/core/modbus.cpp-656-    }
+/workdir/webserver/core/modbus.cpp-657-    else
+/workdir/webserver/core/modbus.cpp-658-    {
+/workdir/webserver/core/modbus.cpp-659-        buffer[4] = 0;
+/workdir/webserver/core/modbus.cpp-660-        buffer[5] = 6; //Number of bytes after this one.
+/workdir/webserver/core/modbus.cpp-661-        MessageLength = 12;
+/workdir/webserver/core/modbus.cpp-662-    }
+--
+/workdir/webserver/core/modbus.cpp-746-        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+/workdir/webserver/core/modbus.cpp-747-        return;
+/workdir/webserver/core/modbus.cpp-748-    }
+/workdir/webserver/core/modbus.cpp-749-
+/workdir/webserver/core/modbus.cpp-750-    //preparing response
+/workdir/webserver/core/modbus.cpp-751-    buffer[4] = 0;
+/workdir/webserver/core/modbus.cpp-752-    buffer[5] = 6; //Number of bytes after this one.
+/workdir/webserver/core/modbus.cpp-753-
+/workdir/webserver/core/modbus.cpp-754-    pthread_mutex_lock(&bufferLock);
+/workdir/webserver/core/modbus.cpp-755-    for(int i = 0; i < WordDataLength; i++)
+/workdir/webserver/core/modbus.cpp-756-    {
+/workdir/webserver/core/modbus.cpp-757-        int position = Start + i;
+/workdir/webserver/core/modbus.cpp:758:        int error = writeToRegisterWithoutLocking(position, word(buffer[13 + i * 2], buffer[14 + i * 2]));
+/workdir/webserver/core/modbus.cpp-759-        if (error != ERR_NONE)
+/workdir/webserver/core/modbus.cpp-760-        {
+/workdir/webserver/core/modbus.cpp-761-            mb_error = error;
+/workdir/webserver/core/modbus.cpp-762-        }
+/workdir/webserver/core/modbus.cpp-763-    }
+/workdir/webserver/core/modbus.cpp-764-    pthread_mutex_unlock(&bufferLock);
+/workdir/webserver/core/modbus.cpp-765-
+/workdir/webserver/core/modbus.cpp-766-    if (mb_error != ERR_NONE)
+/workdir/webserver/core/modbus.cpp-767-    {
+/workdir/webserver/core/modbus.cpp-768-        ModbusError(buffer, mb_error);
+/workdir/webserver/core/modbus.cpp-769-    }
+/workdir/webserver/core/modbus.cpp-770-    else
+--
+/workdir/webserver/core/modbus.cpp-563-        MessageLength = 12;
+/workdir/webserver/core/modbus.cpp-564-    }
+/workdir/webserver/core/modbus.cpp-565-}
+/workdir/webserver/core/modbus.cpp-566-
+/workdir/webserver/core/modbus.cpp-567-/**
+/workdir/webserver/core/modbus.cpp-568- * @brief Write a word to a register at the given position. The caller must hold the `bufferLock`.
+/workdir/webserver/core/modbus.cpp-569- *
+/workdir/webserver/core/modbus.cpp-570- * @param position The position of the register.
+/workdir/webserver/core/modbus.cpp-571- * @param value The word to write to the register.
+/workdir/webserver/core/modbus.cpp-572- *
+/workdir/webserver/core/modbus.cpp-573- * @return An error code, if an error occurred.
+/workdir/webserver/core/modbus.cpp-574- */
+/workdir/webserver/core/modbus.cpp:575:int writeToRegisterWithoutLocking(int position, uint16_t value)
+/workdir/webserver/core/modbus.cpp-576-{
+/workdir/webserver/core/modbus.cpp-577-    //analog outputs
+/workdir/webserver/core/modbus.cpp-578-    if (position < MIN_16B_RANGE) 
+/workdir/webserver/core/modbus.cpp-579-    {
+/workdir/webserver/core/modbus.cpp-580-        if (int_output[position] != NULL) *int_output[position] = value;
+/workdir/webserver/core/modbus.cpp-581-    }
+/workdir/webserver/core/modbus.cpp-582-    //accessing memory
+/workdir/webserver/core/modbus.cpp-583-    //16-bit registers
+/workdir/webserver/core/modbus.cpp-584-    else if (position >= MIN_16B_RANGE && position <= MAX_16B_RANGE)

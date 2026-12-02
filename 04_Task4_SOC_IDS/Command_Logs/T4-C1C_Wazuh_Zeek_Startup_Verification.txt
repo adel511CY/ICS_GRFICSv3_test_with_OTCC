@@ -1,0 +1,84 @@
+===== T4-C1C WAZUH AND ZEEK STARTUP VERIFICATION =====
+2026-12-02T18:27:02+03:00
+
+===== VM MEMORY =====
+               total        used        free      shared  buff/cache   available
+Mem:            12Gi       4.2Gi       220Mi        31Mi       8.1Gi       8.0Gi
+Swap:          3.9Gi        24Ki       3.9Gi
+
+===== CONTAINER STATUS =====
+NAME         IMAGE                          COMMAND                  SERVICE      CREATED         STATUS                    PORTS
+EWS          fortiphyd/grfics-workstation   "/usr/local/bin/star…"   ews          5 days ago      Up 3 minutes (healthy)    5900/tcp, 0.0.0.0:6080->6080/tcp, [::]:6080->6080/tcp
+HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          5 days ago      Up 3 minutes (healthy)    3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+plc          fortiphyd/grfics-plc           "/workdir/start_open…"   plc          5 days ago      Up 3 minutes (healthy)    0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+router       fortiphyd/grfics-router        "/entrypoint.sh /usr…"   router       5 days ago      Up 39 minutes (healthy)   0.0.0.0:51820->51820/udp, [::]:51820->51820/udp
+simulation   fortiphyd/grfics-simulation    "/entrypoint.sh /usr…"   simulation   5 days ago      Up 3 minutes (healthy)    0.0.0.0:80->80/tcp, [::]:80->80/tcp
+wazuh        fortiphyd/grfics-wazuh         "/entrypoint.sh"         wazuh        5 minutes ago   Up 3 minutes              0.0.0.0:1514-1515->1514-1515/tcp, [::]:1514-1515->1514-1515/tcp, 0.0.0.0:5601->5601/tcp, [::]:5601->5601/tcp, 514/udp, 0.0.0.0:55000->55000/tcp, [::]:55000->55000/tcp
+zeek         fortiphyd/grfics-zeek          "/usr/bin/supervisor…"   zeek         5 minutes ago   Up 3 minutes              
+
+===== CONTAINER HEALTH =====
+/wazuh State=running Health=No healthcheck
+/zeek State=running Health=No healthcheck
+/router State=running Health=healthy
+/plc State=running Health=healthy
+/HMI State=running Health=healthy
+/simulation State=running Health=healthy
+
+===== RESOURCE USAGE =====
+CONTAINER ID   NAME         CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+08f3fce4a69e   wazuh        286.29%   966.4MiB / 12.18GiB   7.75%     7.44kB / 1.02kB   73.8MB / 21.4MB   107
+d1552efc6d05   zeek         0.04%     19.12MiB / 12.18GiB   0.15%     7.92kB / 632B     8.19kB / 133kB    4
+cdebdd016ee2   router       11.52%    185.9MiB / 12.18GiB   1.49%     40.2kB / 25.7kB   160MB / 8.86MB    15
+253c94586588   plc          12.00%    34.05MiB / 12.18GiB   0.27%     932kB / 1.65MB    88MB / 8.19kB     7
+8ec5822a5c07   HMI          18.80%    1.189GiB / 12.18GiB   9.76%     13.7kB / 18.3kB   826MB / 66.4MB    117
+f11d93166c94   simulation   37.76%    209.9MiB / 12.18GiB   1.68%     1.7MB / 1.08MB    200MB / 321kB     20
+
+===== WAZUH RECENT LOGS =====
+[2026-12-02T15:26:40,498][INFO ][o.o.p.PluginsService     ] [wazuh] PluginService:onIndexModule index:[-9koRCsHQ-qbqu7HF_lTqQ/GZeSAlkxTyO8TLvP-1u8kQ]
+[2026-12-02T15:26:40,639][INFO ][o.o.c.m.MetadataIndexTemplateService] [wazuh] adding template [wazuh-alerts-4.x] for index patterns [wazuh-alerts-4.x-*, wazuh-archives-4.x-*]
+[wazuh] Template pushed.
+[wazuh] Pushing index retention policy (7 days)...
+[2026-12-02T15:26:41,077][INFO ][o.o.p.PluginsService     ] [wazuh] PluginService:onIndexModule index:[.opendistro-ism-config/t3pdUT37TN62PBAQpN7Mig]
+[2026-12-02T15:26:41,081][INFO ][o.o.j.JobSchedulerPlugin ] [wazuh] JobSweeper started listening to operations on index .opendistro-ism-config
+[2026-12-02T15:26:41,170][INFO ][o.o.c.m.MetadataCreateIndexService] [wazuh] [.opendistro-ism-config] creating index, cause [api], templates [], shards [1]/[1]
+[2026-12-02T15:26:41,307][INFO ][o.o.p.PluginsService     ] [wazuh] PluginService:onIndexModule index:[.opendistro-ism-config/t3pdUT37TN62PBAQpN7Mig]
+[2026-12-02T15:26:41,310][INFO ][o.o.j.JobSchedulerPlugin ] [wazuh] JobSweeper started listening to operations on index .opendistro-ism-config
+[2026-12-02T15:26:41,747][INFO ][o.o.i.i.t.a.i.TransportIndexPolicyAction] [wazuh] Successfully created or updated .opendistro-ism-config with newest mappings.
+[wazuh] Retention policy set.
+[wazuh] Setting indexer credentials in keystore...
+[wazuh] Patching ossec.conf indexer connection and syslog input...
+[wazuh] Starting wazuh-manager...
+2026/12/02 15:26:47 wazuh-modulesd:router: INFO: Loaded router module.
+2026/12/02 15:26:47 wazuh-modulesd:content_manager: INFO: Loaded content_manager module.
+2026/12/02 15:26:47 wazuh-modulesd:inventory-harvester: INFO: Loaded Inventory harvester module.
+Starting Wazuh v4.14.4...
+Started wazuh-apid...
+Started wazuh-csyslogd...
+Started wazuh-dbd...
+2026/12/02 15:27:08 wazuh-integratord: INFO: Remote integrations not configured. Clean exit.
+Started wazuh-integratord...
+Started wazuh-agentlessd...
+Started wazuh-authd...
+[2026-12-02T15:27:09,352][INFO ][o.o.i.i.ManagedIndexCoordinator] [wazuh] Performing ISM template migration.
+[2026-12-02T15:27:09,353][INFO ][o.o.i.i.ManagedIndexCoordinator] [wazuh] Performing move cluster state metadata.
+[2026-12-02T15:27:09,357][INFO ][o.o.i.i.m.ISMTemplateService] [wazuh] Doing ISM template migration 1 time.
+[2026-12-02T15:27:09,365][INFO ][o.o.i.i.m.ISMTemplateService] [wazuh] Use 2026-12-02T14:26:09.335Z as migrating ISM template last_updated_time
+[2026-12-02T15:27:09,373][INFO ][o.o.i.i.MetadataService  ] [wazuh] Doing metadata migration 1 time.
+[2026-12-02T15:27:09,373][INFO ][o.o.i.i.m.ISMTemplateService] [wazuh] ISM templates: {}
+[2026-12-02T15:27:09,374][INFO ][o.o.i.i.MetadataService  ] [wazuh] Corrupt managed indices with outdated index uuid in metadata: []
+[2026-12-02T15:27:09,384][INFO ][o.o.i.i.m.ISMTemplateService] [wazuh] Policies to update: []
+[2026-12-02T15:27:09,416][INFO ][o.o.i.i.m.ISMTemplateService] [wazuh] Failure experienced when migrating ISM Template and update ISM policies: {}
+[2026-12-02T15:27:09,698][INFO ][o.o.c.s.ClusterSettings  ] [wazuh] updating [plugins.index_state_management.template_migration.control] from [0] to [-1]
+[2026-12-02T15:27:09,735][INFO ][o.o.i.i.m.ISMTemplateService] [wazuh] Successfully update template migration setting
+Started wazuh-db...
+Started wazuh-execd...
+Started wazuh-analysisd...
+Started wazuh-syscheckd...
+
+===== ZEEK RECENT LOGS =====
+2026-12-02 15:23:59,053 INFO Set uid to user 0 succeeded
+2026-12-02 15:23:59,057 INFO supervisord started with pid 1
+2026-12-02 15:24:00,064 INFO spawned: 'wazuh-agent' with pid 7
+2026-12-02 15:24:00,086 INFO spawned: 'zeek' with pid 9
+2026-12-02 15:24:01,402 INFO success: wazuh-agent entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-02 15:24:01,405 INFO success: zeek entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)

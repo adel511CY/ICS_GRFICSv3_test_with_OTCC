@@ -1,0 +1,27 @@
+===== T3-01 PRE-HARDENING PREFLIGHT =====
+2026-11-29T17:41:28+03:00
+
+===== DOCKER COMPOSE STATUS =====
+NAME         IMAGE                          COMMAND                  SERVICE      CREATED      STATUS                       PORTS
+EWS          fortiphyd/grfics-workstation   "/usr/local/bin/star…"   ews          2 days ago   Up 13 minutes (healthy)      5900/tcp, 0.0.0.0:6080->6080/tcp, [::]:6080->6080/tcp
+HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          2 days ago   Up 13 minutes (healthy)      3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+plc          fortiphyd/grfics-plc           "/workdir/start_open…"   plc          2 days ago   Up 13 minutes (healthy)      0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+router       fortiphyd/grfics-router        "/entrypoint.sh /usr…"   router       2 days ago   Up About an hour (healthy)   0.0.0.0:51820->51820/udp, [::]:51820->51820/udp
+simulation   fortiphyd/grfics-simulation    "/entrypoint.sh /usr…"   simulation   2 days ago   Up 13 minutes (healthy)      0.0.0.0:80->80/tcp, [::]:80->80/tcp
+
+===== ALL RUNNING CONTAINERS =====
+NAMES        STATUS                       PORTS
+router       Up About an hour (healthy)   0.0.0.0:51820->51820/udp, [::]:51820->51820/udp
+EWS          Up 13 minutes (healthy)      5900/tcp, 0.0.0.0:6080->6080/tcp, [::]:6080->6080/tcp
+simulation   Up 13 minutes (healthy)      0.0.0.0:80->80/tcp, [::]:80->80/tcp
+plc          Up 13 minutes (healthy)      0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+HMI          Up 13 minutes (healthy)      3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+
+===== DOCKER NETWORKS =====
+NETWORK ID     NAME                      DRIVER    SCOPE
+83cec681dc6d   bridge                    bridge    local
+44e97f00db34   grficsv3_a-grfics-admin   bridge    local
+a8012c43265b   grficsv3_b-ics-net        macvlan   local
+6aeaf6a5c8ce   grficsv3_c-dmz-net        macvlan   local
+4fcdf9564f3c   host                      host      local
+ecfeb4d70892   none                      null      local

@@ -1,0 +1,41 @@
+===== T3-07 CROSS-ZONE TRAFFIC ANALYSIS =====
+2026-11-29T22:24:34+03:00
+
+===== TCP CONVERSATIONS =====
+================================================================================
+TCP Conversations
+Filter:<No Filter>
+                                                           |       <-      | |       ->      | |     Total     |    Relative    |   Duration   |
+                                                           | Frames  Bytes | | Frames  Bytes | | Frames  Bytes |      Start     |              |
+192.168.90.107:48076       <-> 192.168.95.2:502                75 6625 bytes     150 10 kB         225 17 kB         0.000000000        48.0884
+================================================================================
+
+===== UDP CONVERSATIONS =====
+================================================================================
+UDP Conversations
+Filter:<No Filter>
+                                                           |       <-      | |       ->      | |     Total     |    Relative    |   Duration   |
+                                                           | Frames  Bytes | | Frames  Bytes | | Frames  Bytes |      Start     |              |
+================================================================================
+
+===== IP CONVERSATIONS =====
+================================================================================
+IPv4 Conversations
+Filter:<No Filter>
+                                               |       <-      | |       ->      | |     Total     |    Relative    |   Duration   |
+                                               | Frames  Bytes | | Frames  Bytes | | Frames  Bytes |      Start     |              |
+192.168.90.107       <-> 192.168.95.2              75 6625 bytes     150 10 kB         225 17 kB         0.000000000        48.0884
+================================================================================
+
+===== PROTOCOL HIERARCHY =====
+
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+eth                                      frames:225 bytes:17425
+  ip                                     frames:225 bytes:17425
+    tcp                                  frames:225 bytes:17425
+      mbtcp                              frames:150 bytes:12475
+        modbus                           frames:150 bytes:12475
+===================================================================

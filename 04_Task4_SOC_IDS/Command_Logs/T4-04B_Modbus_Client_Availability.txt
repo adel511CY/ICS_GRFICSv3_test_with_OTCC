@@ -1,0 +1,6 @@
+===== T4-04B MODBUS CLIENT AVAILABILITY =====
+2026-12-02T01:44:39+03:00
+===== PYTHON MODBUS LIBRARY =====
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pymodbus'

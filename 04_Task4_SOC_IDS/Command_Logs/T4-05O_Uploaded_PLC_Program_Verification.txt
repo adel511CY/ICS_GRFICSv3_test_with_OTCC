@@ -1,0 +1,11 @@
+===== T4-05O UPLOADED PLC PROGRAM VERIFICATION =====
+2026-12-02T16:45:55+03:00
+
+===== UPLOADED FILE =====
+-rw-r--r--. 1 root root 7575 Dec  2 13:38 /workdir/webserver/st_files/175835.st
+
+===== UPLOADED FILE HASH =====
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /workdir/webserver/st_files/175835.st
+
+===== ORIGINAL BACKUP HASH =====
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/PLC_Backup/T3-03_PreHardening_2026-11-29/326339.st

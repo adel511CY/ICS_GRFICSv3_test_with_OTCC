@@ -1,0 +1,8 @@
+===== T3-16 FIREWALL BACKUP RESTORE VALIDATION =====
+2026-11-29T22:57:19+03:00
+
+===== TEST IPV4 RULESET SYNTAX =====
+RESULT: PASS - IPv4 backup passed restore syntax validation.
+
+===== BACKUP SHA256 =====
+3bdfb0344e4d4bff8d07e7ae320673e6cd5902adf5922a40899e2a70c0772071  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Firewall/Backups/T3-12_IPv4_Ruleset.rules

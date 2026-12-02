@@ -1,0 +1,3 @@
+===== T4-C1R PRE-WAZUH FIREWALL BACKUP =====
+2026-12-02T19:53:56+03:00
+bash: /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Firewall_Backups/Pre_Wazuh_Change_2026-12-02/iptables-live-before.rules: Permission denied

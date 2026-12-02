@@ -1,0 +1,24 @@
+===== T4-05R PLC RECOVERY COMPLETION =====
+Recovery Completion Timestamp:
+2026-12-02T17:07:52,018104577+03:00
+
+===== UNIX TIMESTAMP =====
+1796220472.029385909
+
+===== PLC STATUS =====
+State=running Health=healthy StartedAt=2026-12-02T11:17:26.385438685Z
+
+===== ACTIVE PLC PROGRAM =====
+287255.st
+
+===== PLC RUNTIME PROCESS =====
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                9986                9952                0                   14:17               ?                   00:00:00            /bin/bash /workdir/start_openplc.sh
+root                10089               9986                0                   14:17               ?                   00:00:12            /workdir/.venv/bin/python3 webserver.py
+root                129211              10089               8                   17:05               ?                   00:00:10            ./core/openplc
+
+===== HMI HTTP STATUS =====
+302
+
+===== SIMULATION HTTP STATUS =====
+200

@@ -1,0 +1,8 @@
+===== T4-03O CUSTOM RULES LOADED VERIFICATION =====
+2026-12-02T01:10:42+03:00
+/etc/suricata/rules/local.rules:2:alert modbus !192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: Modbus write to PLC from non-HMI source"; modbus: access write; classtype:bad-unknown; sid:9900401; rev:1;)
+/etc/suricata/rules/local.rules:5:alert modbus 192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: HMI Modbus Function Code 16 multiple register write"; modbus: function 16; classtype:attempted-admin; sid:9900402; rev:1;)
+/tmp/T4-02_CECY412_Custom_Modbus.rules:2:alert modbus !192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: Modbus write to PLC from non-HMI source"; modbus: access write; classtype:bad-unknown; sid:9900401; rev:1;)
+/tmp/T4-02_CECY412_Custom_Modbus.rules:5:alert modbus 192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: HMI Modbus Function Code 16 multiple register write"; modbus: function 16; classtype:attempted-admin; sid:9900402; rev:1;)
+/tmp/T4-02B_Custom_Modbus.rules:2:alert modbus !192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: Modbus write to PLC from non-HMI source"; modbus: access write; classtype:bad-unknown; sid:9900401; rev:1;)
+/tmp/T4-02B_Custom_Modbus.rules:5:alert modbus 192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: HMI Modbus Function Code 16 multiple register write"; modbus: function 16; classtype:attempted-admin; sid:9900402; rev:1;)

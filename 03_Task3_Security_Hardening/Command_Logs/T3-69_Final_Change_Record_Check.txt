@@ -1,0 +1,18 @@
+===== T3-69 FINAL TASK 3 CHANGE RECORD CHECK =====
+2026-12-01T01:17:54+03:00
+===== FIREWALL CHANGE STATUS =====
+161:Approval Status: PENDING
+162:Implementation Status: NOT STARTED
+209:## 12. Final Technical Revision Approval
+211:Approval: APPROVED
+232:## 13. T3-18 - Actual Implementation and Verification Record
+234:Implementation Status: IMPLEMENTED AND VERIFIED
+===== CSV VALIDATION =====
+Entries: 6
+Columns valid: True
+- Remove Podman 6.1.4 and related packages
+- Replace unrestricted IPv4 FORWARD allow-all with least-privilege rules and LOGDROP
+- Change HMI administrator password
+- Change PLC password
+- Change Firewall administrator password
+- Change EWS engineer account password

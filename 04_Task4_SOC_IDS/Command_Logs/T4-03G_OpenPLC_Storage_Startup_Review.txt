@@ -1,0 +1,66 @@
+===== T4-03G OPENPLC STORAGE AND STARTUP REVIEW =====
+2026-12-01T23:25:01+03:00
+===== STARTUP SCRIPT =====
+#!/bin/bash
+if [ -d "/docker_persistent" ]; then
+    mkdir -p /docker_persistent/st_files
+    cp -vn /workdir/webserver/dnp3_default.cfg /docker_persistent/dnp3.cfg
+    cp -vn /workdir/webserver/openplc_default.db /docker_persistent/openplc.db
+    cp -vn /workdir/webserver/active_program_default /docker_persistent/active_program
+    cp -vn /workdir/webserver/mbconfig_default.cfg /docker_persistent/mbconfig.cfg
+    cp -vnr /workdir/webserver/st_files_default/* /docker_persistent/st_files/ || true
+fi
+cd "/workdir/webserver"
+route add -net 192.168.90.0/24 gw 192.168.95.200
+"/workdir/.venv/bin/python3" webserver.py
+===== WEBSERVER FILES =====
+total 8.8M
+drwxr-xr-x. 1 root root   48 Nov 27 10:11 .
+drwxr-xr-x. 1 root root   23 Nov 11 23:05 ..
+drwxr-xr-x. 2 root root   97 Nov 27 10:11 __pycache__
+lrwxrwxrwx. 1 root root   33 Nov 11 23:05 active_program -> /docker_persistent/active_program
+-rw-r--r--. 1 root root    9 Nov 11 22:55 active_program_default
+-rw-r--r--. 1 root root 4.5K Nov 11 22:55 check_openplc_db.py
+drwxr-xr-x. 1 root root 4.0K Nov 11 23:05 core
+lrwxrwxrwx. 1 root root   27 Nov 11 23:05 dnp3.cfg -> /docker_persistent/dnp3.cfg
+-rw-r--r--. 1 root root 2.0K Nov 11 22:55 dnp3_default.cfg
+-rwxr-xr-x. 1 root root 8.4M Nov 11 23:05 iec2c
+drwxr-xr-x. 1 root root   45 Nov 11 22:55 lib
+lrwxrwxrwx. 1 root root   31 Nov 11 23:05 mbconfig.cfg -> /docker_persistent/mbconfig.cfg
+-rw-r--r--. 1 root root 4.1K Nov 11 22:55 mbconfig_default.cfg
+-rw-r--r--. 1 root root 6.2K Nov 11 22:55 monitoring.py
+lrwxrwxrwx. 1 root root   29 Nov 11 23:05 openplc.db -> /docker_persistent/openplc.db
+-rw-r--r--. 1 root root 7.3K Nov 11 22:55 openplc.py
+-rw-r--r--. 1 root root  52K Nov 11 22:55 openplc_default.db
+-rw-r--r--. 1 root root  98K Nov 11 22:55 pages.py
+drwxr-xr-x. 1 root root   68 Nov 11 23:04 scripts
+drwxr-xr-x. 1 root root  188 Nov 11 22:55 st_files
+drwxr-xr-x. 2 root root  188 Nov 11 22:55 st_files_default
+-rwxr-xr-x. 1 root root  42K Nov 11 23:05 st_optimizer
+-rw-r--r--. 1 root root  353 Nov 11 22:55 startup_fix.py
+drwxr-xr-x. 3 root root 4.0K Nov 11 22:55 static
+-rw-r--r--. 1 root root 157K Nov 11 22:55 webserver.py
+===== PERSISTENT STORAGE =====
+total 68K
+drwxr-xr-x. 3 root root  121 Nov 30 20:55 .
+drwxr-xr-x. 1 root root   32 Nov 29 15:36 ..
+-rw-r--r--. 1 root root   10 Nov 11 23:05 active_program
+-rw-r--r--. 1 root root 2.0K Nov 27 10:11 dnp3.cfg
+-rw-r--r--. 1 root root 4.1K Nov 27 10:11 mbconfig.cfg
+-rw-r--r--. 1 root root  52K Nov 30 20:55 openplc.db
+-rw-r--r--. 1 root root    0 Nov 11 23:05 persistent.file
+drwxr-xr-x. 2 root root  188 Nov 27 10:11 st_files
+/docker_persistent/active_program | 10 bytes
+/docker_persistent/persistent.file | 0 bytes
+/docker_persistent/st_files/326339.st | 7575 bytes
+/docker_persistent/st_files/326339.st.dbg | 7847 bytes
+/docker_persistent/st_files/655326.st | 6475 bytes
+/docker_persistent/st_files/655326.st.dbg | 6582 bytes
+/docker_persistent/st_files/690525.st | 6889 bytes
+/docker_persistent/st_files/690525.st.dbg | 7169 bytes
+/docker_persistent/st_files/blank_program.st | 270 bytes
+/docker_persistent/st_files/blank_program.st.dbg | 1711 bytes
+/docker_persistent/st_files/st_files | 0 bytes
+/docker_persistent/dnp3.cfg | 2006 bytes
+/docker_persistent/openplc.db | 53248 bytes
+/docker_persistent/mbconfig.cfg | 4101 bytes

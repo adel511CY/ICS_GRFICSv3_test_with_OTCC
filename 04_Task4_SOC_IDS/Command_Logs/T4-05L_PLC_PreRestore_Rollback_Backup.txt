@@ -1,0 +1,36 @@
+===== T4-05L PLC PRE-RESTORE ROLLBACK BACKUP =====
+2026-12-02T16:29:04+03:00
+
+===== CREATE BACKUP DIRECTORY =====
+
+===== COPY CURRENT PLC STORAGE =====
+
+===== CREATE CONSISTENT SQLITE DATABASE BACKUP =====
+Backup database integrity: ok
+
+===== BACKUP CONTENTS =====
+active_program | 10 bytes
+dnp3.cfg | 2006 bytes
+mbconfig.cfg | 4101 bytes
+openplc.db | 53248 bytes
+persistent.file | 0 bytes
+st_files/326339.st | 7575 bytes
+st_files/326339.st.dbg | 7847 bytes
+st_files/655326.st | 6475 bytes
+st_files/655326.st.dbg | 6582 bytes
+st_files/690525.st | 6889 bytes
+st_files/690525.st.dbg | 7169 bytes
+st_files/blank_program.st | 270 bytes
+st_files/blank_program.st.dbg | 1711 bytes
+st_files/st_files | 0 bytes
+
+===== SOURCE AND BACKUP PROGRAM HASHES =====
+4e2d05e710de50c4c4a542afb9d382114a61911f3677f866b6d5d677a35b5ee6  /var/lib/docker/volumes/plc_volume/_data/active_program
+4e2d05e710de50c4c4a542afb9d382114a61911f3677f866b6d5d677a35b5ee6  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/PLC_Recovery/Rollback_PreRestore_2026-12-02/active_program
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /var/lib/docker/volumes/plc_volume/_data/st_files/326339.st
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/PLC_Recovery/Rollback_PreRestore_2026-12-02/st_files/326339.st
+743ce2b06cb81a470b99186ebb820f301579bd4542b47abf96bbf071531cd3a1  /var/lib/docker/volumes/plc_volume/_data/st_files/326339.st.dbg
+743ce2b06cb81a470b99186ebb820f301579bd4542b47abf96bbf071531cd3a1  /home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/PLC_Recovery/Rollback_PreRestore_2026-12-02/st_files/326339.st.dbg
+
+===== BACKUP SIZE =====
+124K	/home/adel/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/PLC_Recovery/Rollback_PreRestore_2026-12-02

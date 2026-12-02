@@ -1,0 +1,76 @@
+===== T4-C1Q4 WAZUH INDEXER AND DASHBOARD HEALTH =====
+2026-12-02T20:48:01+03:00
+
+===== 1. WAZUH LISTENING PORTS =====
+LISTEN 0      2048         0.0.0.0:55000      0.0.0.0:*          
+LISTEN 0      511          0.0.0.0:5601       0.0.0.0:*          
+LISTEN 0      128          0.0.0.0:1514       0.0.0.0:*          
+LISTEN 0      128          0.0.0.0:1515       0.0.0.0:*          
+LISTEN 0      2048            [::]:55000         [::]:*          
+LISTEN 0      4096               *:9200             *:*          
+
+===== 2. WAZUH DASHBOARD HTTP CHECK =====
+HTTP/1.1 302 Found
+location: /app/login?
+osd-name: wazuh
+x-frame-options: sameorigin
+cache-control: private, no-cache, no-store, must-revalidate
+set-cookie: security_authentication=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Path=/
+content-length: 0
+Date: Wed, 02 Dec 2026 17:48:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=120
+
+===== 3. WAZUH INDEXER HTTPS CHECK =====
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Basic realm="OpenSearch Security"
+content-type: text/plain; charset=UTF-8
+content-length: 12
+
+
+===== 4. RECENT INDEXER CONNECTOR MESSAGES =====
+2026/12/02 15:27:20 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-processes-wazuh', retrying until the connection is successful.
+2026/12/02 15:27:20 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-ports-wazuh', retrying until the connection is successful.
+2026/12/02 15:27:21 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-hotfixes-wazuh', retrying until the connection is successful.
+2026/12/02 15:27:21 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-hardware-wazuh', retrying until the connection is successful.
+2026/12/02 15:27:22 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-protocols-wazuh', retrying until the connection is successful.
+2026/12/02 15:27:23 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-interfaces-wazuh', retrying until the connection is successful.
+2026/12/02 15:27:23 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-networks-wazuh', retrying until the connection is successful.
+2026/12/02 15:27:24 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-users-wazuh', retrying until the connection is successful.
+2026/12/02 15:27:24 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-groups-wazuh', retrying until the connection is successful.
+2026/12/02 15:27:25 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-browser-extensions-wazuh', retrying until the connection is successful.
+2026/12/02 15:27:25 indexer-connector: WARNING: IndexerConnector initialization failed for index 'wazuh-states-inventory-services-wazuh', retrying until the connection is successful.
+2026/12/02 15:27:35 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:27:35 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:27:35 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:27:35 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:27:35 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:27:35 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:27:35 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:27:36 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:27:36 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:27:36 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:44:32 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:44:32 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:44:33 indexer-connector: WARNING: Failed to sync agent '001': No available server
+2026/12/02 15:44:33 indexer-connector: WARNING: Failed to sync agent '001': No available server
+
+===== 5. REGISTERED EWS AGENT DETAILS =====
+
+Wazuh agent_control. Agent information:
+   Agent ID:   002
+   Agent Name: EWS
+   IP address: any
+   Status:     Active
+
+   Operating system:    Linux |EWS |6.12.0-264.20.1.el10_3.x86_64 |#1 SMP PREEMPT_DYNAMIC Mon Nov 23 22:46:38 UTC 2026 |x86_64
+   Client version:      Wazuh v4.14.4
+   Configuration hash:  ab73af41699f13fdd81903b5f23d8d00
+   Shared file hash:    e15cd0c9f7dec03be7b82012b99d73bf
+   Last keep alive:     1796233681
+
+   Syscheck last started at:  Wed Dec  2 17:42:27 2026
+   Syscheck last ended at:    Wed Dec  2 17:42:31 2026
+
+
+===== END OF T4-C1Q4 =====

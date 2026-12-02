@@ -1,0 +1,25 @@
+===== T4-05S ACTIVE PROGRAM IDENTITY VERIFICATION =====
+2026-12-02T17:12:11+03:00
+
+===== ACTIVE PROGRAM IDENTIFIER =====
+287255.st
+
+===== ACTIVE AND RESTORE CANDIDATE FILE HASHES =====
+--- 287255.st ---
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /workdir/webserver/st_files/287255.st
+DEBUG FILE NOT FOUND
+--- 175835.st ---
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /workdir/webserver/st_files/175835.st
+743ce2b06cb81a470b99186ebb820f301579bd4542b47abf96bbf071531cd3a1  /workdir/webserver/st_files/175835.st.dbg
+--- 326339.st ---
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /workdir/webserver/st_files/326339.st
+743ce2b06cb81a470b99186ebb820f301579bd4542b47abf96bbf071531cd3a1  /workdir/webserver/st_files/326339.st.dbg
+
+===== OPENPLC PROGRAM DATABASE RECORDS =====
+('Chemical Plant', '', '690525.st', 1758907672)
+('Chemical Reactor', '', '326339.st', 1768493681)
+('x', 'x', '287255.st', 1796220047)
+
+===== CURRENT RUNTIME STATUS =====
+grep: warning: stray \ before /
+   6027 Sl   ./core/openplc

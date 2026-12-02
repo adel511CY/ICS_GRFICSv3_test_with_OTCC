@@ -1,0 +1,21 @@
+===== T4-04D ROUTER ROUTING AND FORWARDING =====
+2026-12-02T14:31:51+03:00
+
+===== ROUTER IPv4 ROUTES =====
+default via 172.18.0.1 dev eth0 
+172.18.0.0/16 dev eth0 proto kernel scope link src 172.18.0.2 
+192.168.90.0/24 dev eth2 proto kernel scope link src 192.168.90.200 
+192.168.95.0/24 dev eth1 proto kernel scope link src 192.168.95.200 
+
+===== IPV4 FORWARDING STATUS =====
+1
+
+===== IPTABLES FORWARD CHAIN =====
+-P FORWARD DROP
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -s 192.168.90.107/32 -d 192.168.95.2/32 -p tcp -m tcp --dport 502 -j ACCEPT
+-A FORWARD -s 192.168.95.5/32 -d 192.168.90.107/32 -p tcp -m tcp --dport 8080 -j ACCEPT
+-A FORWARD -j LOGDROP
+-A FORWARD -s 192.168.95.0/24 -j ACCEPT
+-A FORWARD -j LOGDROP

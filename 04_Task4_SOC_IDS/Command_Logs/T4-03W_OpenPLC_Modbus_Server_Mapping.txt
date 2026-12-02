@@ -1,0 +1,55 @@
+===== T4-03W OPENPLC MODBUS SERVER MAPPING =====
+2026-12-02T01:40:33+03:00
+===== MODBUS SOURCE FILES =====
+/workdir/webserver/core/interactive_server.cpp
+/workdir/webserver/core/modbus.cpp
+/workdir/webserver/core/modbus_master.cpp
+/workdir/webserver/core/server.cpp
+===== MODBUS MEMORY MAPPING REFERENCES =====
+/workdir/webserver/core/dnp3.cpp:225:    // Update Holding Registers (Analog Output) - changed to support offsets (yurgen1975)
+/workdir/webserver/core/dnp3.cpp:229:    // Update Holding registers for memory
+/workdir/webserver/core/dnp3.cpp:237:    // Update Holding registers for 32 b memory
+/workdir/webserver/core/dnp3.cpp:245:    // Update Holding registers for 64 b memory
+/workdir/webserver/core/hardware_layers/psm.cpp:194:// Write analog outputs to PSM through Modbus Write Holding Register function
+/workdir/webserver/core/modbus.cpp:49:#define MB_FC_READ_HOLDING_REGISTERS    3
+/workdir/webserver/core/modbus.cpp:196:        ModbusError(buffer, ERR_ILLEGAL_DATA_ADDRESS);
+/workdir/webserver/core/modbus.cpp:263:        ModbusError(buffer, ERR_ILLEGAL_DATA_ADDRESS);
+/workdir/webserver/core/modbus.cpp:308:// Implementation of Modbus/TCP Read Holding Registers
+/workdir/webserver/core/modbus.cpp:329:        ModbusError(buffer, ERR_ILLEGAL_DATA_ADDRESS);
+/workdir/webserver/core/modbus.cpp:470:        ModbusError(buffer, ERR_ILLEGAL_DATA_ADDRESS);
+/workdir/webserver/core/modbus.cpp:633:// Implementation of Modbus/TCP Write Holding Register
+/workdir/webserver/core/modbus.cpp:1135:    //****************** Read Holding Registers ******************
+/workdir/webserver/core/modbus.cpp:1136:    else if(buffer[7] == MB_FC_READ_HOLDING_REGISTERS)
+/workdir/webserver/core/modbus_master.cpp:81:    struct MB_address holding_registers;
+/workdir/webserver/core/modbus_master.cpp:289:                    else if (!strncmp(functionType, "Holding_Registers_Read_Start", 28))
+/workdir/webserver/core/modbus_master.cpp:295:                    else if (!strncmp(functionType, "Holding_Registers_Read_Size", 27))
+/workdir/webserver/core/modbus_master.cpp:301:                    else if (!strncmp(functionType, "Holding_Registers_Start", 23))
+/workdir/webserver/core/modbus_master.cpp:305:                        mb_devices[deviceNumber].holding_registers.start_address = atoi(temp_buffer);
+/workdir/webserver/core/modbus_master.cpp:307:                    else if (!strncmp(functionType, "Holding_Registers_Size", 22))
+/workdir/webserver/core/modbus_master.cpp:311:                        mb_devices[deviceNumber].holding_registers.num_regs = atoi(temp_buffer);
+/workdir/webserver/core/modbus_master.cpp:343:        printf("HR Start: %d\n", mb_devices[i].holding_registers.start_address);
+/workdir/webserver/core/modbus_master.cpp:344:        printf("HR Size: %d\n", mb_devices[i].holding_registers.num_regs);
+/workdir/webserver/core/modbus_master.cpp:408:                    int_output_index += (mb_devices[i].holding_registers.num_regs);
+/workdir/webserver/core/modbus_master.cpp:438:                    int return_val = modbus_read_input_bits(mb_devices[i].mb_ctx, mb_devices[i].discrete_inputs.start_address,
+/workdir/webserver/core/modbus_master.cpp:483:                    int return_val = modbus_write_bits(mb_devices[i].mb_ctx, mb_devices[i].coils.start_address, mb_devices[i].coils.num_regs, tempBuff);
+/workdir/webserver/core/modbus_master.cpp:507:                    int return_val = modbus_read_input_registers(    mb_devices[i].mb_ctx, mb_devices[i].input_registers.start_address,
+/workdir/webserver/core/modbus_master.cpp:536:                //Read holding registers
+/workdir/webserver/core/modbus_master.cpp:543:                    int return_val = modbus_read_registers(mb_devices[i].mb_ctx, mb_devices[i].holding_read_registers.start_address,
+/workdir/webserver/core/modbus_master.cpp:552:                        sprintf(log_msg, "Modbus Read Holding Registers failed on MB device %s: %s\n", mb_devices[i].dev_name, modbus_strerror(errno));
+/workdir/webserver/core/modbus_master.cpp:571:                //Write holding registers
+/workdir/webserver/core/modbus_master.cpp:572:                if (mb_devices[i].holding_registers.num_regs != 0)
+/workdir/webserver/core/modbus_master.cpp:576:                    tempBuff = (uint16_t *)malloc(2*mb_devices[i].holding_registers.num_regs);
+/workdir/webserver/core/modbus_master.cpp:579:                    for (int j = 0; j < mb_devices[i].holding_registers.num_regs; j++)
+/workdir/webserver/core/modbus_master.cpp:587:                    int return_val = modbus_write_registers(mb_devices[i].mb_ctx, mb_devices[i].holding_registers.start_address,
+/workdir/webserver/core/modbus_master.cpp:588:                                                            mb_devices[i].holding_registers.num_regs, tempBuff);
+/workdir/webserver/core/modbus_master.cpp:597:                        sprintf(log_msg, "Modbus Write Holding Registers failed on MB device %s: %s\n", mb_devices[i].dev_name, modbus_strerror(errno));
+/workdir/webserver/core/modbus_master.cpp:622:            mb_devices[i].mb_ctx = modbus_new_tcp(mb_devices[i].dev_address, mb_devices[i].ip_port);
+/workdir/webserver/core/modbus_master.cpp:649:                mb_devices[i].mb_ctx = modbus_new_rtu(mb_devices[i].dev_address, mb_devices[i].rtu_baud,
+/workdir/webserver/core/pccc.cpp:43:#define MIN_16B_RANGE                   1024 //Holding Register Size 16bit (memory)
+/workdir/webserver/core/pccc.cpp:44:#define MAX_16B_RANGE                   2047 //Holding Register Size 16bit (memory)
+/workdir/webserver/core/pccc.cpp:45:#define MAX_32B_RANGE                   2047 //Holding Register Size 32bit (memory)
+/workdir/webserver/core/pccc.cpp:211:    //****************** Read Holding Registers[PURE, 16Bit Mem, 32bit MEM] ******************//
+/workdir/webserver/core/pccc.cpp:395:// Implementation of PCCC Read Holding Registers
+/workdir/webserver/core/pccc.cpp:489:        //ModbusError(buffer, ERR_ILLEGAL_DATA_ADDRESS);
+/workdir/webserver/core/pccc.cpp:527:// Implementation of PCCC Write Holding Register
+/workdir/webserver/core/oplc_snap7.cpp:827:    memset(&DB1002, 0, sizeof(DB1002));     // %MW 

@@ -1,0 +1,18 @@
+===== T4-03H ACTIVE PLC PROGRAM IDENTIFICATION =====
+2026-12-01T23:25:29+03:00
+===== ACTIVE PROGRAM IDENTIFIER =====
+326339.st
+
+===== ACTIVE PROGRAM LINK =====
+/docker_persistent/active_program
+===== MATCHING PROGRAM FILES =====
+total 56
+-rw-r--r--. 1 root root 7575 Nov 27 10:11 326339.st
+-rw-r--r--. 1 root root 7847 Nov 27 10:11 326339.st.dbg
+-rw-r--r--. 1 root root 6475 Nov 27 10:11 655326.st
+-rw-r--r--. 1 root root 6582 Nov 27 10:11 655326.st.dbg
+-rw-r--r--. 1 root root 6889 Nov 27 10:11 690525.st
+-rw-r--r--. 1 root root 7169 Nov 27 10:11 690525.st.dbg
+-rw-r--r--. 1 root root  270 Nov 27 10:11 blank_program.st
+-rw-r--r--. 1 root root 1711 Nov 27 10:11 blank_program.st.dbg
+-rw-r--r--. 1 root root    0 Nov 27 10:11 st_files

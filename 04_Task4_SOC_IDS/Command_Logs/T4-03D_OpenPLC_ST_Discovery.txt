@@ -1,0 +1,17 @@
+===== T4-03D OPENPLC STRUCTURED TEXT DISCOVERY =====
+2026-12-01T19:17:08+03:00
+===== PLC WORKING DIRECTORY =====
+/workdir
+===== STRUCTURED TEXT FILES =====
+/workdir/webserver/st_files/blank_program.st
+/workdir/webserver/st_files/326339.st
+/workdir/webserver/st_files/655326.st
+/workdir/webserver/st_files/690525.st
+/workdir/webserver/st_files_default/326339.st
+/workdir/webserver/st_files_default/655326.st
+/workdir/webserver/st_files_default/690525.st
+/workdir/webserver/st_files_default/blank_program.st
+/docker_persistent/st_files/326339.st
+/docker_persistent/st_files/655326.st
+/docker_persistent/st_files/690525.st
+/docker_persistent/st_files/blank_program.st
