@@ -1,0 +1,15 @@
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.pcap
+**/*.db
+**/*.db-journal
+**/*.dbg
+**/PLC_Backup/
+**/Command_Logs/
+**/Screenshots/
+**/*Credential*
+**/*Password*
