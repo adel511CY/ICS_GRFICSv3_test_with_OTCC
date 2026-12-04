@@ -1,0 +1,36 @@
+=== Scenario 4 - Post Attempt Evidence ===
+2026-12-04T19:52:34+03:00
+
+=== Stop Packet Capture ===
+tcpdump: listening on eth2, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+2 packets captured
+2 packets received by filter
+0 packets dropped by kernel
+
+=== PCAP Packet Contents ===
+2026-12-04 16:51:17.073114 IP 192.168.90.150.50559 > 192.168.95.2.502: Flags [S], seq 4034927905, win 64240, options [mss 1460,sackOK,TS val 4071607159 ecr 0,nop,wscale 7], length 0
+2026-12-04 16:51:18.102581 IP 192.168.90.150.50559 > 192.168.95.2.502: Flags [S], seq 4034927905, win 64240, options [mss 1460,sackOK,TS val 4071608189 ecr 0,nop,wscale 7], length 0
+
+=== Firewall Counters After Attempt ===
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1     153K   58M ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3     1978  119K ACCEPT     6    --  *      *       192.168.90.107       192.168.95.2         tcp dpt:502
+4      199 11940 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.107       tcp dpt:8080
+5        2   120 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.20        tcp dpt:1514
+6        0     0 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.20        tcp dpt:1515
+7        2   120 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+8        0     0 ACCEPT     0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+9        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+=== New NFLOG Entries ===
+{"timestamp": "2026-12-04T16:51:17.073196", "dvc": "Netfilter", "raw.pktlen": 60, "raw.pktcount": 1, "oob.prefix": "FW DROP: ", "oob.time.sec": 1796403077, "oob.time.usec": 73196, "oob.mark": 0, "oob.ifindex_in": 15, "oob.ifindex_out": 14, "oob.hook": 2, "raw.mac_len": 14, "oob.family": 2, "oob.protocol": 2048, "raw.label": 0, "raw.type": 1, "raw.mac.addrlen": 6, "ip.protocol": 6, "ip.tos": 0, "ip.ttl": 63, "ip.totlen": 60, "ip.ihl": 5, "ip.csum": 2795, "ip.id": 62951, "ip.fragoff": 16384, "src_port": 50559, "dest_port": 502, "tcp.seq": 4034927905, "tcp.ackseq": 0, "tcp.window": 64240, "tcp.offset": 0, "tcp.reserved": 0, "tcp.urg": 0, "tcp.ack": 0, "tcp.psh": 0, "tcp.rst": 0, "tcp.syn": 1, "tcp.fin": 0, "tcp.res1": 0, "tcp.res2": 0, "tcp.csum": 15128, "oob.in": "eth2", "oob.out": "eth1", "src_ip": "192.168.90.150", "dest_ip": "192.168.95.2", "mac.saddr.str": "86:6e:13:d3:19:6f", "mac.daddr.str": "56:3a:19:b1:4f:22", "mac.str": "56:3a:19:b1:4f:22:86:6e:13:d3:19:6f:08:00"}
+{"timestamp": "2026-12-04T16:51:18.102712", "dvc": "Netfilter", "raw.pktlen": 60, "raw.pktcount": 1, "oob.prefix": "FW DROP: ", "oob.time.sec": 1796403078, "oob.time.usec": 102712, "oob.mark": 0, "oob.ifindex_in": 15, "oob.ifindex_out": 14, "oob.hook": 2, "raw.mac_len": 14, "oob.family": 2, "oob.protocol": 2048, "raw.label": 0, "raw.type": 1, "raw.mac.addrlen": 6, "ip.protocol": 6, "ip.tos": 0, "ip.ttl": 63, "ip.totlen": 60, "ip.ihl": 5, "ip.csum": 2794, "ip.id": 62952, "ip.fragoff": 16384, "src_port": 50559, "dest_port": 502, "tcp.seq": 4034927905, "tcp.ackseq": 0, "tcp.window": 64240, "tcp.offset": 0, "tcp.reserved": 0, "tcp.urg": 0, "tcp.ack": 0, "tcp.psh": 0, "tcp.rst": 0, "tcp.syn": 1, "tcp.fin": 0, "tcp.res1": 0, "tcp.res2": 0, "tcp.csum": 15128, "oob.in": "eth2", "oob.out": "eth1", "src_ip": "192.168.90.150", "dest_ip": "192.168.95.2", "mac.saddr.str": "86:6e:13:d3:19:6f", "mac.daddr.str": "56:3a:19:b1:4f:22", "mac.str": "56:3a:19:b1:4f:22:86:6e:13:d3:19:6f:08:00"}
+
+=== New Suricata Alerts ===
+
+=== New Suricata Fast Log Events ===
+
+=== New Suricata EVE Events ===
+{"timestamp":"2026-12-04T16:52:26.992082+0000","flow_id":1440013736671927,"in_iface":"eth2","event_type":"flow","src_ip":"192.168.90.150","src_port":50559,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","flow":{"pkts_toserver":2,"pkts_toclient":0,"bytes_toserver":148,"bytes_toclient":0,"start":"2026-12-04T16:51:17.073135+0000","end":"2026-12-04T16:51:18.102603+0000","age":1,"state":"new","reason":"timeout","alerted":false},"tcp":{"tcp_flags":"02","tcp_flags_ts":"02","tcp_flags_tc":"00","syn":true,"state":"syn_sent","ts_max_regions":1,"tc_max_regions":1}}

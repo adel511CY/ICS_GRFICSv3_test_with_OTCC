@@ -1,0 +1,3 @@
+# CR-T5-I4-02 — Proposed rule; not yet applied
+# Detect TCP SYN attempts to the PLC Modbus TCP service from non-HMI sources.
+alert tcp !192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: Unauthorized TCP SYN attempt to PLC from non-HMI source"; flags:S; flow:to_server,stateless; classtype:attempted-recon; sid:9900403; rev:1;)

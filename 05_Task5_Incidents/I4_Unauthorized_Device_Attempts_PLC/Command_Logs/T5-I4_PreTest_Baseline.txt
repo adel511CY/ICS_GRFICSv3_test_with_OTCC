@@ -1,0 +1,133 @@
+Scenario 4 - Pre-Test Evidence Baseline
+2026-12-04T19:42:48+03:00
+
+=== DMZ Membership ===
+[
+    {
+        "Name": "grficsv3_c-dmz-net",
+        "Id": "6aeaf6a5c8ced8ea5574f63a011a091107ac738fd6ffb7899867e6eae475fff5",
+        "Created": "2026-11-27T13:10:54.651590352+03:00",
+        "Scope": "local",
+        "Driver": "macvlan",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "192.168.90.0/24",
+                    "Gateway": "192.168.90.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "parent": "enp0s8.90"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "6d7144af00278407c8e7a92c05ddec3a21bb21679049adb4d9ecf120832ebee8",
+            "com.docker.compose.network": "c-dmz-net",
+            "com.docker.compose.project": "grficsv3",
+            "com.docker.compose.version": "5.8.0"
+        },
+        "Containers": {
+            "08f3fce4a69e92f5a6173adc7d9531559de9fcb7d1dfc0ca3e697c15de7c81fe": {
+                "Name": "wazuh",
+                "EndpointID": "b67dcbbd4d3405b29daeb7f0638537cb5b8676c83671880515bdb46f8045e3fb",
+                "MacAddress": "66:46:74:ce:25:8d",
+                "IPv4Address": "192.168.90.20/24",
+                "IPv6Address": ""
+            },
+            "8ec5822a5c079162c6483bc9cfad0920df7dfdc5da0fae1ab17bd4d3b000ae22": {
+                "Name": "HMI",
+                "EndpointID": "7dc175f2cb48a7480e97dfa01746e013a43f6ec3b2230031f6f0b868d9991b04",
+                "MacAddress": "ba:07:59:e8:08:b6",
+                "IPv4Address": "192.168.90.107/24",
+                "IPv6Address": ""
+            },
+            "cdebdd016ee2034d39094d40c05fa84ea95f0f192c3737c9b65ac674d0e82e50": {
+                "Name": "router",
+                "EndpointID": "fadbe56d522d1034d358240e1619390a05ea2a91d7227ea05b7aa3c89cc8c181",
+                "MacAddress": "56:3a:19:b1:4f:22",
+                "IPv4Address": "192.168.90.200/24",
+                "IPv6Address": ""
+            },
+            "d1552efc6d05e21f39f2b0dfe25ffa7ffbc52d75ce7e90f8bde9acb5b1effdeb": {
+                "Name": "zeek",
+                "EndpointID": "069edc35f095f3657ecd0df7d01af8d7f0eabbf855e225b50b974f7afea31072",
+                "MacAddress": "12:82:98:fb:ba:6a",
+                "IPv4Address": "192.168.90.30/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "192.168.90.0/24": {
+                        "IPsInUse": 7,
+                        "DynamicIPsAvailable": 249
+                    }
+                }
+            }
+        }
+    }
+]
+
+=== Candidate IP Neighbor Status ===
+192.168.90.150 FAILED 
+
+=== Firewall Rules ===
+-P FORWARD DROP
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -s 192.168.90.107/32 -d 192.168.95.2/32 -p tcp -m tcp --dport 502 -j ACCEPT
+-A FORWARD -s 192.168.95.5/32 -d 192.168.90.107/32 -p tcp -m tcp --dport 8080 -j ACCEPT
+-A FORWARD -s 192.168.95.5/32 -d 192.168.90.20/32 -p tcp -m tcp --dport 1514 -j ACCEPT
+-A FORWARD -s 192.168.95.5/32 -d 192.168.90.20/32 -p tcp -m tcp --dport 1515 -j ACCEPT
+-A FORWARD -j LOGDROP
+-A FORWARD -s 192.168.95.0/24 -j ACCEPT
+-A FORWARD -j LOGDROP
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1     147K   54M ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3     1978  119K ACCEPT     6    --  *      *       192.168.90.107       192.168.95.2         tcp dpt:502
+4      195 11700 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.107       tcp dpt:8080
+5        2   120 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.20        tcp dpt:1514
+6        0     0 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.20        tcp dpt:1515
+7        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+8        0     0 ACCEPT     0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+9        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+=== Log File Sizes (Byte Offsets) ===
+/var/log/ulog/netfilter_log.json 439745
+/var/log/suricata/fast.log 28335
+/var/log/suricata/alerts.json 47869
+/var/log/suricata/eve.json 259037394
+
+=== Recent NFLOG Baseline ===
+{"timestamp": "2026-12-02T17:39:01.934894", "dvc": "Netfilter", "raw.pktlen": 60, "raw.pktcount": 1, "oob.prefix": "FW DROP: ", "oob.time.sec": 1796233141, "oob.time.usec": 934894, "oob.mark": 0, "oob.ifindex_in": 9, "oob.ifindex_out": 10, "oob.hook": 2, "raw.mac_len": 14, "oob.family": 2, "oob.protocol": 2048, "raw.label": 0, "raw.type": 1, "raw.mac.addrlen": 6, "ip.protocol": 6, "ip.tos": 0, "ip.ttl": 63, "ip.totlen": 60, "ip.ihl": 5, "ip.csum": 3049, "ip.id": 62824, "ip.fragoff": 16384, "src_port": 35445, "dest_port": 1515, "tcp.seq": 2108170113, "tcp.ackseq": 0, "tcp.window": 64240, "tcp.offset": 0, "tcp.reserved": 0, "tcp.urg": 0, "tcp.ack": 0, "tcp.psh": 0, "tcp.rst": 0, "tcp.syn": 1, "tcp.fin": 0, "tcp.res1": 0, "tcp.res2": 0, "tcp.csum": 15001, "oob.in": "eth0", "oob.out": "eth1", "src_ip": "192.168.95.5", "dest_ip": "192.168.90.20", "mac.saddr.str": "b6:8e:51:79:8d:43", "mac.daddr.str": "02:01:c1:e7:3e:4a", "mac.str": "02:01:c1:e7:3e:4a:b6:8e:51:79:8d:43:08:00"}
+{"timestamp": "2026-12-02T17:39:18.319253", "dvc": "Netfilter", "raw.pktlen": 60, "raw.pktcount": 1, "oob.prefix": "FW DROP: ", "oob.time.sec": 1796233158, "oob.time.usec": 319253, "oob.mark": 0, "oob.ifindex_in": 9, "oob.ifindex_out": 10, "oob.hook": 2, "raw.mac_len": 14, "oob.family": 2, "oob.protocol": 2048, "raw.label": 0, "raw.type": 1, "raw.mac.addrlen": 6, "ip.protocol": 6, "ip.tos": 0, "ip.ttl": 63, "ip.totlen": 60, "ip.ihl": 5, "ip.csum": 3048, "ip.id": 62825, "ip.fragoff": 16384, "src_port": 35445, "dest_port": 1515, "tcp.seq": 2108170113, "tcp.ackseq": 0, "tcp.window": 64240, "tcp.offset": 0, "tcp.reserved": 0, "tcp.urg": 0, "tcp.ack": 0, "tcp.psh": 0, "tcp.rst": 0, "tcp.syn": 1, "tcp.fin": 0, "tcp.res1": 0, "tcp.res2": 0, "tcp.csum": 15001, "oob.in": "eth0", "oob.out": "eth1", "src_ip": "192.168.95.5", "dest_ip": "192.168.90.20", "mac.saddr.str": "b6:8e:51:79:8d:43", "mac.daddr.str": "02:01:c1:e7:3e:4a", "mac.str": "02:01:c1:e7:3e:4a:b6:8e:51:79:8d:43:08:00"}
+{"timestamp": "2026-12-02T17:39:50.577169", "dvc": "Netfilter", "raw.pktlen": 60, "raw.pktcount": 1, "oob.prefix": "FW DROP: ", "oob.time.sec": 1796233190, "oob.time.usec": 577169, "oob.mark": 0, "oob.ifindex_in": 9, "oob.ifindex_out": 10, "oob.hook": 2, "raw.mac_len": 14, "oob.family": 2, "oob.protocol": 2048, "raw.label": 0, "raw.type": 1, "raw.mac.addrlen": 6, "ip.protocol": 6, "ip.tos": 0, "ip.ttl": 63, "ip.totlen": 60, "ip.ihl": 5, "ip.csum": 3047, "ip.id": 62826, "ip.fragoff": 16384, "src_port": 35445, "dest_port": 1515, "tcp.seq": 2108170113, "tcp.ackseq": 0, "tcp.window": 64240, "tcp.offset": 0, "tcp.reserved": 0, "tcp.urg": 0, "tcp.ack": 0, "tcp.psh": 0, "tcp.rst": 0, "tcp.syn": 1, "tcp.fin": 0, "tcp.res1": 0, "tcp.res2": 0, "tcp.csum": 15001, "oob.in": "eth0", "oob.out": "eth1", "src_ip": "192.168.95.5", "dest_ip": "192.168.90.20", "mac.saddr.str": "b6:8e:51:79:8d:43", "mac.daddr.str": "02:01:c1:e7:3e:4a", "mac.str": "02:01:c1:e7:3e:4a:b6:8e:51:79:8d:43:08:00"}
+
+=== Recent Suricata Alerts Baseline ===
+{"timestamp":"2026-12-04T14:36:40.684928+0000","in_iface":"eth2","event_type":"alert","pkt_src":"wire/pcap","alert":{"action":"allowed","gid":1,"signature_id":2200122,"rev":1,"signature":"SURICATA AF-PACKET truncated packet","category":"Generic Protocol Command Decode","severity":3}}
+{"timestamp":"2026-12-04T14:36:40.685064+0000","in_iface":"eth2","event_type":"alert","pkt_src":"wire/pcap","alert":{"action":"allowed","gid":1,"signature_id":2200003,"rev":2,"signature":"SURICATA IPv4 truncated packet","category":"Generic Protocol Command Decode","severity":3}}
+{"timestamp":"2026-12-04T14:36:40.685064+0000","in_iface":"eth2","event_type":"alert","pkt_src":"wire/pcap","alert":{"action":"allowed","gid":1,"signature_id":2200122,"rev":1,"signature":"SURICATA AF-PACKET truncated packet","category":"Generic Protocol Command Decode","severity":3}}
+
+=== Plant Container Status ===
+NAMES        STATUS
+wazuh        Up 6 hours
+zeek         Up 6 hours
+router       Up 6 hours (healthy)
+EWS          Up 6 hours (healthy)
+simulation   Up 6 hours (healthy)
+plc          Up 6 hours (healthy)
+HMI          Up 6 hours (healthy)

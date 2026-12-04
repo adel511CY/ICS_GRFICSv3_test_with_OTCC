@@ -1,0 +1,9 @@
+Scenario 4 - Single TCP Connection Attempt
+Start: 2026-12-04T16:51:17.070578+00:00
+Source: ('192.168.90.150', 50559)
+Destination: ('192.168.95.2', 502)
+Application payload: NONE
+Connect calls: 1
+Result code: 11
+Result: EAGAIN
+End: 2026-12-04T16:51:19.075619+00:00

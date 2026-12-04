@@ -1,0 +1,66 @@
+===== T5-S2-11: AUTHENTICATION LOGGING GAP INVESTIGATION =====
+2026-12-04T16:14:50+03:00
+
+===== EXACT HMI LOGIN ERROR MESSAGE =====
+        </div>
+
+        <div class="formError">
+            
+                <div class="error">
+                    Bad credentials
+                </div>
+            
+        </div>
+
+
+
+===== RECORDED LOGIN REQUEST =====
+615:172.18.0.1 - - [04/Dec/2026:13:11:28 +0000] "POST /login.htm HTTP/1.1" 302 -
+
+===== WAZUH LOGCOLLECTOR CONFIGURATION FOR TOMCAT =====
+191-  </localfile>
+192-  <localfile>
+193-    <log_format>syslog</log_format>
+194:    <location>/usr/local/tomcat/logs/localhost_access_log*.txt</location>
+195-  </localfile>
+196-  <localfile>
+197-    <log_format>syslog</log_format>
+198-    <location>/var/log/mysql/error.log</location>
+199-  </localfile>
+200-</ossec_config>
+--
+216-  </localfile>
+217-  <localfile>
+218-    <log_format>syslog</log_format>
+219:    <location>/usr/local/tomcat/logs/localhost_access_log*.txt</location>
+220-  </localfile>
+221-  <localfile>
+222-    <log_format>syslog</log_format>
+223-    <location>/var/log/mysql/error.log</location>
+224-  </localfile>
+225-</ossec_config>
+
+===== WAZUH AGENT LOGCOLLECTOR WARNINGS =====
+2026/12/04 13:12:49 wazuh-logcollector: WARNING: (1958): Log file '/usr/local/tomcat/logs/localhost_access_log.2026-12-01.txt' is duplicated.
+2026/12/04 13:12:49 wazuh-logcollector: WARNING: (1958): Log file '/usr/local/tomcat/logs/localhost_access_log.2026-12-02.txt' is duplicated.
+2026/12/04 13:12:49 wazuh-logcollector: WARNING: (1958): Log file '/usr/local/tomcat/logs/localhost_access_log.2026-12-03.txt' is duplicated.
+2026/12/04 13:12:49 wazuh-logcollector: WARNING: (1958): Log file '/usr/local/tomcat/logs/localhost_access_log.2026-12-04.txt' is duplicated.
+2026/12/04 13:13:53 wazuh-logcollector: INFO: (1957): New file that matches the '/usr/local/tomcat/logs/localhost_access_log*.txt' pattern: '/usr/local/tomcat/logs/localhost_access_log.2026-11-27.txt'.
+2026/12/04 13:13:53 wazuh-logcollector: INFO: (1957): New file that matches the '/usr/local/tomcat/logs/localhost_access_log*.txt' pattern: '/usr/local/tomcat/logs/localhost_access_log.2026-11-28.txt'.
+2026/12/04 13:13:53 wazuh-logcollector: INFO: (1957): New file that matches the '/usr/local/tomcat/logs/localhost_access_log*.txt' pattern: '/usr/local/tomcat/logs/localhost_access_log.2026-11-29.txt'.
+2026/12/04 13:13:53 wazuh-logcollector: INFO: (1957): New file that matches the '/usr/local/tomcat/logs/localhost_access_log*.txt' pattern: '/usr/local/tomcat/logs/localhost_access_log.2026-11-30.txt'.
+2026/12/04 13:13:53 wazuh-logcollector: INFO: (1957): New file that matches the '/usr/local/tomcat/logs/localhost_access_log*.txt' pattern: '/usr/local/tomcat/logs/localhost_access_log.2026-12-01.txt'.
+2026/12/04 13:13:53 wazuh-logcollector: INFO: (1957): New file that matches the '/usr/local/tomcat/logs/localhost_access_log*.txt' pattern: '/usr/local/tomcat/logs/localhost_access_log.2026-12-02.txt'.
+2026/12/04 13:13:53 wazuh-logcollector: INFO: (1957): New file that matches the '/usr/local/tomcat/logs/localhost_access_log*.txt' pattern: '/usr/local/tomcat/logs/localhost_access_log.2026-12-03.txt'.
+2026/12/04 13:13:53 wazuh-logcollector: INFO: (1957): New file that matches the '/usr/local/tomcat/logs/localhost_access_log*.txt' pattern: '/usr/local/tomcat/logs/localhost_access_log.2026-12-04.txt'.
+2026/12/04 13:13:53 wazuh-logcollector: WARNING: (1958): Log file '/usr/local/tomcat/logs/localhost_access_log.2026-11-27.txt' is duplicated.
+2026/12/04 13:13:53 wazuh-logcollector: WARNING: (1958): Log file '/usr/local/tomcat/logs/localhost_access_log.2026-11-28.txt' is duplicated.
+2026/12/04 13:13:53 wazuh-logcollector: WARNING: (1958): Log file '/usr/local/tomcat/logs/localhost_access_log.2026-11-29.txt' is duplicated.
+2026/12/04 13:13:53 wazuh-logcollector: WARNING: (1958): Log file '/usr/local/tomcat/logs/localhost_access_log.2026-11-30.txt' is duplicated.
+2026/12/04 13:13:53 wazuh-logcollector: WARNING: (1958): Log file '/usr/local/tomcat/logs/localhost_access_log.2026-12-01.txt' is duplicated.
+2026/12/04 13:13:53 wazuh-logcollector: WARNING: (1958): Log file '/usr/local/tomcat/logs/localhost_access_log.2026-12-02.txt' is duplicated.
+2026/12/04 13:13:53 wazuh-logcollector: WARNING: (1958): Log file '/usr/local/tomcat/logs/localhost_access_log.2026-12-03.txt' is duplicated.
+2026/12/04 13:13:53 wazuh-logcollector: WARNING: (1958): Log file '/usr/local/tomcat/logs/localhost_access_log.2026-12-04.txt' is duplicated.
+
+===== WAZUH ARCHIVE AVAILABILITY =====
+drwxr-x---. 3 wazuh wazuh 38 Dec  4 10:36 /var/ossec/logs/archives

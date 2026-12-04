@@ -1,0 +1,19 @@
+===== T5-04B: SCENARIO 1 CONTROLLED FC16 WRITE =====
+2026-12-04T15:40:59+03:00
+HMI container: HMI
+
+Destination: 192.168.95.2:502
+Function Code: 16
+Target register: 1054 (TEST_INT)
+
+Original value: 0
+Baseline response: 000a000000050103020000
+
+FC16 request:  000b000000090110041e0001020001
+FC16 response: 000b000000060110041e0001
+
+Read-back response: 000c000000050103020001
+Read-back value: 1
+
+RESULT: FC16 WRITE SUCCESSFUL
+TEST_INT is now 1. Recovery to 0 is required.

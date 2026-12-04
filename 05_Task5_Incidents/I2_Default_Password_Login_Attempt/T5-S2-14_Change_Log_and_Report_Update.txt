@@ -1,0 +1,26 @@
+
+===== T5-S2-14: VERIFY SCENARIO 2 RECORD =====
+2026-12-04T16:24:34+03:00
+
+2026-12-04,Scenario 2 exercise: one legacy default-credential login attempt against HMI,Verify that the Task 3 HMI administrator password change rejects the previously accepted default credential pair; one attempt only.,محمد الحسن الفرج,Not recorded — retrospective documentation; no dedicated pre-execution Scenario 2 entry identified.,CR-T5-I2-01 — Retrospective record entered on 2026-12-04. One login attempt returned HTTP 302 to /login.htm?error; SCADA-LTS displayed Bad credentials; Tomcat access log recorded POST /login.htm. No dedicated Wazuh authentication alert observed. HMI remained healthy. No account or configuration changes were made.
+
+===== REPORT SECTIONS =====
+4:### 1. Incident Information
+20:### 2. Incident Description
+28:### 3. Timeline of Events
+39:### 4. Detection and Verification
+52:### 5. Evidence Collected
+73:### 6. Containment Actions
+83:### 7. Recovery Actions
+91:### 8. Root Cause and Analysis
+109:### 9. Lessons Learned
+119:### 10. Final Assessment
+
+===== REPORT RECORDKEEPING NOTE =====
+18:Recordkeeping note: A dedicated Scenario 2 entry was not present in Change_Log.csv before the attempt. CR-T5-I2-01 was added retrospectively after execution to preserve traceability. This entry is not represented as a pre-exercise approval.
+19-
+20-### 2. Incident Description
+
+===== FINAL FILE CHECKSUMS =====
+c0c25c50d283cd8c795cff7f92a6449ec83bb9560cdeb190eee389cfc7148653  /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/Incident_Report_Scenario2.md
+a3172e315ac727ee20c5cbd391dff4818e913863c7408e3b7a240ea9b9bb6350  /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/00_Project_Admin/Change_Log.csv

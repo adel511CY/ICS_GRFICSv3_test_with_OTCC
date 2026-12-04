@@ -1,0 +1,161 @@
+===== T5-04D: FINALIZE SCENARIO 1 CAPTURE AND CHECK ALERTS =====
+2026-12-04T15:43:30+03:00
+
+===== STOP THIS TEST CAPTURE GRACEFULLY =====
+Capture process already stopped.
+
+===== CAPTURE SUMMARY =====
+tcpdump: listening on eth2, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+839 packets captured
+839 packets received by filter
+0 packets dropped by kernel
+
+===== COPY PCAP INTO PROJECT =====
+
+===== PCAP FILE AND HASH =====
+-rw-r--r--. 1 mohammed mohammed 77K Dec  4 15:42 /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/Captures/T5-04A_Retry2_FC16.pcap
+c55656fc01e0314933c5c577e96fac63ec2fc3e3b563783c6e849d7c64290503  /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/Captures/T5-04A_Retry2_FC16.pcap
+
+===== MODBUS PACKETS IN PCAP =====
+	0x0050:  9d7a 0901 fd83 f8                        .z.....
+2026-12-04 12:42:29.237565 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 5880, win 502, options [nop,nop,TS val 195435347 ecr 2344067976], length 0
+	0x0000:  4500 0034 dc6f 4000 4006 2396 c0a8 5a6b  E..4.o@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8ad0 0740 b226  .._..F.......@.&
+	0x0020:  8010 01f6 3ae5 0000 0101 080a 0ba6 1b53  ....:..........S
+	0x0030:  8bb7 a388                                ....
+2026-12-04 12:42:29.247575 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 3156:3168, ack 5880, win 502, options [nop,nop,TS val 195435357 ecr 2344067976], length 12
+	0x0000:  4500 0040 dc70 4000 4006 2389 c0a8 5a6b  E..@.p@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8ad0 0740 b226  .._..F.......@.&
+	0x0020:  8018 01f6 3af1 0000 0101 080a 0ba6 1b5d  ....:..........]
+	0x0030:  8bb7 a388 2b85 0000 0006 0103 000a 0004  ....+...........
+2026-12-04 12:42:29.247911 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 5880:5897, ack 3168, win 509, options [nop,nop,TS val 2344068028 ecr 195435357], length 17
+	0x0000:  4500 0045 fe0f 4000 3f06 02e5 c0a8 5f02  E..E..@.?....._.
+	0x0010:  c0a8 5a6b 01f6 a046 0740 b226 e809 8adc  ..Zk...F.@.&....
+	0x0020:  8018 01fd 3af6 0000 0101 080a 8bb7 a3bc  ....:...........
+	0x0030:  0ba6 1b5d 2b85 0000 000b 0103 0800 0000  ...]+...........
+	0x0040:  00ff ffff ff                             .....
+2026-12-04 12:42:29.248040 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 5897, win 502, options [nop,nop,TS val 195435357 ecr 2344068028], length 0
+	0x0000:  4500 0034 dc71 4000 4006 2394 c0a8 5a6b  E..4.q@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8adc 0740 b237  .._..F.......@.7
+	0x0020:  8010 01f6 3ae5 0000 0101 080a 0ba6 1b5d  ....:..........]
+	0x0030:  8bb7 a3bc                                ....
+2026-12-04 12:42:31.177627 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 3168:3180, ack 5897, win 502, options [nop,nop,TS val 195437287 ecr 2344068028], length 12
+	0x0000:  4500 0040 dc72 4000 4006 2387 c0a8 5a6b  E..@.r@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8adc 0740 b237  .._..F.......@.7
+	0x0020:  8018 01f6 3af1 0000 0101 080a 0ba6 22e7  ....:.........".
+	0x0030:  8bb7 a3bc 2b86 0000 0006 0101 0000 0029  ....+..........)
+2026-12-04 12:42:31.178156 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 5897:5912, ack 3180, win 509, options [nop,nop,TS val 2344069958 ecr 195437287], length 15
+	0x0000:  4500 0043 fe10 4000 3f06 02e6 c0a8 5f02  E..C..@.?....._.
+	0x0010:  c0a8 5a6b 01f6 a046 0740 b237 e809 8ae8  ..Zk...F.@.7....
+	0x0020:  8018 01fd 3af4 0000 0101 080a 8bb7 ab46  ....:..........F
+	0x0030:  0ba6 22e7 2b86 0000 0009 0101 0600 0000  ..".+...........
+	0x0040:  0000 01                                  ...
+2026-12-04 12:42:31.178475 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 5912, win 502, options [nop,nop,TS val 195437288 ecr 2344069958], length 0
+	0x0000:  4500 0034 dc73 4000 4006 2392 c0a8 5a6b  E..4.s@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8ae8 0740 b246  .._..F.......@.F
+	0x0020:  8010 01f6 3ae5 0000 0101 080a 0ba6 22e8  ....:.........".
+	0x0030:  8bb7 ab46                                ...F
+2026-12-04 12:42:31.205646 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 3180:3192, ack 5912, win 502, options [nop,nop,TS val 195437314 ecr 2344069958], length 12
+	0x0000:  4500 0040 dc74 4000 4006 2385 c0a8 5a6b  E..@.t@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8ae8 0740 b246  .._..F.......@.F
+	0x0020:  8018 01f6 3af1 0000 0101 080a 0ba6 2302  ....:.........#.
+	0x0030:  8bb7 ab46 2b87 0000 0006 0104 0064 000d  ...F+........d..
+2026-12-04 12:42:31.206644 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 5912:5947, ack 3192, win 509, options [nop,nop,TS val 2344069987 ecr 195437314], length 35
+	0x0000:  4500 0057 fe11 4000 3f06 02d1 c0a8 5f02  E..W..@.?....._.
+	0x0010:  c0a8 5a6b 01f6 a046 0740 b246 e809 8af4  ..Zk...F.@.F....
+	0x0020:  8018 01fd 3b08 0000 0101 080a 8bb7 ab63  ....;..........c
+	0x0030:  0ba6 2302 2b87 0000 001d 0104 1aff ffa3  ..#.+...........
+	0x0040:  f400 0000 0000 0000 00fd 7f6b c6d7 d970  ...........k...p
+	0x0050:  8f7a 0901 fd83 f8                        .z.....
+2026-12-04 12:42:31.247918 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 5947, win 502, options [nop,nop,TS val 195437357 ecr 2344069987], length 0
+	0x0000:  4500 0034 dc75 4000 4006 2390 c0a8 5a6b  E..4.u@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8af4 0740 b269  .._..F.......@.i
+	0x0020:  8010 01f6 3ae5 0000 0101 080a 0ba6 232d  ....:.........#-
+	0x0030:  8bb7 ab63                                ...c
+2026-12-04 12:42:31.255819 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 3192:3204, ack 5947, win 502, options [nop,nop,TS val 195437365 ecr 2344069987], length 12
+	0x0000:  4500 0040 dc76 4000 4006 2383 c0a8 5a6b  E..@.v@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8af4 0740 b269  .._..F.......@.i
+	0x0020:  8018 01f6 3af1 0000 0101 080a 0ba6 2335  ....:.........#5
+	0x0030:  8bb7 ab63 2b88 0000 0006 0103 000a 0004  ...c+...........
+2026-12-04 12:42:31.256639 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 5947:5964, ack 3204, win 509, options [nop,nop,TS val 2344070037 ecr 195437365], length 17
+	0x0000:  4500 0045 fe12 4000 3f06 02e2 c0a8 5f02  E..E..@.?....._.
+	0x0010:  c0a8 5a6b 01f6 a046 0740 b269 e809 8b00  ..Zk...F.@.i....
+	0x0020:  8018 01fd 3af6 0000 0101 080a 8bb7 ab95  ....:...........
+	0x0030:  0ba6 2335 2b88 0000 000b 0103 0800 0000  ..#5+...........
+	0x0040:  00ff ffff ff                             .....
+2026-12-04 12:42:31.256724 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 5964, win 502, options [nop,nop,TS val 195437366 ecr 2344070037], length 0
+	0x0000:  4500 0034 dc77 4000 4006 238e c0a8 5a6b  E..4.w@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8b00 0740 b27a  .._..F.......@.z
+	0x0020:  8010 01f6 3ae5 0000 0101 080a 0ba6 2336  ....:.........#6
+	0x0030:  8bb7 ab95                                ....
+2026-12-04 12:42:33.177596 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 3204:3216, ack 5964, win 502, options [nop,nop,TS val 195439287 ecr 2344070037], length 12
+	0x0000:  4500 0040 dc78 4000 4006 2381 c0a8 5a6b  E..@.x@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8b00 0740 b27a  .._..F.......@.z
+	0x0020:  8018 01f6 3af1 0000 0101 080a 0ba6 2ab7  ....:.........*.
+	0x0030:  8bb7 ab95 2b89 0000 0006 0101 0000 0029  ....+..........)
+2026-12-04 12:42:33.178057 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 5964:5979, ack 3216, win 509, options [nop,nop,TS val 2344071958 ecr 195439287], length 15
+	0x0000:  4500 0043 fe13 4000 3f06 02e3 c0a8 5f02  E..C..@.?....._.
+	0x0010:  c0a8 5a6b 01f6 a046 0740 b27a e809 8b0c  ..Zk...F.@.z....
+	0x0020:  8018 01fd 3af4 0000 0101 080a 8bb7 b316  ....:...........
+	0x0030:  0ba6 2ab7 2b89 0000 0009 0101 0600 0000  ..*.+...........
+	0x0040:  0000 01                                  ...
+2026-12-04 12:42:33.178179 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 5979, win 502, options [nop,nop,TS val 195439287 ecr 2344071958], length 0
+	0x0000:  4500 0034 dc79 4000 4006 238c c0a8 5a6b  E..4.y@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8b0c 0740 b289  .._..F.......@..
+	0x0020:  8010 01f6 3ae5 0000 0101 080a 0ba6 2ab7  ....:.........*.
+	0x0030:  8bb7 b316                                ....
+2026-12-04 12:42:33.198579 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 3216:3228, ack 5979, win 502, options [nop,nop,TS val 195439308 ecr 2344071958], length 12
+	0x0000:  4500 0040 dc7a 4000 4006 237f c0a8 5a6b  E..@.z@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8b0c 0740 b289  .._..F.......@..
+	0x0020:  8018 01f6 3af1 0000 0101 080a 0ba6 2acc  ....:.........*.
+	0x0030:  8bb7 b316 2b8a 0000 0006 0104 0064 000d  ....+........d..
+2026-12-04 12:42:33.199457 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 5979:6014, ack 3228, win 509, options [nop,nop,TS val 2344071980 ecr 195439308], length 35
+	0x0000:  4500 0057 fe14 4000 3f06 02ce c0a8 5f02  E..W..@.?....._.
+	0x0010:  c0a8 5a6b 01f6 a046 0740 b289 e809 8b18  ..Zk...F.@......
+	0x0020:  8018 01fd 3b08 0000 0101 080a 8bb7 b32c  ....;..........,
+	0x0030:  0ba6 2acc 2b8a 0000 001d 0104 1aff ffa3  ..*.+...........
+	0x0040:  f400 0000 00ff ffe5 a6f7 4969 20d7 d670  ..........Ii...p
+	0x0050:  807a 0901 fd83 f8                        .z.....
+2026-12-04 12:42:33.240742 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 6014, win 502, options [nop,nop,TS val 195439350 ecr 2344071980], length 0
+	0x0000:  4500 0034 dc7b 4000 4006 238a c0a8 5a6b  E..4.{@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8b18 0740 b2ac  .._..F.......@..
+	0x0020:  8010 01f6 3ae5 0000 0101 080a 0ba6 2af6  ....:.........*.
+	0x0030:  8bb7 b32c                                ...,
+2026-12-04 12:42:33.251181 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 3228:3240, ack 6014, win 502, options [nop,nop,TS val 195439359 ecr 2344071980], length 12
+	0x0000:  4500 0040 dc7c 4000 4006 237d c0a8 5a6b  E..@.|@.@.#}..Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8b18 0740 b2ac  .._..F.......@..
+	0x0020:  8018 01f6 3af1 0000 0101 080a 0ba6 2aff  ....:.........*.
+	0x0030:  8bb7 b32c 2b8b 0000 0006 0103 000a 0004  ...,+...........
+2026-12-04 12:42:33.251963 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 6014:6031, ack 3240, win 509, options [nop,nop,TS val 2344072032 ecr 195439359], length 17
+	0x0000:  4500 0045 fe15 4000 3f06 02df c0a8 5f02  E..E..@.?....._.
+	0x0010:  c0a8 5a6b 01f6 a046 0740 b2ac e809 8b24  ..Zk...F.@.....$
+	0x0020:  8018 01fd 3af6 0000 0101 080a 8bb7 b360  ....:..........`
+	0x0030:  0ba6 2aff 2b8b 0000 000b 0103 0800 0000  ..*.+...........
+	0x0040:  00ff ffff ff                             .....
+2026-12-04 12:42:33.252074 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 6031, win 502, options [nop,nop,TS val 195439361 ecr 2344072032], length 0
+	0x0000:  4500 0034 dc7d 4000 4006 2388 c0a8 5a6b  E..4.}@.@.#...Zk
+	0x0010:  c0a8 5f02 a046 01f6 e809 8b24 0740 b2bd  .._..F.....$.@..
+	0x0020:  8010 01f6 3ae5 0000 0101 080a 0ba6 2b01  ....:.........+.
+	0x0030:  8bb7 b360                                ...`
+
+===== CUSTOM AND DEFAULT ALERTS IN EVE.JSON =====
+{"timestamp":"2026-12-01T20:32:37.451118+0000","flow_id":927167279947971,"in_iface":"eth2","event_type":"alert","src_ip":"192.168.90.107","src_port":35624,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","pkt_src":"wire/pcap","tx_id":735,"alert":{"action":"allowed","gid":1,"signature_id":9000001,"rev":1,"signature":"GRFICS: Modbus Write Command Detected","category":"Misc activity","severity":3},"modbus":{"id":736,"request":{"transaction_id":735,"protocol_id":0,"unit_id":1,"function_raw":6,"function_code":"WrSingleReg","access_type":"WRITE | HOLDING | SINGLE | WRITE_SINGLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":10,"data":0}},"response":{"transaction_id":735,"protocol_id":0,"unit_id":1,"function_raw":6,"function_code":"WrSingleReg","access_type":"WRITE | HOLDING | SINGLE | WRITE_SINGLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":10,"data":0}}},"app_proto":"modbus","direction":"to_server","flow":{"pkts_toserver":1471,"pkts_toclient":738,"bytes_toserver":105926,"bytes_toclient":65143,"start":"2026-12-01T20:24:27.084800+0000","src_ip":"192.168.90.107","dest_ip":"192.168.95.2","src_port":35624,"dest_port":502}}
+{"timestamp":"2026-12-01T20:32:44.379165+0000","flow_id":927167279947971,"in_iface":"eth2","event_type":"alert","src_ip":"192.168.90.107","src_port":35624,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","pkt_src":"wire/pcap","tx_id":748,"alert":{"action":"allowed","gid":1,"signature_id":9000001,"rev":1,"signature":"GRFICS: Modbus Write Command Detected","category":"Misc activity","severity":3},"modbus":{"id":749,"request":{"transaction_id":748,"protocol_id":0,"unit_id":1,"function_raw":6,"function_code":"WrSingleReg","access_type":"WRITE | HOLDING | SINGLE | WRITE_SINGLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":10,"data":0}},"response":{"transaction_id":748,"protocol_id":0,"unit_id":1,"function_raw":6,"function_code":"WrSingleReg","access_type":"WRITE | HOLDING | SINGLE | WRITE_SINGLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":10,"data":0}}},"app_proto":"modbus","direction":"to_server","flow":{"pkts_toserver":1497,"pkts_toclient":751,"bytes_toserver":107798,"bytes_toclient":66281,"start":"2026-12-01T20:24:27.084800+0000","src_ip":"192.168.90.107","dest_ip":"192.168.95.2","src_port":35624,"dest_port":502}}
+{"timestamp":"2026-12-01T22:47:49.122819+0000","flow_id":927167279947971,"in_iface":"eth2","event_type":"alert","src_ip":"192.168.90.107","src_port":35624,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","pkt_src":"wire/pcap","tx_id":12905,"alert":{"action":"allowed","gid":1,"signature_id":9000001,"rev":1,"signature":"GRFICS: Modbus Write Command Detected","category":"Misc activity","severity":3},"modbus":{"id":12906,"request":{"transaction_id":12905,"protocol_id":0,"unit_id":1,"function_raw":6,"function_code":"WrSingleReg","access_type":"WRITE | HOLDING | SINGLE | WRITE_SINGLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":10,"data":0}},"response":{"transaction_id":12905,"protocol_id":0,"unit_id":1,"function_raw":6,"function_code":"WrSingleReg","access_type":"WRITE | HOLDING | SINGLE | WRITE_SINGLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":10,"data":0}}},"app_proto":"modbus","direction":"to_server","flow":{"pkts_toserver":25793,"pkts_toclient":12910,"bytes_toserver":1857218,"bytes_toclient":1140271,"start":"2026-12-01T20:24:27.084800+0000","src_ip":"192.168.90.107","dest_ip":"192.168.95.2","src_port":35624,"dest_port":502}}
+{"timestamp":"2026-12-01T22:47:53.106286+0000","flow_id":927167279947971,"in_iface":"eth2","event_type":"alert","src_ip":"192.168.90.107","src_port":35624,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","pkt_src":"wire/pcap","tx_id":12912,"alert":{"action":"allowed","gid":1,"signature_id":9000001,"rev":1,"signature":"GRFICS: Modbus Write Command Detected","category":"Misc activity","severity":3},"modbus":{"id":12913,"request":{"transaction_id":12912,"protocol_id":0,"unit_id":1,"function_raw":6,"function_code":"WrSingleReg","access_type":"WRITE | HOLDING | SINGLE | WRITE_SINGLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":10,"data":0}},"response":{"transaction_id":12912,"protocol_id":0,"unit_id":1,"function_raw":6,"function_code":"WrSingleReg","access_type":"WRITE | HOLDING | SINGLE | WRITE_SINGLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":10,"data":0}}},"app_proto":"modbus","direction":"to_server","flow":{"pkts_toserver":25807,"pkts_toclient":12917,"bytes_toserver":1858226,"bytes_toclient":1140879,"start":"2026-12-01T20:24:27.084800+0000","src_ip":"192.168.90.107","dest_ip":"192.168.95.2","src_port":35624,"dest_port":502}}
+{"timestamp":"2026-12-01T22:47:56.947765+0000","flow_id":927167279947971,"in_iface":"eth2","event_type":"alert","src_ip":"192.168.90.107","src_port":35624,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","pkt_src":"wire/pcap","tx_id":12919,"alert":{"action":"allowed","gid":1,"signature_id":9000001,"rev":1,"signature":"GRFICS: Modbus Write Command Detected","category":"Misc activity","severity":3},"modbus":{"id":12920,"request":{"transaction_id":12919,"protocol_id":0,"unit_id":1,"function_raw":6,"function_code":"WrSingleReg","access_type":"WRITE | HOLDING | SINGLE | WRITE_SINGLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":10,"data":0}},"response":{"transaction_id":12919,"protocol_id":0,"unit_id":1,"function_raw":6,"function_code":"WrSingleReg","access_type":"WRITE | HOLDING | SINGLE | WRITE_SINGLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":10,"data":0}}},"app_proto":"modbus","direction":"to_server","flow":{"pkts_toserver":25821,"pkts_toclient":12924,"bytes_toserver":1859234,"bytes_toclient":1141487,"start":"2026-12-01T20:24:27.084800+0000","src_ip":"192.168.90.107","dest_ip":"192.168.95.2","src_port":35624,"dest_port":502}}
+{"timestamp":"2026-12-04T12:41:01.478784+0000","flow_id":1477795354187878,"in_iface":"eth2","event_type":"alert","src_ip":"192.168.90.107","src_port":51064,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","pkt_src":"wire/pcap","tx_id":1,"alert":{"action":"allowed","gid":1,"signature_id":9900402,"rev":1,"signature":"CECY412: HMI Modbus Function Code 16 multiple register write","category":"Attempted Administrator Privilege Gain","severity":1},"modbus":{"id":2,"request":{"transaction_id":11,"protocol_id":0,"unit_id":1,"function_raw":16,"function_code":"WrMultRegs","access_type":"WRITE | HOLDING | MULTIPLE | WRITE_MULTIPLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":1054,"quantity":1,"data":"\u0000\u0001"}},"response":{"transaction_id":11,"protocol_id":0,"unit_id":1,"function_raw":16,"function_code":"WrMultRegs","access_type":"WRITE | HOLDING | MULTIPLE | WRITE_MULTIPLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":1054,"data":1}}},"app_proto":"modbus","direction":"to_server","flow":{"pkts_toserver":6,"pkts_toclient":5,"bytes_toserver":443,"bytes_toclient":361,"start":"2026-12-04T12:41:01.409612+0000","src_ip":"192.168.90.107","dest_ip":"192.168.95.2","src_port":51064,"dest_port":502}}
+{"timestamp":"2026-12-04T12:41:01.478784+0000","flow_id":1477795354187878,"in_iface":"eth2","event_type":"alert","src_ip":"192.168.90.107","src_port":51064,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","pkt_src":"wire/pcap","tx_id":1,"alert":{"action":"allowed","gid":1,"signature_id":9000001,"rev":1,"signature":"GRFICS: Modbus Write Command Detected","category":"Misc activity","severity":3},"modbus":{"id":2,"request":{"transaction_id":11,"protocol_id":0,"unit_id":1,"function_raw":16,"function_code":"WrMultRegs","access_type":"WRITE | HOLDING | MULTIPLE | WRITE_MULTIPLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":1054,"quantity":1,"data":"\u0000\u0001"}},"response":{"transaction_id":11,"protocol_id":0,"unit_id":1,"function_raw":16,"function_code":"WrMultRegs","access_type":"WRITE | HOLDING | MULTIPLE | WRITE_MULTIPLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":1054,"data":1}}},"app_proto":"modbus","direction":"to_server","flow":{"pkts_toserver":6,"pkts_toclient":5,"bytes_toserver":443,"bytes_toclient":361,"start":"2026-12-04T12:41:01.409612+0000","src_ip":"192.168.90.107","dest_ip":"192.168.95.2","src_port":51064,"dest_port":502}}
+{"timestamp":"2026-12-04T12:41:57.110860+0000","flow_id":1498336160409781,"in_iface":"eth2","event_type":"alert","src_ip":"192.168.90.107","src_port":59408,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","pkt_src":"wire/pcap","tx_id":1,"alert":{"action":"allowed","gid":1,"signature_id":9900402,"rev":1,"signature":"CECY412: HMI Modbus Function Code 16 multiple register write","category":"Attempted Administrator Privilege Gain","severity":1},"modbus":{"id":2,"request":{"transaction_id":21,"protocol_id":0,"unit_id":1,"function_raw":16,"function_code":"WrMultRegs","access_type":"WRITE | HOLDING | MULTIPLE | WRITE_MULTIPLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":1054,"quantity":1,"data":"\u0000\u0000"}},"response":{"transaction_id":21,"protocol_id":0,"unit_id":1,"function_raw":16,"function_code":"WrMultRegs","access_type":"WRITE | HOLDING | MULTIPLE | WRITE_MULTIPLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":1054,"data":1}}},"app_proto":"modbus","direction":"to_server","flow":{"pkts_toserver":6,"pkts_toclient":4,"bytes_toserver":443,"bytes_toclient":295,"start":"2026-12-04T12:41:57.086714+0000","src_ip":"192.168.90.107","dest_ip":"192.168.95.2","src_port":59408,"dest_port":502}}
+{"timestamp":"2026-12-04T12:41:57.110860+0000","flow_id":1498336160409781,"in_iface":"eth2","event_type":"alert","src_ip":"192.168.90.107","src_port":59408,"dest_ip":"192.168.95.2","dest_port":502,"proto":"TCP","pkt_src":"wire/pcap","tx_id":1,"alert":{"action":"allowed","gid":1,"signature_id":9000001,"rev":1,"signature":"GRFICS: Modbus Write Command Detected","category":"Misc activity","severity":3},"modbus":{"id":2,"request":{"transaction_id":21,"protocol_id":0,"unit_id":1,"function_raw":16,"function_code":"WrMultRegs","access_type":"WRITE | HOLDING | MULTIPLE | WRITE_MULTIPLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":1054,"quantity":1,"data":"\u0000\u0000"}},"response":{"transaction_id":21,"protocol_id":0,"unit_id":1,"function_raw":16,"function_code":"WrMultRegs","access_type":"WRITE | HOLDING | MULTIPLE | WRITE_MULTIPLE","category":"PUBLIC_ASSIGNED","error_flags":"NONE","write":{"address":1054,"data":1}}},"app_proto":"modbus","direction":"to_server","flow":{"pkts_toserver":6,"pkts_toclient":4,"bytes_toserver":443,"bytes_toclient":295,"start":"2026-12-04T12:41:57.086714+0000","src_ip":"192.168.90.107","dest_ip":"192.168.95.2","src_port":59408,"dest_port":502}}
+
+===== RECENT FAST.LOG ALERTS =====
+12/01/2026-20:32:37.451118  [**] [1:9000001:1] GRFICS: Modbus Write Command Detected [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.90.107:35624 -> 192.168.95.2:502
+12/01/2026-20:32:44.379165  [**] [1:9000001:1] GRFICS: Modbus Write Command Detected [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.90.107:35624 -> 192.168.95.2:502
+12/01/2026-22:47:49.122819  [**] [1:9000001:1] GRFICS: Modbus Write Command Detected [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.90.107:35624 -> 192.168.95.2:502
+12/01/2026-22:47:53.106286  [**] [1:9000001:1] GRFICS: Modbus Write Command Detected [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.90.107:35624 -> 192.168.95.2:502
+12/01/2026-22:47:56.947765  [**] [1:9000001:1] GRFICS: Modbus Write Command Detected [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.90.107:35624 -> 192.168.95.2:502
+12/04/2026-12:41:01.478784  [**] [1:9900402:1] CECY412: HMI Modbus Function Code 16 multiple register write [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 192.168.90.107:51064 -> 192.168.95.2:502
+12/04/2026-12:41:01.478784  [**] [1:9000001:1] GRFICS: Modbus Write Command Detected [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.90.107:51064 -> 192.168.95.2:502
+12/04/2026-12:41:57.110860  [**] [1:9900402:1] CECY412: HMI Modbus Function Code 16 multiple register write [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 192.168.90.107:59408 -> 192.168.95.2:502
+12/04/2026-12:41:57.110860  [**] [1:9000001:1] GRFICS: Modbus Write Command Detected [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.90.107:59408 -> 192.168.95.2:502
