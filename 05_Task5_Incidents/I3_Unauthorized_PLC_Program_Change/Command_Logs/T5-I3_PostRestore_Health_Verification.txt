@@ -1,0 +1,24 @@
+Scenario 3 - Post-Restore Health Verification
+2026-12-04T19:04:47+03:00
+
+=== Active PLC Program ===
+287255.st
+
+=== Original PLC Program Hash ===
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /workdir/webserver/st_files/287255.st
+
+=== Container Status ===
+NAMES        STATUS
+wazuh        Up 6 hours
+zeek         Up 6 hours
+router       Up 6 hours (healthy)
+EWS          Up 5 hours (healthy)
+simulation   Up 5 hours (healthy)
+plc          Up 5 hours (healthy)
+HMI          Up 5 hours (healthy)
+
+=== HMI HTTP Status ===
+HTTP 200
+
+=== Simulation HTTP Status ===
+HTTP 200

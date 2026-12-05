@@ -1,0 +1,8 @@
+# Rule 1: Detect Modbus writes to the PLC from any source other than the authorized HMI.
+alert modbus !192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: Modbus write to PLC from non-HMI source"; modbus: access write; classtype:bad-unknown; sid:9900401; rev:1;)
+
+# Rule 2: Detect Function Code 16 writes from the HMI to the PLC.
+alert modbus 192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: HMI Modbus Function Code 16 multiple register write"; modbus: function 16; classtype:attempted-admin; sid:9900402; rev:1;)
+
+# Rule 3: Detect unauthorized TCP SYN attempts to the PLC.
+alert tcp !192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: Unauthorized TCP SYN attempt to PLC from non-HMI source"; flags:S; flow:to_server,stateless; classtype:attempted-recon; sid:9900403; rev:1;)

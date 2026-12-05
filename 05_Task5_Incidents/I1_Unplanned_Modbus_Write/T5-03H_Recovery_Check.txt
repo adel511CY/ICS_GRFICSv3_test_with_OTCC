@@ -1,0 +1,10 @@
+===== T5-03H RECOVERY CHECK =====
+2026-12-04T15:05:26+03:00
+
+===== CAPTURE PROCESS =====
+
+===== PCAP INSIDE ROUTER =====
+ls: cannot access '/tmp/T5-03H_HMI_PLC_ReadOnly_FC03.pcap': No such file or directory
+
+===== PCAP IN PROJECT =====
+ls: cannot access '/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/Captures/': No such file or directory

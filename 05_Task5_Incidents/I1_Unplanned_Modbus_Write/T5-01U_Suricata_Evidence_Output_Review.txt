@@ -1,0 +1,110 @@
+===== T5-01U: SURICATA EVIDENCE OUTPUT REVIEW =====
+2026-12-04T14:22:49+03:00
+===== SURICATA LOGGING CONFIGURATION =====
+78:outputs:
+79-  # a line based alerts log similar to Snort's fast.log
+80-  - fast:
+81-      enabled: yes
+82-      filename: fast.log
+83-      append: yes
+84-      #filetype: regular # 'regular', 'unix_stream' or 'unix_dgram'
+85-
+86-  # Alerts-only EVE log for Wazuh agent
+87-  - eve-log:
+88-      enabled: yes
+89-      filetype: regular
+90-      filename: alerts.json
+91-      types:
+92-        - alert
+93-
+94-  # Extensible Event Format (nicknamed EVE) event log in JSON format
+95-  - eve-log:
+96-      enabled: yes
+97-      filetype: regular #regular|syslog|unix_dgram|unix_stream|redis
+98-      filename: eve.json
+99-      # Enable for multi-threaded eve.json output; output files are amended with
+100-      # with an identifier, e.g., eve.9.json
+101-      #threaded: false
+102-      #prefix: "@cee: " # prefix to prepend to each log entry
+103-      # the following are valid when type: syslog above
+104-      #identity: "suricata"
+105-      #facility: local5
+106-      #level: Info ## possible levels: Emergency, Alert, Critical,
+107-                   ## Error, Warning, Notice, Info, Debug
+108-      #ethernet: no  # log ethernet header in events when available
+109-      #redis:
+110-      #  server: 127.0.0.1
+111-      #  port: 6379
+112-      #  async: true ## if redis replies are read asynchronously
+113-      #  mode: list ## possible values: list|lpush (default), rpush, channel|publish
+114-      #             ## lpush and rpush are using a Redis list. "list" is an alias for lpush
+115-      #             ## publish is using a Redis channel. "channel" is an alias for publish
+116-      #  key: suricata ## key or channel to use (default to suricata)
+117-      # Redis pipelining set up. This will enable to only do a query every
+118-      # 'batch-size' events. This should lower the latency induced by network
+119-      # connection at the cost of some memory. There is no flushing implemented
+120-      # so this setting should be reserved to high traffic Suricata deployments.
+121-      #  pipelining:
+122-      #    enabled: yes ## set enable to yes to enable query pipelining
+123-      #    batch-size: 10 ## number of entries to keep in buffer
+124-
+125-      # Include top level metadata. Default yes.
+126-      #metadata: no
+127-
+128-      # include the name of the input pcap file in pcap file processing mode
+129-      pcap-file: false
+130-
+131-      # Community Flow ID
+132-      # Adds a 'community_id' field to EVE records. These are meant to give
+133-      # records a predictable flow ID that can be used to match records to
+134-      # output of other tools such as Zeek (Bro).
+135-      #
+136-      # Takes a 'seed' that needs to be same across sensors and tools
+137-      # to make the id less predictable.
+138-
+139-      # enable/disable the community id feature.
+140-      community-id: false
+141-      # Seed value for the ID output. Valid values are 0-65535.
+142-      community-id-seed: 0
+143-
+144-      # HTTP X-Forwarded-For support by adding an extra field or overwriting
+145-      # the source or destination IP address (depending on flow direction)
+146-      # with the one reported in the X-Forwarded-For HTTP header. This is
+147-      # helpful when reviewing alerts for traffic that is being reverse
+148-      # or forward proxied.
+149-      xff:
+150-        enabled: no
+151-        # Two operation modes are available: "extra-data" and "overwrite".
+152-        mode: extra-data
+153-        # Two proxy deployments are supported: "reverse" and "forward". In
+154-        # a "reverse" deployment the IP address used is the last one, in a
+155-        # "forward" deployment the first IP address is used.
+156-        deployment: reverse
+157-        # Header name where the actual IP address will be reported. If more
+158-        # than one IP address is present, the last IP address will be the
+159-        # one taken into consideration.
+160-        header: X-Forwarded-For
+161-
+162-      types:
+163-        - alert:
+164-            # payload: yes             # enable dumping payload in Base64
+165-            # payload-buffer-size: 4kb # max size of payload buffer to output in eve-log
+166-            # payload-printable: yes   # enable dumping payload in printable (lossy) format
+167-            # packet: yes              # enable dumping of packet (without stream segments)
+168-            # metadata: no             # enable inclusion of app layer metadata with alert. Default yes
+
+===== SURICATA LOG DIRECTORY =====
+total 336M
+drwxr-xr-x. 1 root root  148 Nov 27 10:11 .
+drwxr-xr-x. 1 root root   94 Nov 27 10:11 ..
+-rw-r--r--. 1 root root  18K Dec  2 18:50 alerts.json
+-rw-r--r--. 1 root root 218M Dec  4 11:22 eve.json
+-rw-r--r--. 1 root root 3.8K Dec  2 18:50 fast.log
+-rw-r--r--. 1 root root 110M Dec  4 11:22 stats.log
+-rw-r--r--. 1 root root 295K Dec  4 10:34 suricata-stderr.log
+-rw-r--r--. 1 root root 6.4K Dec  4 10:34 suricata-stdout.log
+-rw-r--r--. 1 root root 427K Dec  4 10:34 suricata.log
+
+===== AVAILABLE ALERT FILES =====
+-rw-r--r--. 1 root root 3.8K Dec  2 18:50 /var/log/suricata/fast.log
+-rw-r--r--. 1 root root 218M Dec  4 11:22 /var/log/suricata/eve.json

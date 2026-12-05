@@ -1,0 +1,278 @@
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+
+
+
+
+
+
+
+
+<html>
+<head>
+  <title>
+    
+    Scada-LTS
+  </title>
+
+  <!-- Meta -->
+  <meta http-equiv="content-type" content="application/xhtml+xml;charset=utf-8"/>
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="Copyright" content="ScadaLTS &copy;2026"/>
+  <meta name="DESCRIPTION" content="ScadaLTS Software"/>
+  <meta name="KEYWORDS" content="ScadaLTS Software"/>
+
+  <!-- Style -->
+  <link rel="icon" href="images/favicon.ico"/>
+  <link rel="shortcut icon" href="images/favicon.ico"/>
+  <link href="assets/layout.css" type="text/css" rel="stylesheet"/>
+  
+  
+  
+  
+  
+    
+    
+      <link href="assets/common_DEFAULT.css" type="text/css" rel="stylesheet"/>
+    
+  
+  
+  <link rel="stylesheet" type="text/css" href="assets/user_styles.css"/>
+  
+
+  <style type="text/css">
+    #__header__alarmLevelImg {
+        height: 32px !important;
+        width: 32px !important;
+        vertical-align: middle !important;
+    }
+  </style>
+
+  <!-- Scripts -->
+  <script src="resources/fuscabr/fuscabr.js" defer></script>
+  <script type="text/javascript">
+  	var djConfig = { isDebug: false, extraLocale: ['en-us', 'nl', 'nl-nl', 'ja-jp', 'fi-fi', 'sv-se', 'zh-cn', 'zh-tw','xx'] };
+  	var ctxPath = "";
+  </script>
+  <!-- script type="text/javascript" src="http://o.aolcdn.com/dojo/0.4.2/dojo.js"></script -->
+  <script type="text/javascript" src="resources/dojo/dojo.js"></script>
+  <script type="text/javascript" src="resources/jQuery/jquery-1.10.2.min.js"></script>
+  
+  <script type="text/javascript">
+	var jQuery = $;
+	$ = null;
+  </script>
+  <script type="text/javascript" src="dwr/engine.js"></script>
+  <script type="text/javascript" src="dwr/util.js"></script>
+  <script type="text/javascript" src="dwr/interface/MiscDwr.js"></script>
+  <script type="text/javascript" src="resources/soundmanager2-nodebug-jsmin.js"></script>
+  <script type="text/javascript" src="resources/common.js"></script>
+  
+  
+  
+  <script type="text/javascript">
+    mango.i18n = function() {return {'common.alarmLevel.lifeSafety':"Life safety",'common.disabled':"Disabled",'header.mute':"Mute",'header.unmute':"Unmute",'common.alarmLevel.critical':"Critical",'js.help.loading':"Loading...",'js.help.related':"Related items",'js.disabledCed':"Disabled compound event detector",'js.help.lastUpdated':"Last updated",'js.email.addAddress':"Add address",'js.disabledSe':"Disabled scheduled event",'scheduledEvents.se':"Scheduled event",'js.help.error':"Error",'js.email.addUser':"Add user",'js.email.addMailingList':"Add mailing list",'js.email.noRecipForEmail':"No recipients to which to send test email",'common.access.set':"set",'common.access.read':"read",'common.sendTestEmail':"Send test email",'pointLinks.pointLink':"Point link",'js.disabledPointLink':"Disabled point link",'compoundDetectors.compoundEventDetector':"Compound event detector",'common.disabledToggle':"Disabled - click to enable",'common.alarmLevel.none':"None",'common.administrator':"Administrator",'common.enabledToggle':"Enabled - click to disable",'common.alarmLevel.urgent':"Urgent",'common.minimize':"Minimize",'js.email.noRecipients':"No recipients",'common.user':"User",'events.silence':"Silence",'js.email.testSent':"Test email has been sent",'common.maximize':"Maximize",'events.unsilence':"Unsilence",'common.alarmLevel.info':"Information"};}();
+  </script>
+  
+    <script type="text/javascript" src="resources/header.js"></script>
+    <script type="text/javascript">
+
+	    function loadjscssfile(filename, filetype){
+			if (filetype=="js"){ //if filename is a external JavaScript file
+	    		var fileref=document.createElement('script')
+	    		fileref.setAttribute("type","text/javascript")
+	    		fileref.setAttribute("src", filename)
+			} else if (filetype=="css"){ //if filename is an external CSS file
+	    		var fileref=document.createElement("link")
+	    		fileref.setAttribute("rel", "stylesheet")
+	    		fileref.setAttribute("type", "text/css")
+	    		fileref.setAttribute("href", filename)
+			}
+			if (typeof fileref!="undefined")
+	    		document.getElementsByTagName("head")[0].appendChild(fileref)
+		};
+
+      dwr.util.setEscapeHtml(false);
+      
+      
+
+      function setLocale(locale) {
+          MiscDwr.setLocale(locale, function() { window.location = window.location });
+      }
+
+      function setHomeUrl() {
+          MiscDwr.setHomeUrl(window.location.href, function() { alert("Home URL saved"); });
+      }
+
+      function goHomeUrl() {
+          MiscDwr.getHomeUrl(function(loc) { window.location = loc; });
+      }
+
+      function setFullscreenIfGraphicView() {
+        if(window.location.href.includes("views.shtm")) {
+          document.cookie = "fullScreen=yes";
+          checkFullScreen();
+        }
+      }
+
+    
+    </script>
+  
+</head>
+
+<body>
+
+<!-- mainHeader -->
+
+<div id="mainHeader">
+  
+
+<div class="logo-section">
+    <div class="logo-section--title">
+      <img id="logo" src="assets/logo.png" alt="Logo">
+      
+    </div>
+
+    
+  </div>
+
+  <div id="eventsRow">
+    <a href="events.shtm">
+      <span id="__header__alarmLevelDiv">
+        <img id="__header__alarmLevelImg" src="images/spacer.gif" alt="" border="0" title=""/>
+        <span id="__header__alarmLevelText"></span>
+      </span>
+    </a>
+  </div>
+
+  <div>
+    
+  </div>
+</div>
+
+<!-- subheader -->
+
+<div class="navHeader" id="subHeader">
+  <div>
+    <nav class="flex-default">
+      
+
+      
+
+      
+          <a href="login.htm"><img class="ptr"  src="images/control_play_blue.png" onmouseover="if (typeof hMD == 'function') hMD('Login', this);" onmouseout="if (typeof hMD == 'function') hMD();" border="0"/></a>
+      
+      <div id="headerMenuDescription" class="labelDiv" style="position:absolute;display:none;"></div>
+    </nav>
+  </div>
+
+  <div class="flex-default">
+    <div id="navbarUserInfo">
+      
+    </div>
+
+    <div id="navbarUserProperties" class="flex-default spacer">
+      
+
+      <div class="ptr" onmouseover="showMenu('localeEdit', -40, 10);">
+        <img class="ptr"  src="images/world.png" alt="Change language" title="Change language" border="0"/>
+        <div id="localeEdit" class="labelDiv navbar-dropdown--hidden" onmouseout="hideLayer(this)">
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div id="sltsContent" class="content">
+  
+  <script type="text/javascript">
+    compatible = false;
+     
+    function setFocus() {
+        $("username").focus();
+        BrowserDetect.init();
+        
+        $set("browser", BrowserDetect.browser +" "+ BrowserDetect.version +" on "+ BrowserDetect.OS);
+        
+        if (checkCombo(BrowserDetect.browser, BrowserDetect.version, BrowserDetect.OS)) {
+            $("browserImg").src = "images/accept.png";
+            show("okMsg");
+            compatible = true;
+        }
+        else {
+            $("browserImg").src = "images/thumb_down.png";
+            show("warnMsg");
+        }
+    }
+    
+    function nag() {
+        if (!compatible)
+            alert('NOTE: you may have problems with ScadaLTS because your browser is not officially supported. Please upgrade your browser.  ');
+    }
+  </script>
+
+  <div class="login-container">
+
+    <div class="login-browser">
+      <span id="browser">Checking your browser for compatibility...</span>
+      <img id="browserImg" src="images/magnifier.png" style="height: 10px;width: auto;"/>
+      <span id="okMsg" style="display:none">This browser is supported.</span>
+      <span id="warnMsg" style="display:none">Your browser may work with this product, but is not officially supported by Serotonin Software. We instead recommend the use of <a href="http://www.mozilla.com/" target="_blank">Firefox</a>, Chrome, or Internet Explorer 7</span>
+    </div>
+
+    <div class="login-box">
+      <form name="f" action="login.htm" method="post" onclick="nag()">
+
+        <div class="form-box">
+          <div class="formLabelRequired">User id</div>
+          <div class="formField">
+            <input id="username" type="text" name="username" value="" maxlength="40"/>
+          </div>
+        </div>
+
+        <div class="form-box">
+          <div class="formLabelRequired">Password</div>
+          <div class="formField">
+            <input id="password" type="password" name="password" value="" maxlength="20"/>
+          </div>
+        </div>
+
+        <div class="formError">
+            
+                <div class="error">
+                    Bad credentials
+                </div>
+            
+        </div>
+
+
+        <div class="login-button" align="center">
+          <input type="submit" value="Login"/>
+          <img class="ptr"  src="images/help.png" alt="Help" title="Help" onclick="help('welcomeToMango', this);" style="display:inline; width:auto; height: 16px; vertical-align:bottom; margin-bottom: 4px;" border="0"/>
+        </div>
+
+      </form>
+    </div>
+    
+  </div>
+
+</div>
+<div id="sltsFooter" class="footer">
+    <span>&copy;2012-2026 Scada-LTS All rights reserved.<span>
+</div>
+
+
+
+
+  <script type="text/javascript">dojo.addOnLoad(setFocus);</script>
+
+
+</body>
+</html>

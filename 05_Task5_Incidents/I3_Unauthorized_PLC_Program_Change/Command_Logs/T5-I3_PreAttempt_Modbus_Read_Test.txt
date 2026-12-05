@@ -1,0 +1,14 @@
+Scenario 3 - Pre-Attempt Modbus Read Baseline
+UTC: 2026-12-04T15:22:42.546467+00:00
+Operation: FC4 Read Input Register, address 1, quantity 1
+Unit ID: 247
+Write commands sent: NONE
+
+PASS | Feed 1 | 192.168.95.10:502 | Register 1 = 65535
+PASS | Feed 2 | 192.168.95.11:502 | Register 1 = 0
+PASS | Purge | 192.168.95.12:502 | Register 1 = 0
+PASS | Product | 192.168.95.13:502 | Register 1 = 50211
+PASS | Tank | 192.168.95.14:502 | Register 1 = 55309
+PASS | Analyzer | 192.168.95.15:502 | Register 1 = 31241
+
+End of read-only baseline test.

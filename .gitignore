@@ -1,0 +1,23 @@
+# Local secrets and credentials
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+
+# Authentication evidence that may contain credentials or session data
+**/*Default_Credential_Baseline*
+**/*Login_Page.html
+**/*Login_Response_Body.html
+**/*Error_Page.html
+
+# PLC backups and databases
+**/PLC_Backup/
+**/*.db
+**/*.db-journal
+**/*.dbg
+
+# Administrative backup copies
+00_Project_Admin/Change_Log_Pre*.csv
+00_Project_Admin/Change_Log_Before_Approval_Reconciliation*.csv

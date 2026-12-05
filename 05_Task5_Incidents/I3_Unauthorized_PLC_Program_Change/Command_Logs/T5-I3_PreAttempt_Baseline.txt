@@ -1,0 +1,24 @@
+===== SCENARIO 3 PRE-ATTEMPT BASELINE =====
+2026-12-04T17:19:31+03:00
+
+===== CONTAINER STATUS =====
+NAMES        STATUS
+wazuh        Up 4 hours
+zeek         Up 4 hours
+router       Up 4 hours (healthy)
+EWS          Up 4 hours (healthy)
+simulation   Up 4 hours (healthy)
+plc          Up 4 hours (healthy)
+HMI          Up 4 hours (healthy)
+
+===== PLC PROGRAM =====
+287255.st
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  /workdir/webserver/st_files/287255.st
+root          15      14 11 10:36 ?        00:25:45 ./core/openplc
+-rw-r--r--. 1 root root 0 Nov 11 23:05 /docker_persistent/persistent.file
+
+===== HMI HTTP =====
+HTTP 200
+
+===== SIMULATION HTTP =====
+HTTP 200

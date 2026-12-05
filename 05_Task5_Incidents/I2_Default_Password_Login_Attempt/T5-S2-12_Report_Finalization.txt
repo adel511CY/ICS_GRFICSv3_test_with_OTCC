@@ -1,0 +1,27 @@
+===== T5-S2-12: FINALIZE SCENARIO 2 REPORT =====
+2026-12-04T16:21:44+03:00
+
+===== HMI POST-TEST HEALTH =====
+Status=running Health=healthy
+
+===== HMI WEB RESPONSE (GET ONLY) =====
+HTTP_STATUS=302
+
+===== REMOVE TEMPORARY SESSION COOKIE =====
+Temporary session cookie file removed.
+
+===== REPORT COMPLETENESS =====
+ 131  842 /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/Incident_Report_Scenario2.md
+4:### 1. Incident Information
+18:### 2. Incident Description
+26:### 3. Timeline of Events
+37:### 4. Detection and Verification
+49:### 5. Evidence Collected
+69:### 6. Containment Actions
+79:### 7. Recovery Actions
+87:### 8. Root Cause and Analysis
+105:### 9. Lessons Learned
+115:### 10. Final Assessment
+
+===== REPORT CHECKSUM =====
+214eb28f78a66c0fc2781fcc8f301bdf52e3e73af83037194566d53897659588  /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/Incident_Report_Scenario2.md

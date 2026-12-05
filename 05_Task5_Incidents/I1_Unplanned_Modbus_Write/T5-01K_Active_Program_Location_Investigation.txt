@@ -1,0 +1,11 @@
+===== T5-01K: ACTIVE PROGRAM FILE LOCATION INVESTIGATION =====
+2026-12-04T14:05:08+03:00
+===== SEARCH FOR 287255 FILE =====
+/workdir/webserver/st_files/287255.st
+
+===== FILES MATCHING 287255 =====
+/workdir/webserver/st_files/287255.st
+
+===== OPENPLC RELATED PROCESSES =====
+root           1  0.0  0.0   3904  3012 ?        Ss   10:36   0:00 /bin/bash /workdir/start_openplc.sh
+root          15 11.4  0.0 239216  5952 ?        Sl   10:36   3:16 ./core/openplc

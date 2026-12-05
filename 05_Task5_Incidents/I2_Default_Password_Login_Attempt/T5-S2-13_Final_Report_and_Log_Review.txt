@@ -1,0 +1,68 @@
+===== T5-S2-13: FINAL REPORT AND CHANGE LOG REVIEW =====
+2026-12-04T16:22:58+03:00
+
+===== REPORT SECTIONS =====
+4:### 1. Incident Information
+18:### 2. Incident Description
+26:### 3. Timeline of Events
+37:### 4. Detection and Verification
+49:### 5. Evidence Collected
+69:### 6. Containment Actions
+79:### 7. Recovery Actions
+87:### 8. Root Cause and Analysis
+105:### 9. Lessons Learned
+115:### 10. Final Assessment
+
+===== REPORT FINAL ASSESSMENT =====
+- Wazuh should have an appropriate decoder and rule for failed HMI authentication events.
+- Duplicate log collection configuration should be reviewed.
+- Monitoring verification should distinguish between collecting access logs and generating security alerts.
+- Passwords and session tokens must not be stored in incident reports.
+
+### 10. Final Assessment
+
+Scenario 2 was completed.
+
+- Previous default credentials identified: PASS
+- HMI login attempt performed once: PASS
+- Old default credentials rejected: PASS
+- Bad credentials response verified: PASS
+- Tomcat access log recorded HTTP 302: PASS
+- Dedicated Wazuh authentication alert: NOT OBSERVED
+- HMI account configuration unchanged: PASS
+
+The exercise confirmed that the previous default credentials could no longer authenticate to the HMI.
+
+A Wazuh authentication monitoring gap was identified and documented for remediation.
+
+Final Scenario Status: COMPLETED WITH MONITORING GAP.
+
+===== SCENARIO 2 EVIDENCE INVENTORY =====
+Incident_Report_Scenario2.md | 5969 bytes
+T5-S2-01_ReadOnly_Precheck.txt | 745 bytes
+T5-S2-02_Login_HTTP_Headers.txt | 280 bytes
+T5-S2-02_Login_Page.html | 9005 bytes
+T5-S2-02_Login_Page_Inspection.txt | 3404 bytes
+T5-S2-03_Default_Login_Reference_Inspection.txt | 26355 bytes
+T5-S2-04_Default_Credential_Baseline.txt | 1476 bytes
+T5-S2-05_Redacted_Old_Credential_Reference.txt | 321 bytes
+T5-S2-06_Original_Evidence_Locator.txt | 1792 bytes
+T5-S2-08_PreAttempt_Logging_Baseline.txt | 7697 bytes
+T5-S2-09_Default_Login_Attempt.txt | 13205 bytes
+T5-S2-09_Login_Response_Body.html | 0 bytes
+T5-S2-09_Login_Response_Headers.txt | 163 bytes
+T5-S2-10_Error_Page_Headers.txt | 205 bytes
+T5-S2-10_Error_Page.html | 9113 bytes
+T5-S2-10_Rejection_and_Monitoring_Verification.txt | 3610 bytes
+T5-S2-11_Authentication_Logging_Gap_Investigation.txt | 4619 bytes
+T5-S2-12_Report_Finalization.txt | 987 bytes
+T5-S2-13_Final_Report_and_Log_Review.txt | 1436 bytes
+
+===== CHANGE LOG CURRENT LAST ROWS =====
+2026-11-30,Change Firewall administrator password,Remove default credentials identified during Task 2.6,عادل عوض المقاطي,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+2026-12-01,Change EWS engineer account password,Strengthen the Engineering Workstation account credentials,عادل عوض المقاطي,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,passwd reported password updated successfully; T3-52 confirmed password status P and EWS running. New password not recorded.
+2026-12-02,Allow EWS Wazuh Agent communication with Wazuh Manager on TCP 1514 and 1515,Enable authenticated Wazuh agent enrollment and ongoing communication while preserving least-privilege network access,عادل عوض المقاطي,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,Approved by all three team members under CR-T4-WAZUH-01. Not yet applied; firewall backup and implementation pending.
+2026-12-04,Controlled Scenario 1 exercise: single HMI-originated Modbus FC16 write to PLC TEST_INT (%MW30 / Modbus address 1054),"Validate Suricata SID 9900402 detection of an HMI-to-PLC Function Code 16 write, limited to one dedicated test register and excluding process setpoints, coils and outputs.",محمد الحسن الفرج,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,CR-T5-I1-01 — Completed successfully on 2026-12-04. FC16 write to TEST_INT (Modbus register 1054) detected by Suricata SID 9900402 and GRFICS SID 9000001. Original value 0 restored and verified. PCAP and Incident Report saved under 05_Task5_Incidents/I1_Unplanned_Modbus_Write. Suricata operated in alert-only mode; no automatic blocking. Status: Completed.
+
+===== HMI HEALTH =====
+Status=running Health=healthy

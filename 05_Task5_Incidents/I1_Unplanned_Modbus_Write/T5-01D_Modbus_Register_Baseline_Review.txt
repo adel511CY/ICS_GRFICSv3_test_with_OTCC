@@ -1,0 +1,519 @@
+===== T5-01D: MODBUS REGISTER AND BASELINE EVIDENCE REVIEW =====
+2026-12-04T13:50:38+03:00
+
+===== PLC MODBUS REGISTER MAP =====
+===== T4-03V PLC MODBUS REGISTER MAP REVIEW =====
+2026-12-02T01:39:44+03:00
+===== MODBUS CONFIGURATION =====
+Num_Devices = "6"
+Polling_Period = "100"
+Timeout = "1000"
+# ------------
+#   DEVICE 0
+# ------------
+device0.name = "Feed 1"
+device0.slave_id = "247"
+device0.protocol = "TCP"
+device0.address = "192.168.95.10"
+device0.IP_Port = "502"
+device0.RTU_Baud_Rate = "115200"
+device0.RTU_Parity = "None"
+device0.RTU_Data_Bits = "8"
+device0.RTU_Stop_Bits = "1"
+device0.RTU_TX_Pause = "0"
+
+device0.Discrete_Inputs_Start = "0"
+device0.Discrete_Inputs_Size = "0"
+device0.Coils_Start = "0"
+device0.Coils_Size = "0"
+device0.Input_Registers_Start = "1"
+device0.Input_Registers_Size = "2"
+device0.Holding_Registers_Read_Start = "0"
+device0.Holding_Registers_Read_Size = "0"
+device0.Holding_Registers_Start = "1"
+device0.Holding_Registers_Size = "1"
+
+# ------------
+#   DEVICE 1
+# ------------
+device1.name = "Feed 2"
+device1.slave_id = "247"
+device1.protocol = "TCP"
+device1.address = "192.168.95.11"
+device1.IP_Port = "502"
+device1.RTU_Baud_Rate = "115200"
+device1.RTU_Parity = "None"
+device1.RTU_Data_Bits = "8"
+device1.RTU_Stop_Bits = "1"
+device1.RTU_TX_Pause = "0"
+
+device1.Discrete_Inputs_Start = "0"
+device1.Discrete_Inputs_Size = "0"
+device1.Coils_Start = "0"
+device1.Coils_Size = "0"
+device1.Input_Registers_Start = "1"
+device1.Input_Registers_Size = "2"
+device1.Holding_Registers_Read_Start = "0"
+device1.Holding_Registers_Read_Size = "0"
+device1.Holding_Registers_Start = "1"
+device1.Holding_Registers_Size = "1"
+
+# ------------
+#   DEVICE 2
+# ------------
+device2.name = "Purge"
+device2.slave_id = "247"
+device2.protocol = "TCP"
+device2.address = "192.168.95.12"
+device2.IP_Port = "502"
+device2.RTU_Baud_Rate = "115200"
+device2.RTU_Parity = "None"
+device2.RTU_Data_Bits = "8"
+device2.RTU_Stop_Bits = "1"
+device2.RTU_TX_Pause = "0"
+
+device2.Discrete_Inputs_Start = "0"
+device2.Discrete_Inputs_Size = "0"
+device2.Coils_Start = "0"
+device2.Coils_Size = "0"
+device2.Input_Registers_Start = "1"
+device2.Input_Registers_Size = "2"
+device2.Holding_Registers_Read_Start = "0"
+device2.Holding_Registers_Read_Size = "0"
+device2.Holding_Registers_Start = "1"
+device2.Holding_Registers_Size = "1"
+
+# ------------
+#   DEVICE 3
+# ------------
+device3.name = "Product"
+device3.slave_id = "247"
+device3.protocol = "TCP"
+device3.address = "192.168.95.13"
+device3.IP_Port = "502"
+device3.RTU_Baud_Rate = "115200"
+device3.RTU_Parity = "None"
+device3.RTU_Data_Bits = "8"
+device3.RTU_Stop_Bits = "1"
+device3.RTU_TX_Pause = "0"
+
+device3.Discrete_Inputs_Start = "0"
+device3.Discrete_Inputs_Size = "0"
+device3.Coils_Start = "0"
+device3.Coils_Size = "0"
+device3.Input_Registers_Start = "1"
+device3.Input_Registers_Size = "2"
+device3.Holding_Registers_Read_Start = "0"
+device3.Holding_Registers_Read_Size = "0"
+device3.Holding_Registers_Start = "1"
+device3.Holding_Registers_Size = "1"
+
+# ------------
+#   DEVICE 4
+# ------------
+device4.name = "Tank"
+device4.slave_id = "247"
+device4.protocol = "TCP"
+device4.address = "192.168.95.14"
+device4.IP_Port = "502"
+device4.RTU_Baud_Rate = "115200"
+device4.RTU_Parity = "None"
+device4.RTU_Data_Bits = "8"
+device4.RTU_Stop_Bits = "1"
+device4.RTU_TX_Pause = "0"
+
+device4.Discrete_Inputs_Start = "0"
+device4.Discrete_Inputs_Size = "0"
+device4.Coils_Start = "0"
+device4.Coils_Size = "0"
+device4.Input_Registers_Start = "1"
+device4.Input_Registers_Size = "2"
+device4.Holding_Registers_Read_Start = "0"
+device4.Holding_Registers_Read_Size = "0"
+device4.Holding_Registers_Start = "1"
+device4.Holding_Registers_Size = "1"
+
+# ------------
+#   DEVICE 5
+# ------------
+device5.name = "Analyzer"
+device5.slave_id = "247"
+device5.protocol = "TCP"
+device5.address = "192.168.95.15"
+device5.IP_Port = "502"
+device5.RTU_Baud_Rate = "115200"
+device5.RTU_Parity = "None"
+device5.RTU_Data_Bits = "8"
+device5.RTU_Stop_Bits = "1"
+device5.RTU_TX_Pause = "0"
+
+device5.Discrete_Inputs_Start = "0"
+device5.Discrete_Inputs_Size = "0"
+device5.Coils_Start = "0"
+device5.Coils_Size = "0"
+device5.Input_Registers_Start = "1"
+device5.Input_Registers_Size = "3"
+device5.Holding_Registers_Read_Start = "0"
+device5.Holding_Registers_Read_Size = "0"
+device5.Holding_Registers_Start = "1"
+device5.Holding_Registers_Size = "1"
+===== TEST REGISTER DECLARATION =====
+153-    test_real : REAL;
+154-  END_VAR
+155-  VAR
+156:    test_int AT %MW30 : UINT;
+157-    run_bit AT %QX5.0 : BOOL := TRUE;
+158-    manual_mode AT %QX0.0 : BOOL := FALSE;
+159-    f1_manual_sp AT %QW10 : UINT := 0;
+
+===== OPENPLC MODBUS SERVER MAPPING =====
+===== T4-03W OPENPLC MODBUS SERVER MAPPING =====
+2026-12-02T01:40:33+03:00
+===== MODBUS SOURCE FILES =====
+/workdir/webserver/core/interactive_server.cpp
+/workdir/webserver/core/modbus.cpp
+/workdir/webserver/core/modbus_master.cpp
+/workdir/webserver/core/server.cpp
+===== MODBUS MEMORY MAPPING REFERENCES =====
+/workdir/webserver/core/dnp3.cpp:225:    // Update Holding Registers (Analog Output) - changed to support offsets (yurgen1975)
+/workdir/webserver/core/dnp3.cpp:229:    // Update Holding registers for memory
+/workdir/webserver/core/dnp3.cpp:237:    // Update Holding registers for 32 b memory
+/workdir/webserver/core/dnp3.cpp:245:    // Update Holding registers for 64 b memory
+/workdir/webserver/core/hardware_layers/psm.cpp:194:// Write analog outputs to PSM through Modbus Write Holding Register function
+/workdir/webserver/core/modbus.cpp:49:#define MB_FC_READ_HOLDING_REGISTERS    3
+/workdir/webserver/core/modbus.cpp:196:        ModbusError(buffer, ERR_ILLEGAL_DATA_ADDRESS);
+/workdir/webserver/core/modbus.cpp:263:        ModbusError(buffer, ERR_ILLEGAL_DATA_ADDRESS);
+/workdir/webserver/core/modbus.cpp:308:// Implementation of Modbus/TCP Read Holding Registers
+/workdir/webserver/core/modbus.cpp:329:        ModbusError(buffer, ERR_ILLEGAL_DATA_ADDRESS);
+/workdir/webserver/core/modbus.cpp:470:        ModbusError(buffer, ERR_ILLEGAL_DATA_ADDRESS);
+/workdir/webserver/core/modbus.cpp:633:// Implementation of Modbus/TCP Write Holding Register
+/workdir/webserver/core/modbus.cpp:1135:    //****************** Read Holding Registers ******************
+/workdir/webserver/core/modbus.cpp:1136:    else if(buffer[7] == MB_FC_READ_HOLDING_REGISTERS)
+/workdir/webserver/core/modbus_master.cpp:81:    struct MB_address holding_registers;
+/workdir/webserver/core/modbus_master.cpp:289:                    else if (!strncmp(functionType, "Holding_Registers_Read_Start", 28))
+/workdir/webserver/core/modbus_master.cpp:295:                    else if (!strncmp(functionType, "Holding_Registers_Read_Size", 27))
+/workdir/webserver/core/modbus_master.cpp:301:                    else if (!strncmp(functionType, "Holding_Registers_Start", 23))
+/workdir/webserver/core/modbus_master.cpp:305:                        mb_devices[deviceNumber].holding_registers.start_address = atoi(temp_buffer);
+/workdir/webserver/core/modbus_master.cpp:307:                    else if (!strncmp(functionType, "Holding_Registers_Size", 22))
+/workdir/webserver/core/modbus_master.cpp:311:                        mb_devices[deviceNumber].holding_registers.num_regs = atoi(temp_buffer);
+/workdir/webserver/core/modbus_master.cpp:343:        printf("HR Start: %d\n", mb_devices[i].holding_registers.start_address);
+/workdir/webserver/core/modbus_master.cpp:344:        printf("HR Size: %d\n", mb_devices[i].holding_registers.num_regs);
+/workdir/webserver/core/modbus_master.cpp:408:                    int_output_index += (mb_devices[i].holding_registers.num_regs);
+/workdir/webserver/core/modbus_master.cpp:438:                    int return_val = modbus_read_input_bits(mb_devices[i].mb_ctx, mb_devices[i].discrete_inputs.start_address,
+/workdir/webserver/core/modbus_master.cpp:483:                    int return_val = modbus_write_bits(mb_devices[i].mb_ctx, mb_devices[i].coils.start_address, mb_devices[i].coils.num_regs, tempBuff);
+/workdir/webserver/core/modbus_master.cpp:507:                    int return_val = modbus_read_input_registers(    mb_devices[i].mb_ctx, mb_devices[i].input_registers.start_address,
+/workdir/webserver/core/modbus_master.cpp:536:                //Read holding registers
+/workdir/webserver/core/modbus_master.cpp:543:                    int return_val = modbus_read_registers(mb_devices[i].mb_ctx, mb_devices[i].holding_read_registers.start_address,
+/workdir/webserver/core/modbus_master.cpp:552:                        sprintf(log_msg, "Modbus Read Holding Registers failed on MB device %s: %s\n", mb_devices[i].dev_name, modbus_strerror(errno));
+/workdir/webserver/core/modbus_master.cpp:571:                //Write holding registers
+/workdir/webserver/core/modbus_master.cpp:572:                if (mb_devices[i].holding_registers.num_regs != 0)
+/workdir/webserver/core/modbus_master.cpp:576:                    tempBuff = (uint16_t *)malloc(2*mb_devices[i].holding_registers.num_regs);
+/workdir/webserver/core/modbus_master.cpp:579:                    for (int j = 0; j < mb_devices[i].holding_registers.num_regs; j++)
+/workdir/webserver/core/modbus_master.cpp:587:                    int return_val = modbus_write_registers(mb_devices[i].mb_ctx, mb_devices[i].holding_registers.start_address,
+/workdir/webserver/core/modbus_master.cpp:588:                                                            mb_devices[i].holding_registers.num_regs, tempBuff);
+/workdir/webserver/core/modbus_master.cpp:597:                        sprintf(log_msg, "Modbus Write Holding Registers failed on MB device %s: %s\n", mb_devices[i].dev_name, modbus_strerror(errno));
+/workdir/webserver/core/modbus_master.cpp:622:            mb_devices[i].mb_ctx = modbus_new_tcp(mb_devices[i].dev_address, mb_devices[i].ip_port);
+/workdir/webserver/core/modbus_master.cpp:649:                mb_devices[i].mb_ctx = modbus_new_rtu(mb_devices[i].dev_address, mb_devices[i].rtu_baud,
+/workdir/webserver/core/pccc.cpp:43:#define MIN_16B_RANGE                   1024 //Holding Register Size 16bit (memory)
+/workdir/webserver/core/pccc.cpp:44:#define MAX_16B_RANGE                   2047 //Holding Register Size 16bit (memory)
+/workdir/webserver/core/pccc.cpp:45:#define MAX_32B_RANGE                   2047 //Holding Register Size 32bit (memory)
+/workdir/webserver/core/pccc.cpp:211:    //****************** Read Holding Registers[PURE, 16Bit Mem, 32bit MEM] ******************//
+/workdir/webserver/core/pccc.cpp:395:// Implementation of PCCC Read Holding Registers
+/workdir/webserver/core/pccc.cpp:489:        //ModbusError(buffer, ERR_ILLEGAL_DATA_ADDRESS);
+/workdir/webserver/core/pccc.cpp:527:// Implementation of PCCC Write Holding Register
+/workdir/webserver/core/oplc_snap7.cpp:827:    memset(&DB1002, 0, sizeof(DB1002));     // %MW 
+
+===== HOLDING REGISTER MAPPING =====
+===== T4-03X OPENPLC HOLDING REGISTER MAPPING =====
+2026-12-02T01:41:18+03:00
+===== HOLDING REGISTER READ HANDLER =====
+    }
+    else
+    {
+        MessageLength = ByteDataLength + 9;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Implementation of Modbus/TCP Read Holding Registers
+//-----------------------------------------------------------------------------
+void ReadHoldingRegisters(unsigned char *buffer, int bufferSize)
+{
+    int Start, WordDataLength, ByteDataLength;
+    int mb_error = ERR_NONE;
+
+    //this request must have at least 12 bytes. If it doesn't, it's a corrupted message
+    if (bufferSize < 12)
+    {
+        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+        return;
+    }
+
+    Start = word(buffer[8],buffer[9]);
+    WordDataLength = word(buffer[10],buffer[11]);
+    ByteDataLength = WordDataLength * 2;
+
+    //asked for too many registers
+    if (ByteDataLength > 255)
+    {
+        ModbusError(buffer, ERR_ILLEGAL_DATA_ADDRESS);
+        return;
+    }
+
+    //preparing response
+    buffer[4] = highByte(ByteDataLength + 3);
+    buffer[5] = lowByte(ByteDataLength + 3); //Number of bytes after this one
+    buffer[8] = ByteDataLength;     //Number of bytes of data
+
+    pthread_mutex_lock(&bufferLock);
+    for(int i = 0; i < WordDataLength; i++)
+    {
+        int position = Start + i;
+        if (position < MIN_16B_RANGE)  
+        {
+            if (int_output[position] != NULL)
+            {
+                buffer[ 9 + i * 2] = highByte(*int_output[position]);
+                buffer[10 + i * 2] = lowByte(*int_output[position]);
+            }
+            else
+            {
+                buffer[ 9 + i * 2] = 0;
+                buffer[10 + i * 2] = 0;
+            }
+        }
+        //accessing memory
+        //16-bit registers
+        else if (position >= MIN_16B_RANGE && position <= MAX_16B_RANGE)
+        {
+            if (int_memory[position - MIN_16B_RANGE] != NULL)
+            {
+                buffer[ 9 + i * 2] = highByte(*int_memory[position - MIN_16B_RANGE]);
+                buffer[10 + i * 2] = lowByte(*int_memory[position - MIN_16B_RANGE]);
+            }
+            else
+            {
+                buffer[ 9 + i * 2] = 0;
+                buffer[10 + i * 2] = 0;
+            }
+        }
+        //32-bit registers
+===== HOLDING REGISTER WRITE HANDLER =====
+
+
+//-----------------------------------------------------------------------------
+// Implementation of Modbus/TCP Write Holding Register
+//-----------------------------------------------------------------------------
+void WriteRegister(unsigned char *buffer, int bufferSize)
+{
+    int Start;
+    int mb_error = ERR_NONE;
+
+    //this request must have at least 12 bytes. If it doesn't, it's a corrupted message
+    if (bufferSize < 12)
+    {
+        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+        return;
+    }
+
+    Start = word(buffer[8],buffer[9]);
+
+    pthread_mutex_lock(&bufferLock);
+    mb_error = writeToRegisterWithoutLocking(Start, word(buffer[10], buffer[11]));
+    pthread_mutex_unlock(&bufferLock);
+
+    if (mb_error != ERR_NONE)
+    {
+        ModbusError(buffer, mb_error);
+    }
+    else
+    {
+        buffer[4] = 0;
+        buffer[5] = 6; //Number of bytes after this one.
+        MessageLength = 12;
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Implementation of Modbus/TCP Write Multiple Coils
+//-----------------------------------------------------------------------------
+void WriteMultipleCoils(unsigned char *buffer, int bufferSize)
+{
+    int Start, ByteDataLength, CoilDataLength;
+    int mb_error = ERR_NONE;
+
+    //this request must have at least 12 bytes. If it doesn't, it's a corrupted message
+    if (bufferSize < 12)
+    {
+        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+        return;
+    }
+
+    Start = word(buffer[8],buffer[9]);
+    CoilDataLength = word(buffer[10],buffer[11]);
+    ByteDataLength = CoilDataLength / 8;
+    if(ByteDataLength * 8 < CoilDataLength) ByteDataLength++;
+
+    //this request must have all the bytes it wants to write. If it doesn't, it's a corrupted message
+    if ( (bufferSize < (13 + ByteDataLength)) || (buffer[12] != ByteDataLength) )
+    {
+        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+        return;
+    }
+
+    //preparing response
+    buffer[4] = 0;
+    buffer[5] = 6; //Number of bytes after this one.
+
+    pthread_mutex_lock(&bufferLock);
+    for(int i = 0; i < ByteDataLength ; i++)
+    {
+        for(int j = 0; j < 8; j++)
+        {
+            int position = Start + i * 8 + j;
+            if (position < MAX_COILS)
+            {
+                if (bool_output[position/8][position%8] != NULL) *bool_output[position/8][position%8] = bitRead(buffer[13 + i], j);
+            }
+            else //invalid address
+            {
+                mb_error = ERR_ILLEGAL_DATA_ADDRESS;
+            }
+        }
+
+===== CONFIRMED MODBUS WRITE ADDRESS =====
+===== T4-03Z CONFIRM MODBUS WRITE ADDRESS =====
+2026-12-02T01:42:59+03:00
+/workdir/webserver/core/modbus.cpp-563-        MessageLength = 12;
+/workdir/webserver/core/modbus.cpp-564-    }
+/workdir/webserver/core/modbus.cpp-565-}
+/workdir/webserver/core/modbus.cpp-566-
+/workdir/webserver/core/modbus.cpp-567-/**
+/workdir/webserver/core/modbus.cpp-568- * @brief Write a word to a register at the given position. The caller must hold the `bufferLock`.
+/workdir/webserver/core/modbus.cpp-569- *
+/workdir/webserver/core/modbus.cpp-570- * @param position The position of the register.
+/workdir/webserver/core/modbus.cpp-571- * @param value The word to write to the register.
+/workdir/webserver/core/modbus.cpp-572- *
+/workdir/webserver/core/modbus.cpp-573- * @return An error code, if an error occurred.
+/workdir/webserver/core/modbus.cpp-574- */
+/workdir/webserver/core/modbus.cpp:575:int writeToRegisterWithoutLocking(int position, uint16_t value)
+/workdir/webserver/core/modbus.cpp-576-{
+/workdir/webserver/core/modbus.cpp-577-    //analog outputs
+/workdir/webserver/core/modbus.cpp-578-    if (position < MIN_16B_RANGE) 
+/workdir/webserver/core/modbus.cpp-579-    {
+/workdir/webserver/core/modbus.cpp-580-        if (int_output[position] != NULL) *int_output[position] = value;
+/workdir/webserver/core/modbus.cpp-581-    }
+/workdir/webserver/core/modbus.cpp-582-    //accessing memory
+/workdir/webserver/core/modbus.cpp-583-    //16-bit registers
+/workdir/webserver/core/modbus.cpp-584-    else if (position >= MIN_16B_RANGE && position <= MAX_16B_RANGE)
+/workdir/webserver/core/modbus.cpp-585-    {
+/workdir/webserver/core/modbus.cpp-586-        if (int_memory[position - MIN_16B_RANGE] != NULL) *int_memory[position - MIN_16B_RANGE] = value;
+/workdir/webserver/core/modbus.cpp-587-    }
+--
+/workdir/webserver/core/modbus.cpp-638-    int mb_error = ERR_NONE;
+/workdir/webserver/core/modbus.cpp-639-
+/workdir/webserver/core/modbus.cpp-640-    //this request must have at least 12 bytes. If it doesn't, it's a corrupted message
+/workdir/webserver/core/modbus.cpp-641-    if (bufferSize < 12)
+/workdir/webserver/core/modbus.cpp-642-    {
+/workdir/webserver/core/modbus.cpp-643-        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+/workdir/webserver/core/modbus.cpp-644-        return;
+/workdir/webserver/core/modbus.cpp-645-    }
+/workdir/webserver/core/modbus.cpp-646-
+/workdir/webserver/core/modbus.cpp-647-    Start = word(buffer[8],buffer[9]);
+/workdir/webserver/core/modbus.cpp-648-
+/workdir/webserver/core/modbus.cpp-649-    pthread_mutex_lock(&bufferLock);
+/workdir/webserver/core/modbus.cpp:650:    mb_error = writeToRegisterWithoutLocking(Start, word(buffer[10], buffer[11]));
+/workdir/webserver/core/modbus.cpp-651-    pthread_mutex_unlock(&bufferLock);
+/workdir/webserver/core/modbus.cpp-652-
+/workdir/webserver/core/modbus.cpp-653-    if (mb_error != ERR_NONE)
+/workdir/webserver/core/modbus.cpp-654-    {
+/workdir/webserver/core/modbus.cpp-655-        ModbusError(buffer, mb_error);
+/workdir/webserver/core/modbus.cpp-656-    }
+/workdir/webserver/core/modbus.cpp-657-    else
+/workdir/webserver/core/modbus.cpp-658-    {
+/workdir/webserver/core/modbus.cpp-659-        buffer[4] = 0;
+/workdir/webserver/core/modbus.cpp-660-        buffer[5] = 6; //Number of bytes after this one.
+/workdir/webserver/core/modbus.cpp-661-        MessageLength = 12;
+/workdir/webserver/core/modbus.cpp-662-    }
+--
+/workdir/webserver/core/modbus.cpp-746-        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+/workdir/webserver/core/modbus.cpp-747-        return;
+/workdir/webserver/core/modbus.cpp-748-    }
+/workdir/webserver/core/modbus.cpp-749-
+/workdir/webserver/core/modbus.cpp-750-    //preparing response
+/workdir/webserver/core/modbus.cpp-751-    buffer[4] = 0;
+/workdir/webserver/core/modbus.cpp-752-    buffer[5] = 6; //Number of bytes after this one.
+/workdir/webserver/core/modbus.cpp-753-
+/workdir/webserver/core/modbus.cpp-754-    pthread_mutex_lock(&bufferLock);
+/workdir/webserver/core/modbus.cpp-755-    for(int i = 0; i < WordDataLength; i++)
+/workdir/webserver/core/modbus.cpp-756-    {
+/workdir/webserver/core/modbus.cpp-757-        int position = Start + i;
+/workdir/webserver/core/modbus.cpp:758:        int error = writeToRegisterWithoutLocking(position, word(buffer[13 + i * 2], buffer[14 + i * 2]));
+/workdir/webserver/core/modbus.cpp-759-        if (error != ERR_NONE)
+/workdir/webserver/core/modbus.cpp-760-        {
+/workdir/webserver/core/modbus.cpp-761-            mb_error = error;
+/workdir/webserver/core/modbus.cpp-762-        }
+/workdir/webserver/core/modbus.cpp-763-    }
+/workdir/webserver/core/modbus.cpp-764-    pthread_mutex_unlock(&bufferLock);
+/workdir/webserver/core/modbus.cpp-765-
+/workdir/webserver/core/modbus.cpp-766-    if (mb_error != ERR_NONE)
+/workdir/webserver/core/modbus.cpp-767-    {
+/workdir/webserver/core/modbus.cpp-768-        ModbusError(buffer, mb_error);
+/workdir/webserver/core/modbus.cpp-769-    }
+/workdir/webserver/core/modbus.cpp-770-    else
+--
+/workdir/webserver/core/modbus.cpp-563-        MessageLength = 12;
+/workdir/webserver/core/modbus.cpp-564-    }
+/workdir/webserver/core/modbus.cpp-565-}
+/workdir/webserver/core/modbus.cpp-566-
+/workdir/webserver/core/modbus.cpp-567-/**
+/workdir/webserver/core/modbus.cpp-568- * @brief Write a word to a register at the given position. The caller must hold the `bufferLock`.
+/workdir/webserver/core/modbus.cpp-569- *
+/workdir/webserver/core/modbus.cpp-570- * @param position The position of the register.
+/workdir/webserver/core/modbus.cpp-571- * @param value The word to write to the register.
+/workdir/webserver/core/modbus.cpp-572- *
+/workdir/webserver/core/modbus.cpp-573- * @return An error code, if an error occurred.
+/workdir/webserver/core/modbus.cpp-574- */
+/workdir/webserver/core/modbus.cpp:575:int writeToRegisterWithoutLocking(int position, uint16_t value)
+/workdir/webserver/core/modbus.cpp-576-{
+/workdir/webserver/core/modbus.cpp-577-    //analog outputs
+/workdir/webserver/core/modbus.cpp-578-    if (position < MIN_16B_RANGE) 
+/workdir/webserver/core/modbus.cpp-579-    {
+/workdir/webserver/core/modbus.cpp-580-        if (int_output[position] != NULL) *int_output[position] = value;
+/workdir/webserver/core/modbus.cpp-581-    }
+/workdir/webserver/core/modbus.cpp-582-    //accessing memory
+/workdir/webserver/core/modbus.cpp-583-    //16-bit registers
+/workdir/webserver/core/modbus.cpp-584-    else if (position >= MIN_16B_RANGE && position <= MAX_16B_RANGE)
+
+===== TEST REGISTER POINTER =====
+===== T4-04A TEST REGISTER POINTER VERIFICATION =====
+2026-12-02T01:43:58+03:00
+===== GENERATED PROGRAM REFERENCES =====
+/workdir/webserver/core/POUS.c-296-  __INIT_LOCATED(INT,__MW29,data__->HMI_PRODUCT_FLOW,retain)
+/workdir/webserver/core/POUS.c-297-  __INIT_LOCATED_VALUE(data__->HMI_PRODUCT_FLOW,0)
+/workdir/webserver/core/POUS.c-298-  __INIT_VAR(data__->TEST_REAL,0,retain)
+/workdir/webserver/core/POUS.c:299:  __INIT_LOCATED(UINT,__MW30,data__->TEST_INT,retain)
+/workdir/webserver/core/POUS.c:300:  __INIT_LOCATED_VALUE(data__->TEST_INT,0)
+/workdir/webserver/core/POUS.c-301-  __INIT_LOCATED(BOOL,__QX5_0,data__->RUN_BIT,retain)
+/workdir/webserver/core/POUS.c-302-  __INIT_LOCATED_VALUE(data__->RUN_BIT,__BOOL_LITERAL(TRUE))
+/workdir/webserver/core/POUS.c-303-  __INIT_LOCATED(BOOL,__QX0_0,data__->MANUAL_MODE,retain)
+--
+/workdir/webserver/core/POUS.h-80-  __DECLARE_LOCATED(INT,HMI_PRODUCT_VALVE)
+/workdir/webserver/core/POUS.h-81-  __DECLARE_LOCATED(INT,HMI_PRODUCT_FLOW)
+/workdir/webserver/core/POUS.h-82-  __DECLARE_VAR(REAL,TEST_REAL)
+/workdir/webserver/core/POUS.h:83:  __DECLARE_LOCATED(UINT,TEST_INT)
+/workdir/webserver/core/POUS.h-84-  __DECLARE_LOCATED(BOOL,RUN_BIT)
+/workdir/webserver/core/POUS.h-85-  __DECLARE_LOCATED(BOOL,MANUAL_MODE)
+/workdir/webserver/core/POUS.h-86-  __DECLARE_LOCATED(UINT,F1_MANUAL_SP)
+
+===== HMI SETPOINT BASELINE =====
+===== T4-03B HMI SETPOINT BASELINE =====
+2026-12-01T19:01:55+03:00
+===== RECENT MODBUS WRITE ALERTS =====
+===== HMI AND PLC STATUS =====
+NAMES        STATUS
+router       Up 3 hours (healthy)
+EWS          Up 3 hours (healthy)
+simulation   Up 3 hours (healthy)
+plc          Up 3 hours (healthy)
+HMI          Up 3 hours (healthy)

@@ -1,0 +1,7 @@
+Scenario 3 - Comment-only test copy validation
+Original SHA256: 6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5
+Test SHA256: 780258e784b8a3bdf7258a7f6c3022f8fce58d1ea05d7e6cc1ada9b712cd72af
+Change: One comment appended after the original program.
+Original source preserved byte-for-byte as the file prefix.
+Existing program lines and line numbers were not shifted.
+PLC upload: NOT PERFORMED.

@@ -1,0 +1,30 @@
+===== T5-01G: PLC PERSISTENT VOLUME CONTENTS =====
+2026-12-04T13:57:45+03:00
+
+===== PLC CONTAINER PERSISTENT DIRECTORY =====
+--- Directory listing ---
+total 68
+drwxr-xr-x. 3 root root   121 Dec  2 14:01 .
+drwxr-xr-x. 1 root root    32 Dec  2 13:48 ..
+-rw-r--r--. 1 root root    10 Dec  2 14:01 active_program
+-rw-r--r--. 1 root root  2006 Nov 27 10:11 dnp3.cfg
+-rw-r--r--. 1 root root  4101 Nov 27 10:11 mbconfig.cfg
+-rw-r--r--. 1 root root 53248 Dec  2 14:01 openplc.db
+-rw-r--r--. 1 root root     0 Nov 11 23:05 persistent.file
+drwxr-xr-x. 2 root root   188 Nov 27 10:11 st_files
+
+--- Files and timestamps ---
+-rw-r--r--. 1 root root 10 Dec  2 14:01 /docker_persistent/active_program
+-rw-r--r--. 1 root root 0 Nov 11 23:05 /docker_persistent/persistent.file
+-rw-r--r--. 1 root root 7.4K Nov 27 10:11 /docker_persistent/st_files/326339.st
+-rw-r--r--. 1 root root 7.7K Nov 27 10:11 /docker_persistent/st_files/326339.st.dbg
+-rw-r--r--. 1 root root 6.4K Nov 27 10:11 /docker_persistent/st_files/655326.st
+-rw-r--r--. 1 root root 6.5K Nov 27 10:11 /docker_persistent/st_files/655326.st.dbg
+-rw-r--r--. 1 root root 6.8K Nov 27 10:11 /docker_persistent/st_files/690525.st
+-rw-r--r--. 1 root root 7.1K Nov 27 10:11 /docker_persistent/st_files/690525.st.dbg
+-rw-r--r--. 1 root root 270 Nov 27 10:11 /docker_persistent/st_files/blank_program.st
+-rw-r--r--. 1 root root 1.7K Nov 27 10:11 /docker_persistent/st_files/blank_program.st.dbg
+-rw-r--r--. 1 root root 0 Nov 27 10:11 /docker_persistent/st_files/st_files
+-rw-r--r--. 1 root root 2.0K Nov 27 10:11 /docker_persistent/dnp3.cfg
+-rw-r--r--. 1 root root 52K Dec  2 14:01 /docker_persistent/openplc.db
+-rw-r--r--. 1 root root 4.1K Nov 27 10:11 /docker_persistent/mbconfig.cfg

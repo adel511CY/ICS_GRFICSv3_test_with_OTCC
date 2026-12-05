@@ -1,0 +1,21 @@
+Scenario 3 - Compilation Result
+2026-12-04T18:57:30+03:00
+
+Active program:
+917659.st
+
+Test program hash:
+780258e784b8a3bdf7258a7f6c3022f8fce58d1ea05d7e6cc1ada9b712cd72af  /workdir/webserver/st_files/917659.st
+
+PLC runtime processes:
+root           1       0  0 10:36 ?        00:00:00 /bin/bash /workdir/start_openplc.sh
+
+Container health:
+NAMES        STATUS
+wazuh        Up 5 hours
+zeek         Up 5 hours
+router       Up 5 hours (healthy)
+EWS          Up 5 hours (healthy)
+simulation   Up 5 hours (healthy)
+plc          Up 5 hours (healthy)
+HMI          Up 5 hours (healthy)

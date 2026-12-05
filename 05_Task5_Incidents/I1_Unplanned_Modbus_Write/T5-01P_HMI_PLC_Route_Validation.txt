@@ -1,0 +1,17 @@
+===== T5-01P: HMI TO PLC ROUTE VALIDATION =====
+2026-12-04T14:13:33+03:00
+===== HMI NETWORK ROUTE =====
+default via 172.18.0.1 dev eth0 
+172.18.0.0/16 dev eth0 proto kernel scope link src 172.18.0.6 
+192.168.90.0/24 dev eth1 proto kernel scope link src 192.168.90.107 
+192.168.95.0/24 via 192.168.90.200 dev eth1 
+
+===== ROUTE TO PLC =====
+192.168.95.2 via 192.168.90.200 dev eth1 src 192.168.90.107 uid 0 
+    cache 
+
+===== HMI PYTHON =====
+Python 3.10.12
+
+===== SOCAT =====
+/usr/bin/socat

@@ -1,0 +1,8 @@
+===== T5-02A: SCENARIO 1 EXERCISE PLAN =====
+2026-12-04T14:28:04+03:00
+
+===== PLAN FILE CREATED =====
+-rw-r--r--. 1 mohammed mohammed 2.8K Dec  4 14:28 /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/T5-02A_Scenario1_Exercise_Plan_Draft.md
+
+===== SHA256 =====
+ad52992dff86f0299902bc830ac940ba20caa12ce9b8f8016800508aefeddaa6  /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/T5-02A_Scenario1_Exercise_Plan_Draft.md

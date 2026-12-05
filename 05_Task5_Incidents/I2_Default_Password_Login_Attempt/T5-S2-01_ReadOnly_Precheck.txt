@@ -1,0 +1,23 @@
+===== T5-S2-01-RETRY: READ-ONLY PRECHECK =====
+2026-12-04T15:54:06+03:00
+
+===== SCENARIO 2 EVIDENCE FOLDER =====
+total 4
+drwxr-xr-x. 2 mohammed mohammed  44 Dec  4 15:54 .
+drwxr-xr-x. 7 mohammed mohammed 165 Dec  4 15:54 ..
+-rw-r--r--. 1 mohammed mohammed 113 Dec  4 15:54 T5-S2-01_ReadOnly_Precheck.txt
+
+===== HMI CONTAINER STATUS =====
+Name=/HMI Status=running Health=healthy
+
+===== HMI NETWORK DETAILS =====
+grficsv3_a-grfics-admin=172.18.0.6 grficsv3_c-dmz-net=192.168.90.107 
+
+===== HMI WEB RESPONSE =====
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=E2CE3E8E7554EF50F32DBB66D7B3585B; Path=/; HttpOnly
+X-XSS-Protection: 1; mode=block
+X-Frame-Options: SAMEORIGIN
+Location: http://127.0.0.1:6081/login.htm
+Date: Fri, 04 Dec 2026 12:54:07 GMT
+

@@ -1,0 +1,18 @@
+===== T5-04A-DIAG: TCPDUMP CAPTURE DIAGNOSTIC =====
+2026-12-04T15:38:31+03:00
+
+===== REQUIRED COMMANDS =====
+/usr/bin/tcpdump
+/usr/bin/timeout
+
+===== INTERFACE STATUS =====
+15: eth2@if7: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default 
+    link/ether 56:3a:19:b1:4f:22 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+
+===== FIVE-SECOND CAPTURE TEST =====
+tcpdump: listening on eth2, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+18 packets captured
+18 packets received by filter
+0 packets dropped by kernel
+tcpdump exit code: 124
+-rw-r--r--. 1 tcpdump tcpdump 1.7K Dec  4 12:38 /tmp/T5-04A_Capture_Diagnostic.pcap

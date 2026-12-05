@@ -1,0 +1,32 @@
+Scenario 4 - Immediate Pre-Attempt Baseline
+2026-12-04T19:49:03+03:00
+
+=== Plant Status ===
+NAMES                     STATUS
+t5-i4-unauthorized-test   Up 2 minutes
+wazuh                     Up 6 hours
+zeek                      Up 6 hours
+router                    Up 6 hours (healthy)
+EWS                       Up 6 hours (healthy)
+simulation                Up 6 hours (healthy)
+plc                       Up 6 hours (healthy)
+HMI                       Up 6 hours (healthy)
+
+=== Firewall Counters ===
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1     151K   57M ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+3     1978  119K ACCEPT     6    --  *      *       192.168.90.107       192.168.95.2         tcp dpt:502
+4      197 11820 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.107       tcp dpt:8080
+5        2   120 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.20        tcp dpt:1514
+6        0     0 ACCEPT     6    --  *      *       192.168.95.5         192.168.90.20        tcp dpt:1515
+7        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+8        0     0 ACCEPT     0    --  *      *       192.168.95.0/24      0.0.0.0/0           
+9        0     0 LOGDROP    0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+=== Current Log Sizes ===
+/var/log/ulog/netfilter_log.json 439745
+/var/log/suricata/alerts.json 47869
+/var/log/suricata/fast.log 28335
+/var/log/suricata/eve.json 259922225

@@ -1,0 +1,17 @@
+===== T5-03A: SURICATA FINAL READINESS CHECK =====
+2026-12-04T14:45:05+03:00
+===== SURICATA PROCESS =====
+    PID     ELAPSED COMMAND
+
+===== CUSTOM RULES =====
+2:alert modbus !192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: Modbus write to PLC from non-HMI source"; modbus: access write; classtype:bad-unknown; sid:9900401; rev:1;)
+5:alert modbus 192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: HMI Modbus Function Code 16 multiple register write"; modbus: function 16; classtype:attempted-admin; sid:9900402; rev:1;)
+
+===== SURICATA CONFIGURATION TEST =====
+i: suricata: This is Suricata version 7.0.10 RELEASE running in SYSTEM mode
+W: runmodes: eve module 'ikev2' has been replaced by 'ike'
+
+===== LOG FILE STATUS =====
+2026-12-02 18:50:52.407482299 +0000 | 3882 bytes | /var/log/suricata/fast.log
+2026-12-02 18:50:52.662509154 +0000 | 17512 bytes | /var/log/suricata/alerts.json
+2026-12-04 11:45:18.304147460 +0000 | 229444903 bytes | /var/log/suricata/eve.json
