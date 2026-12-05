@@ -1,0 +1,16 @@
+===== T5-05D: PRESERVE CR ID AND VERIFY CHANGE LOG =====
+2026-12-04T15:51:41+03:00
+Backup: /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/00_Project_Admin/Change_Log_Pre_T5-I1_Final_ID_Fix_2026-12-04.csv
+Updated row:
+Date: 2026-12-04
+Change: Controlled Scenario 1 exercise: single HMI-originated Modbus FC16 write to PLC TEST_INT (%MW30 / Modbus address 1054)
+Reason: Validate Suricata SID 9900402 detection of an HMI-to-PLC Function Code 16 write, limited to one dedicated test register and excluding process setpoints, coils and outputs.
+Made by: محمد الحسن الفرج
+Approved by: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+Result: CR-T5-I1-01 — Completed successfully on 2026-12-04. FC16 write to TEST_INT (Modbus register 1054) detected by Suricata SID 9900402 and GRFICS SID 9000001. Original value 0 restored and verified. PCAP and Incident Report saved under 05_Task5_Incidents/I1_Unplanned_Modbus_Write. Suricata operated in alert-only mode; no automatic blocking. Status: Completed.
+Data rows: 8
+SHA256: 5a5291a12410982985af4a1b0c29e07281340b03a7a8da44ecea3a464992ac55
+UPDATE: PASS
+
+===== CONFIRM CR-T5-I1-01 IS SEARCHABLE =====
+2026-12-04,Controlled Scenario 1 exercise: single HMI-originated Modbus FC16 write to PLC TEST_INT (%MW30 / Modbus address 1054),"Validate Suricata SID 9900402 detection of an HMI-to-PLC Function Code 16 write, limited to one dedicated test register and excluding process setpoints, coils and outputs.",محمد الحسن الفرج,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,CR-T5-I1-01 — Completed successfully on 2026-12-04. FC16 write to TEST_INT (Modbus register 1054) detected by Suricata SID 9900402 and GRFICS SID 9000001. Original value 0 restored and verified. PCAP and Incident Report saved under 05_Task5_Incidents/I1_Unplanned_Modbus_Write. Suricata operated in alert-only mode; no automatic blocking. Status: Completed.

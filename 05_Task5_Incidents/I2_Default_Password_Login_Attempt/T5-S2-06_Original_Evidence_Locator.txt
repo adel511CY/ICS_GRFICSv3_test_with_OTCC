@@ -1,0 +1,42 @@
+===== T5-S2-06: LOCATE ORIGINAL HMI AUTHENTICATION EVIDENCE =====
+2026-12-04T16:06:19+03:00
+
+===== TASK 2 FILE INVENTORY =====
+Captures/1.TXT
+Command_Logs/1.TXT
+Command_Logs/T2-01_EWS_Tool_Precheck.txt
+Command_Logs/T2-02_Router_Tcpdump_Precheck.txt
+Command_Logs/T2-03_EWS_Tools_Installation.txt
+Command_Logs/T2-04_EWS_Tool_Verification.txt
+Command_Logs/T2-05_EWS_Network_Preflight.txt
+Command_Logs/T2-06_ICS_Host_Discovery_Run.txt
+Command_Logs/T2-07_ICS_Address_Ownership.txt
+Command_Logs/T2-08_DMZ_Host_Discovery_Run.txt
+Command_Logs/T2-09_HMI_Selected_Port_Scan_Run.txt
+Command_Logs/T2-10_Router_Selected_Port_Scan_Run.txt
+Command_Logs/T2-11_Router_ICS_Selected_Port_Scan_Run.txt
+Command_Logs/T2-12_PLC_Selected_Port_Scan_Run.txt
+Command_Logs/T2-13_Simulation_Selected_Port_Scan_Run.txt
+Command_Logs/T2-14_Modbus_Endpoints_Batch_Scan.txt
+Command_Logs/T2-15_EWS_Selected_Port_Scan_Run.txt
+Command_Logs/T2-16_Router_UDP_Scan_Run.txt
+Command_Logs/T2-17_Router_UDP_MAC_Reconciliation.txt
+Command_Logs/T2-18_Modbus_Capture_Verification.txt
+Command_Logs/T2-18_PCAP_Final_Verification.txt
+Command_Logs/T2-19_Function_Code_Occurrences.txt
+Command_Logs/T2-19_Modbus_Analysis_Extraction.txt
+Command_Logs/T2-19_Modbus_Field_Discovery.txt
+Command_Logs/T2-19_Packet_Interval_Statistics.txt
+Command_Logs/T2-19_TCP_Conversation_Statistics.txt
+Command_Logs/T2-20_Authentication_Baseline.txt
+Command_Logs/T2-21_Firewall_Rules_Baseline.txt
+Command_Logs/T2-22_Weakness_Register_Baseline.txt
+Command_Logs/T2-23_Asset_Inventory_Baseline.md
+Command_Logs/T2-24_Final_Inventory_Checksums.txt
+Outputs/1.TXT
+Screenshots/1.TXT
+
+===== FILES REFERENCING HMI LOGIN TEST =====
+Command_Logs/T2-20_Authentication_Baseline.txt
+Command_Logs/T2-22_Weakness_Register_Baseline.txt
+Command_Logs/T2-23_Asset_Inventory_Baseline.md

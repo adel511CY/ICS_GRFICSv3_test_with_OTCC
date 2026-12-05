@@ -1,0 +1,9 @@
+===== T5-03H-RETRY-2: START PASSIVE MODBUS CAPTURE =====
+2026-12-04T15:07:59+03:00
+
+===== CAPTURE PROCESS =====
+root        9571  2.2  0.0   2508  1496 ?        Ss   12:07   0:00 timeout 120 tcpdump -U -nn -i eth2 -s 0 -w /tmp/T5-03H_HMI_PLC_ReadOnly_FC03.pcap tcp port 502 and host 192.168.90.107 and host 192.168.95.2
+tcpdump     9578  0.4  0.0  16164  7228 ?        S    12:07   0:00 tcpdump -U -nn -i eth2 -s 0 -w /tmp/T5-03H_HMI_PLC_ReadOnly_FC03.pcap tcp port 502 and host 192.168.90.107 and host 192.168.95.2
+
+===== PCAP FILE =====
+-rw-r--r--. 1 tcpdump tcpdump 865 Dec  4 12:08 /tmp/T5-03H_HMI_PLC_ReadOnly_FC03.pcap

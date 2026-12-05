@@ -1,0 +1,67 @@
+===== T5-02C: OFFICIAL CHANGE LOG VALIDATION =====
+2026-12-04T14:35:17+03:00
+Total CSV rows: 8
+
+ROW 1 (6 columns)
+  Column 1: Date
+  Column 2: Change
+  Column 3: Reason
+  Column 4: Made by
+  Column 5: Approved by
+  Column 6: Result
+
+ROW 2 (6 columns)
+  Column 1: 2026-11-25
+  Column 2: Remove Podman 6.1.4 and related packages
+  Column 3: Docker Engine installation prerequisite; no Podman containers, images or volumes found
+  Column 4: Not recorded in original log
+  Column 5: Not recorded in original log
+  Column 6: Original record states approved for removal. Duplicate malformed entry consolidated; original preserved in Change_Log_PreRepair_2026-12-01.csv
+
+ROW 3 (6 columns)
+  Column 1: 2026-11-30
+  Column 2: Replace unrestricted IPv4 FORWARD allow-all with least-privilege rules and LOGDROP
+  Column 3: Permit required HMI-to-PLC TCP/502 and EWS-to-HMI TCP/8080 traffic; block unmatched forwarded traffic
+  Column 4: عادل عوض المقاطي
+  Column 5: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+  Column 6: Applied. Permitted flows verified in T3-41 and T3-43; denied flows hit LOGDROP in T3-44, T3-45 and T3-46B. HMI live values remained normal after application. Approved change request CR-T3-18.
+
+ROW 4 (6 columns)
+  Column 1: 2026-11-30
+  Column 2: Change HMI administrator password
+  Column 3: Remove default credentials identified during Task 2.6
+  Column 4: عادل عوض المقاطي
+  Column 5: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+  Column 6: Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+
+ROW 5 (6 columns)
+  Column 1: 2026-11-30
+  Column 2: Change PLC password
+  Column 3: Remove default credentials identified during Task 2.6
+  Column 4: عادل عوض المقاطي
+  Column 5: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+  Column 6: Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+
+ROW 6 (6 columns)
+  Column 1: 2026-11-30
+  Column 2: Change Firewall administrator password
+  Column 3: Remove default credentials identified during Task 2.6
+  Column 4: عادل عوض المقاطي
+  Column 5: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+  Column 6: Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+
+ROW 7 (6 columns)
+  Column 1: 2026-12-01
+  Column 2: Change EWS engineer account password
+  Column 3: Strengthen the Engineering Workstation account credentials
+  Column 4: عادل عوض المقاطي
+  Column 5: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+  Column 6: passwd reported password updated successfully; T3-52 confirmed password status P and EWS running. New password not recorded.
+
+ROW 8 (6 columns)
+  Column 1: 2026-12-02
+  Column 2: Allow EWS Wazuh Agent communication with Wazuh Manager on TCP 1514 and 1515
+  Column 3: Enable authenticated Wazuh agent enrollment and ongoing communication while preserving least-privilege network access
+  Column 4: عادل عوض المقاطي
+  Column 5: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+  Column 6: Approved by all three team members under CR-T4-WAZUH-01. Not yet applied; firewall backup and implementation pending.

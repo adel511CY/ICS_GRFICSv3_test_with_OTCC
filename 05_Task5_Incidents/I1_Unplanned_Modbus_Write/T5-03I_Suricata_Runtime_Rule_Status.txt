@@ -1,0 +1,8 @@
+===== T5-03I: SURICATA RUNTIME RULE STATUS =====
+2026-12-04T15:15:26+03:00
+
+===== CURRENT RULESET STATISTICS =====
+{"message": [{"id": 0, "rules_loaded": 409, "rules_failed": 33, "rules_skipped": 0}], "return": "OK"}
+
+===== CHECK CUSTOM SIDS IN FAILED RULES =====
+Neither custom SID appears in the returned failed-rule output.

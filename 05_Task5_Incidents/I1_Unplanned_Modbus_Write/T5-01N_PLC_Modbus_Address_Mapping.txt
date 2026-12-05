@@ -1,0 +1,120 @@
+===== T5-01N: PLC MEMORY TO MODBUS ADDRESS MAPPING =====
+2026-12-04T14:09:49+03:00
+===== MW30 REFERENCES =====
+/workdir/webserver/core/POUS.c:299:  __INIT_LOCATED(UINT,__MW30,data__->TEST_INT,retain)
+/workdir/webserver/core/LOCATED_VARIABLES.h:33:__LOCATED_VAR(UINT,__MW30,M,W,30)
+/workdir/webserver/core/glueVars.cpp:104:	int_memory[30] = (IEC_UINT *)__MW30;
+
+===== OPENPLC MEMORY MAPPING =====
+/workdir/webserver/core/dnp3.cpp:37:#define MIN_16B_RANGE			1024
+/workdir/webserver/core/dnp3.cpp:38:#define MAX_16B_RANGE			2047
+/workdir/webserver/core/dnp3.cpp:128:        if(index < MIN_16B_RANGE && int_output[index] != NULL) {
+/workdir/webserver/core/dnp3.cpp:131:        else if(index < MAX_16B_RANGE && 
+/workdir/webserver/core/dnp3.cpp:132:                int_memory[index - MIN_16B_RANGE] != NULL) {
+/workdir/webserver/core/dnp3.cpp:133:            *int_memory[index - MIN_16B_RANGE] = ao_val;
+/workdir/webserver/core/dnp3.cpp:135:        else if(index > MAX_16B_RANGE) {
+/workdir/webserver/core/dnp3.cpp:153:        if(dint_memory[index - MIN_32B_RANGE] != NULL) {
+/workdir/webserver/core/dnp3.cpp:154:            *dint_memory[index - MIN_32B_RANGE] = ao_val;
+/workdir/webserver/core/dnp3.cpp:173:        if(dint_memory[index - MIN_32B_RANGE] != NULL) {
+/workdir/webserver/core/dnp3.cpp:174:            *dint_memory[index - MIN_32B_RANGE] = ao_val;
+/workdir/webserver/core/dnp3.cpp:192:        if(lint_memory[index - MIN_64B_RANGE] != NULL) {
+/workdir/webserver/core/dnp3.cpp:193:            *lint_memory[index - MIN_64B_RANGE] = ao_val;
+/workdir/webserver/core/dnp3.cpp:226:    for (int i = offset_ao; i < MIN_16B_RANGE; i++) {
+/workdir/webserver/core/dnp3.cpp:230:    for (int i = MIN_16B_RANGE; i < MAX_16B_RANGE; i++) {
+/workdir/webserver/core/dnp3.cpp:231:        if(int_memory[i - MIN_16B_RANGE] != NULL)
+/workdir/webserver/core/dnp3.cpp:233:                    AnalogOutputStatus((int)(*int_memory[i - MIN_16B_RANGE])),
+/workdir/webserver/core/dnp3.cpp:239:        if(dint_memory[i - MIN_32B_RANGE] != NULL)
+/workdir/webserver/core/dnp3.cpp:241:                    AnalogOutputStatus((int)(*dint_memory[i - MIN_32B_RANGE])),
+/workdir/webserver/core/dnp3.cpp:248:            i - MIN_64B_RANGE < sizeof(lint_memory) / sizeof(lint_memory[0])); 
+/workdir/webserver/core/dnp3.cpp:250:        if(lint_memory[i - MIN_64B_RANGE] != NULL)
+/workdir/webserver/core/dnp3.cpp:252:                    AnalogOutputStatus((int)(*lint_memory[i - MIN_64B_RANGE])),
+/workdir/webserver/core/ladder.h:81:extern IEC_UINT *int_memory[BUFFER_SIZE];
+/workdir/webserver/core/ladder.h:82:extern IEC_UDINT *dint_memory[BUFFER_SIZE];
+/workdir/webserver/core/ladder.h:83:extern IEC_ULINT *lint_memory[BUFFER_SIZE];
+/workdir/webserver/core/modbus.cpp:39:#define MIN_16B_RANGE                   1024
+/workdir/webserver/core/modbus.cpp:40:#define MAX_16B_RANGE                   2047
+/workdir/webserver/core/modbus.cpp:139:    for (int i = 0; i <= MAX_16B_RANGE; i++)
+/workdir/webserver/core/modbus.cpp:141:        if (i < MIN_16B_RANGE)  
+/workdir/webserver/core/modbus.cpp:149:        else if (i >= MIN_16B_RANGE && i <= MAX_16B_RANGE)
+/workdir/webserver/core/modbus.cpp:151:            if (int_memory[i - MIN_16B_RANGE] == NULL)
+/workdir/webserver/core/modbus.cpp:153:                int_memory[i - MIN_16B_RANGE] = &mb_holding_regs[i];
+/workdir/webserver/core/modbus.cpp:342:        if (position < MIN_16B_RANGE)  
+/workdir/webserver/core/modbus.cpp:357:        else if (position >= MIN_16B_RANGE && position <= MAX_16B_RANGE)
+/workdir/webserver/core/modbus.cpp:359:            if (int_memory[position - MIN_16B_RANGE] != NULL)
+/workdir/webserver/core/modbus.cpp:361:                buffer[ 9 + i * 2] = highByte(*int_memory[position - MIN_16B_RANGE]);
+/workdir/webserver/core/modbus.cpp:362:                buffer[10 + i * 2] = lowByte(*int_memory[position - MIN_16B_RANGE]);
+/workdir/webserver/core/modbus.cpp:373:            if (dint_memory[(position - MIN_32B_RANGE)/2] != NULL)
+/workdir/webserver/core/modbus.cpp:377:                    uint16_t tempValue = (uint16_t)(*dint_memory[(position - MIN_32B_RANGE)/2] >> 16);
+/workdir/webserver/core/modbus.cpp:383:                    uint16_t tempValue = (uint16_t)(*dint_memory[(position - MIN_32B_RANGE)/2] & 0xffff);
+/workdir/webserver/core/modbus.cpp:397:            if (lint_memory[(position - MIN_64B_RANGE)/4] != NULL)
+/workdir/webserver/core/modbus.cpp:401:                    uint16_t tempValue = (uint16_t)(*lint_memory[(position - MIN_64B_RANGE)/4] >> 48);
+/workdir/webserver/core/modbus.cpp:407:                    uint16_t tempValue = (uint16_t)((*lint_memory[(position - MIN_64B_RANGE)/4] >> 32) & 0xffff);
+/workdir/webserver/core/modbus.cpp:413:                    uint16_t tempValue = (uint16_t)((*lint_memory[(position - MIN_64B_RANGE)/4] >> 16) & 0xffff);
+/workdir/webserver/core/modbus.cpp:419:                    uint16_t tempValue = (uint16_t)(*lint_memory[(position - MIN_64B_RANGE)/4] & 0xffff);
+/workdir/webserver/core/modbus.cpp:578:    if (position < MIN_16B_RANGE) 
+/workdir/webserver/core/modbus.cpp:584:    else if (position >= MIN_16B_RANGE && position <= MAX_16B_RANGE)
+/workdir/webserver/core/modbus.cpp:586:        if (int_memory[position - MIN_16B_RANGE] != NULL) *int_memory[position - MIN_16B_RANGE] = value;
+/workdir/webserver/core/modbus.cpp:591:        if (dint_memory[(position - MIN_32B_RANGE) / 2] == NULL)
+/workdir/webserver/core/modbus.cpp:601:            *dint_memory[(position - MIN_32B_RANGE) / 2] &= ~(((uint32_t) 0xffff) << bit_offset);
+/workdir/webserver/core/modbus.cpp:603:            *dint_memory[(position - MIN_32B_RANGE) / 2] |= ((uint32_t) value) << bit_offset;
+/workdir/webserver/core/modbus.cpp:609:        if (lint_memory[(position - MIN_64B_RANGE) / 4] == NULL)
+/workdir/webserver/core/modbus.cpp:619:            *lint_memory[(position - MIN_64B_RANGE) / 4] &= ~(((uint64_t) 0xffff) << bit_offset);
+/workdir/webserver/core/modbus.cpp:621:            *lint_memory[(position - MIN_64B_RANGE) / 4] |= ((uint64_t) value) << bit_offset;
+/workdir/webserver/core/pccc.cpp:43:#define MIN_16B_RANGE                   1024 //Holding Register Size 16bit (memory)
+/workdir/webserver/core/pccc.cpp:44:#define MAX_16B_RANGE                   2047 //Holding Register Size 16bit (memory)
+/workdir/webserver/core/pccc.cpp:426:        if ((position <= MIN_16B_RANGE) && (Temp_FileN == PCCC_FN_INT && Temp_FileT == PCCC_INTEGER))
+/workdir/webserver/core/pccc.cpp:441:        else if ((position >= MIN_16B_RANGE && position <= MAX_16B_RANGE) && (Temp_FileN == PCCC_FN_INT && Temp_FileT == PCCC_INTEGER))
+/workdir/webserver/core/pccc.cpp:443:            if (int_memory[position - MIN_16B_RANGE] != NULL)
+/workdir/webserver/core/pccc.cpp:445:                buffer[ 4 + position * 2] = lowByte(*int_memory[position - MIN_16B_RANGE]);
+/workdir/webserver/core/pccc.cpp:446:                buffer[5 + position * 2] = highByte(*int_memory[position - MIN_16B_RANGE]);
+/workdir/webserver/core/pccc.cpp:459:            uint32_t tempValue = *dint_memory[position];
+/workdir/webserver/core/pccc.cpp:547:        if ((position <= MIN_16B_RANGE) && (Temp_FileN == PCCC_FN_INT && (Temp_FileT == PCCC_INTEGER)))
+/workdir/webserver/core/pccc.cpp:553:        else if ((position >= MIN_16B_RANGE && position <= MAX_16B_RANGE) && (Temp_FileN == PCCC_FN_OUTPUT && (Temp_FileT == PCCC_INTEGER)))
+/workdir/webserver/core/pccc.cpp:555:            if (int_memory[position - MIN_16B_RANGE] != NULL) *int_memory[position - MIN_16B_RANGE] = an_word_pccc(buffer[10 + i], buffer[11 + i]);//look at this closer
+/workdir/webserver/core/pccc.cpp:560:            if (dint_memory[position] != NULL)
+/workdir/webserver/core/pccc.cpp:564:                *dint_memory[position] = tempValue;
+/workdir/webserver/core/persistent_storage.cpp:49:        if (int_memory[i] != NULL)
+/workdir/webserver/core/persistent_storage.cpp:51:            checksum ^= *int_memory[i];
+/workdir/webserver/core/persistent_storage.cpp:58:        if (dint_memory[i] != NULL)
+/workdir/webserver/core/persistent_storage.cpp:60:            checksum ^= *dint_memory[i];
+/workdir/webserver/core/persistent_storage.cpp:67:        if (lint_memory[i] != NULL)
+/workdir/webserver/core/persistent_storage.cpp:69:            checksum ^= (uint32_t)(*lint_memory[i] ^ (*lint_memory[i] >> 32));
+/workdir/webserver/core/persistent_storage.cpp:117:            uint16_t value = (int_memory[i] != NULL) ? *int_memory[i] : 0;
+/workdir/webserver/core/persistent_storage.cpp:127:            uint32_t value = (dint_memory[i] != NULL) ? *dint_memory[i] : 0;
+/workdir/webserver/core/persistent_storage.cpp:138:            uint64_t value = (lint_memory[i] != NULL) ? *lint_memory[i] : 0;
+/workdir/webserver/core/persistent_storage.cpp:200:            if (int_memory[i] == NULL) 
+/workdir/webserver/core/persistent_storage.cpp:202:                int_memory[i] = malloc(sizeof(uint16_t));
+/workdir/webserver/core/persistent_storage.cpp:203:                if (int_memory[i] == NULL) 
+/workdir/webserver/core/persistent_storage.cpp:205:                    sprintf(log_msg, "Error allocating memory for int_memory[%d]", i);
+/workdir/webserver/core/persistent_storage.cpp:210:            *int_memory[i] = value; // Store the value
+/workdir/webserver/core/persistent_storage.cpp:234:            if (dint_memory[i] == NULL) 
+/workdir/webserver/core/persistent_storage.cpp:236:                dint_memory[i] = malloc(sizeof(uint32_t));
+/workdir/webserver/core/persistent_storage.cpp:237:                if (dint_memory[i] == NULL) 
+/workdir/webserver/core/persistent_storage.cpp:239:                    sprintf(log_msg, "Error allocating memory for dint_memory[%d]", i);
+/workdir/webserver/core/persistent_storage.cpp:244:            *dint_memory[i] = value; // Store the value
+/workdir/webserver/core/persistent_storage.cpp:268:            if (lint_memory[i] == NULL) 
+/workdir/webserver/core/persistent_storage.cpp:270:                lint_memory[i] = malloc(sizeof(uint64_t));
+/workdir/webserver/core/persistent_storage.cpp:271:                if (lint_memory[i] == NULL) 
+/workdir/webserver/core/persistent_storage.cpp:273:                    sprintf(log_msg, "Error allocating memory for lint_memory[%d]", i);
+/workdir/webserver/core/persistent_storage.cpp:278:            *lint_memory[i] = value; // Store the value
+/workdir/webserver/core/oplc_snap7.cpp:844:        if (int_memory[c] == NULL) int_memory[c] = &DB1002[c];
+/workdir/webserver/core/oplc_snap7.cpp:846:        if (dint_memory[c] == NULL) dint_memory[c] = &DB1004[c];
+/workdir/webserver/core/glueVars.cpp:55:IEC_UINT *int_memory[BUFFER_SIZE];
+/workdir/webserver/core/glueVars.cpp:56:IEC_UDINT *dint_memory[BUFFER_SIZE];
+/workdir/webserver/core/glueVars.cpp:57:IEC_ULINT *lint_memory[BUFFER_SIZE];
+/workdir/webserver/core/glueVars.cpp:72:	int_memory[0] = (IEC_UINT *)__MW0;
+/workdir/webserver/core/glueVars.cpp:73:	int_memory[1] = (IEC_UINT *)__MW1;
+/workdir/webserver/core/glueVars.cpp:74:	int_memory[2] = (IEC_UINT *)__MW2;
+/workdir/webserver/core/glueVars.cpp:75:	int_memory[3] = (IEC_UINT *)__MW3;
+/workdir/webserver/core/glueVars.cpp:76:	int_memory[4] = (IEC_UINT *)__MW4;
+/workdir/webserver/core/glueVars.cpp:94:	int_memory[20] = (IEC_UINT *)__MW20;
+/workdir/webserver/core/glueVars.cpp:95:	int_memory[21] = (IEC_UINT *)__MW21;
+/workdir/webserver/core/glueVars.cpp:96:	int_memory[22] = (IEC_UINT *)__MW22;
+/workdir/webserver/core/glueVars.cpp:97:	int_memory[23] = (IEC_UINT *)__MW23;
+/workdir/webserver/core/glueVars.cpp:98:	int_memory[24] = (IEC_UINT *)__MW24;
+/workdir/webserver/core/glueVars.cpp:99:	int_memory[25] = (IEC_UINT *)__MW25;
+/workdir/webserver/core/glueVars.cpp:100:	int_memory[26] = (IEC_UINT *)__MW26;
+/workdir/webserver/core/glueVars.cpp:101:	int_memory[27] = (IEC_UINT *)__MW27;
+/workdir/webserver/core/glueVars.cpp:102:	int_memory[28] = (IEC_UINT *)__MW28;
+/workdir/webserver/core/glueVars.cpp:103:	int_memory[29] = (IEC_UINT *)__MW29;
+/workdir/webserver/core/glueVars.cpp:104:	int_memory[30] = (IEC_UINT *)__MW30;

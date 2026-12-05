@@ -1,0 +1,12 @@
+===== T5-04A-RETRY2: START PERSISTENT CAPTURE =====
+2026-12-04T15:39:34+03:00
+
+===== CAPTURE PROCESS =====
+    PID     ELAPSED COMMAND
+  12747       00:03 tcpdump -U -nn -i eth2 -s 0 -w /tmp/T5-04A_Retry2_FC16.pcap tcp port 502 and host 192.168.90.107 and host 192.168.95.2
+
+===== CAPTURE LOG =====
+tcpdump: listening on eth2, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+
+===== PCAP FILE =====
+-rw-r--r--. 1 tcpdump tcpdump 1.7K Dec  4 12:39 /tmp/T5-04A_Retry2_FC16.pcap

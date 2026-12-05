@@ -1,0 +1,15 @@
+===== T5-02H: REGISTER SCENARIO 1 CHANGE REQUEST =====
+2026-12-04T14:43:55+03:00
+Original Change Log backup created: /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/00_Project_Admin/Change_Log_Pre_T5-I1_2026-12-04.csv
+Change Request successfully registered.
+Verified entry:
+Date: 2026-12-04
+Change: Controlled Scenario 1 exercise: single HMI-originated Modbus FC16 write to PLC TEST_INT (%MW30 / Modbus address 1054)
+Reason: Validate Suricata SID 9900402 detection of an HMI-to-PLC Function Code 16 write, limited to one dedicated test register and excluding process setpoints, coils and outputs.
+Made by: محمد الحسن الفرج
+Approved by: عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى
+Result: Approved for controlled lab exercise under CR-T5-I1-01. Execution pending final Suricata readiness and pre-exercise checks. Original TEST_INT value: 0; restore and verify after test.
+Total CSV rows: 9
+
+===== CHANGE LOG SHA256 =====
+a2838e7c795b86c701350230525ff5d86321c96fbde28bc7eb77403f467276ff  /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/00_Project_Admin/Change_Log.csv

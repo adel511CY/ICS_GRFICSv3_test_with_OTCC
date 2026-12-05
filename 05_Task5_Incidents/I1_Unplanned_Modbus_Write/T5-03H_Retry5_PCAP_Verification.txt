@@ -1,0 +1,39 @@
+===== T5-03H-RETRY-5: SAVE AND VERIFY PCAP =====
+2026-12-04T15:11:13+03:00
+
+===== COPY PCAP TO PROJECT =====
+
+===== PCAP FILE STATUS =====
+-rw-r--r--. 1 mohammed mohammed 51K Dec  4 15:09 /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/Captures/T5-03H_HMI_PLC_ReadOnly_FC03.pcap
+
+===== PCAP PACKET SUMMARY =====
+12:09:55.185058 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 3835, win 502, options [nop,nop,TS val 193481294 ecr 2342113963], length 0
+12:09:55.219695 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 2064:2076, ack 3835, win 502, options [nop,nop,TS val 193481329 ecr 2342113963], length 12
+12:09:55.220023 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 3835:3870, ack 2076, win 509, options [nop,nop,TS val 2342114000 ecr 193481329], length 35
+12:09:55.261736 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 3870, win 502, options [nop,nop,TS val 193481371 ecr 2342114000], length 0
+12:09:55.271001 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 2076:2088, ack 3870, win 502, options [nop,nop,TS val 193481380 ecr 2342114000], length 12
+12:09:55.271787 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 3870:3887, ack 2088, win 509, options [nop,nop,TS val 2342114052 ecr 193481380], length 17
+12:09:55.272018 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 3887, win 502, options [nop,nop,TS val 193481381 ecr 2342114052], length 0
+12:09:57.179203 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 2088:2100, ack 3887, win 502, options [nop,nop,TS val 193483288 ecr 2342114052], length 12
+12:09:57.179894 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 3887:3902, ack 2100, win 509, options [nop,nop,TS val 2342115960 ecr 193483288], length 15
+12:09:57.180014 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 3902, win 502, options [nop,nop,TS val 193483289 ecr 2342115960], length 0
+12:09:57.211889 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 2100:2112, ack 3902, win 502, options [nop,nop,TS val 193483321 ecr 2342115960], length 12
+12:09:57.212570 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 3902:3937, ack 2112, win 509, options [nop,nop,TS val 2342115993 ecr 193483321], length 35
+12:09:57.255118 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 3937, win 502, options [nop,nop,TS val 193483364 ecr 2342115993], length 0
+12:09:57.262515 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 2112:2124, ack 3937, win 502, options [nop,nop,TS val 193483372 ecr 2342115993], length 12
+12:09:57.262947 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 3937:3954, ack 2124, win 509, options [nop,nop,TS val 2342116043 ecr 193483372], length 17
+12:09:57.263080 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 3954, win 502, options [nop,nop,TS val 193483372 ecr 2342116043], length 0
+12:09:59.177030 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 2124:2136, ack 3954, win 502, options [nop,nop,TS val 193485286 ecr 2342116043], length 12
+12:09:59.177919 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 3954:3969, ack 2136, win 509, options [nop,nop,TS val 2342117958 ecr 193485286], length 15
+12:09:59.178017 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 3969, win 502, options [nop,nop,TS val 193485287 ecr 2342117958], length 0
+12:09:59.203860 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 2136:2148, ack 3969, win 502, options [nop,nop,TS val 193485313 ecr 2342117958], length 12
+12:09:59.204562 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 3969:4004, ack 2148, win 509, options [nop,nop,TS val 2342117985 ecr 193485313], length 35
+12:09:59.245703 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 4004, win 502, options [nop,nop,TS val 193485355 ecr 2342117985], length 0
+12:09:59.255950 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [P.], seq 2148:2160, ack 4004, win 502, options [nop,nop,TS val 193485365 ecr 2342117985], length 12
+12:09:59.256419 IP 192.168.95.2.502 > 192.168.90.107.41030: Flags [P.], seq 4004:4021, ack 2160, win 509, options [nop,nop,TS val 2342118037 ecr 193485365], length 17
+12:09:59.256496 IP 192.168.90.107.41030 > 192.168.95.2.502: Flags [.], ack 4021, win 502, options [nop,nop,TS val 193485366 ecr 2342118037], length 0
+
+===== AVAILABLE PCAP ANALYSIS TOOL =====
+
+===== SHA256 =====
+3375deb87dee40f58476edcd4324c11c2444956285832dcaf23075802a8a50d5  /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/Captures/T5-03H_HMI_PLC_ReadOnly_FC03.pcap

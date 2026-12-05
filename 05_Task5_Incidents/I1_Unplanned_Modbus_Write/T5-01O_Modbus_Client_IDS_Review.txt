@@ -1,0 +1,35 @@
+===== T5-01O: MODBUS CLIENT AND IDS VISIBILITY REVIEW =====
+2026-12-04T14:11:30+03:00
+
+===== MODBUS CLIENT AVAILABILITY =====
+===== T4-04B MODBUS CLIENT AVAILABILITY =====
+2026-12-02T01:44:39+03:00
+===== PYTHON MODBUS LIBRARY =====
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pymodbus'
+
+===== HMI MODBUS CLIENT AVAILABILITY =====
+===== T4-04C HMI MODBUS CLIENT AVAILABILITY =====
+2026-12-02T01:45:29+03:00
+===== PYTHON =====
+/usr/bin/python3
+Python 3.10.12
+===== NETWORK TOOLS =====
+/usr/bin/socat
+
+===== IDS NETWORK VISIBILITY =====
+===== T4-04A IDS NETWORK VISIBILITY BASELINE =====
+2026-12-02T14:26:27+03:00
+===== ROUTER INTERFACES =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if9         UP             172.18.0.2/16 
+eth1@if8         UP             192.168.95.200/24 192.168.95.1/24 
+eth2@if7         UP             192.168.90.200/24 192.168.90.1/24 
+===== SURICATA CAPTURE INTERFACE =====
+     36 /usr/bin/suricata -i eth2 -c /etc/suricata/suricata.yaml
+===== GRFICS CONTAINER NETWORK ADDRESSES =====
+/EWS {"grficsv3_a-grfics-admin":{"IPAMConfig":{},"Links":null,"Aliases":["EWS","ews"],"DriverOpts":null,"GwPriority":0,"NetworkID":"44e97f00db34691ce7da9618a7497ea60097a3c818bcd6795824a78fa93a8677","EndpointID":"5ee541e8546bf9fd74fed88bc5abafa63523615a324f907207f1f74474fdfbbc","Gateway":"172.18.0.1","IPAddress":"172.18.0.6","MacAddress":"5a:69:a4:02:8f:19","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["EWS","ews","e64ee6c1fe8d"]},"grficsv3_b-ics-net":{"IPAMConfig":{"IPv4Address":"192.168.95.5"},"Links":null,"Aliases":["EWS","ews"],"DriverOpts":null,"GwPriority":0,"NetworkID":"a8012c43265b65ab735e13d565bd7495ac265c8cb9c9025ea4273ad63a190396","EndpointID":"5c8c5d7831fcd7fd402ad1a976d42ae64308580264f67badb569a2a530ebbf55","Gateway":"192.168.95.1","IPAddress":"192.168.95.5","MacAddress":"1a:68:34:ac:5c:35","IPPrefixLen":24,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["EWS","ews","e64ee6c1fe8d"]}}
+/plc {"grficsv3_a-grfics-admin":{"IPAMConfig":{},"Links":null,"Aliases":["plc","plc"],"DriverOpts":null,"GwPriority":0,"NetworkID":"44e97f00db34691ce7da9618a7497ea60097a3c818bcd6795824a78fa93a8677","EndpointID":"cbaeef0451781fa707d07a7b7781ca2b05c8bc569c0f990e9f6dfb6c26ecad10","Gateway":"172.18.0.1","IPAddress":"172.18.0.4","MacAddress":"6a:3b:43:a8:04:0d","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["plc","253c94586588"]},"grficsv3_b-ics-net":{"IPAMConfig":{"IPv4Address":"192.168.95.2"},"Links":null,"Aliases":["plc","plc"],"DriverOpts":null,"GwPriority":0,"NetworkID":"a8012c43265b65ab735e13d565bd7495ac265c8cb9c9025ea4273ad63a190396","EndpointID":"1929223c419315f158b228378bf2a23f7d22c2f62f49d2c85b1bd35df8af3ea9","Gateway":"192.168.95.1","IPAddress":"192.168.95.2","MacAddress":"86:ab:c0:0b:d0:72","IPPrefixLen":24,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["plc","253c94586588"]}}
+/HMI {"grficsv3_a-grfics-admin":{"IPAMConfig":{},"Links":null,"Aliases":["HMI","hmi"],"DriverOpts":null,"GwPriority":0,"NetworkID":"44e97f00db34691ce7da9618a7497ea60097a3c818bcd6795824a78fa93a8677","EndpointID":"9628fec8834bd82feaf4383a1830a5c23693088bf9deef86ef0bcea64ebe6461","Gateway":"172.18.0.1","IPAddress":"172.18.0.5","MacAddress":"5e:3a:47:d9:26:42","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["HMI","hmi","8ec5822a5c07"]},"grficsv3_c-dmz-net":{"IPAMConfig":{"IPv4Address":"192.168.90.107"},"Links":null,"Aliases":["HMI","hmi"],"DriverOpts":null,"GwPriority":0,"NetworkID":"6aeaf6a5c8ced8ea5574f63a011a091107ac738fd6ffb7899867e6eae475fff5","EndpointID":"84912e69c52fcab8d5511502331384e8b629944761e561bbf802672c8f406ea1","Gateway":"192.168.90.1","IPAddress":"192.168.90.107","MacAddress":"9e:32:c8:70:c5:bb","IPPrefixLen":24,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["HMI","hmi","8ec5822a5c07"]}}
+/simulation {"grficsv3_a-grfics-admin":{"IPAMConfig":{},"Links":null,"Aliases":["simulation","simulation"],"DriverOpts":null,"GwPriority":0,"NetworkID":"44e97f00db34691ce7da9618a7497ea60097a3c818bcd6795824a78fa93a8677","EndpointID":"4314df6957a1e44b438abe31e8809cf5298b0968553609cc67c180a741eb5648","Gateway":"172.18.0.1","IPAddress":"172.18.0.3","MacAddress":"5e:da:5a:68:09:dd","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["simulation","f11d93166c94"]},"grficsv3_b-ics-net":{"IPAMConfig":{"IPv4Address":"192.168.95.45"},"Links":null,"Aliases":["simulation","simulation"],"DriverOpts":null,"GwPriority":0,"NetworkID":"a8012c43265b65ab735e13d565bd7495ac265c8cb9c9025ea4273ad63a190396","EndpointID":"92ee38f9630c49892278bc572226288d1ae8f6097f79085b939bd8f3f7edb832","Gateway":"192.168.95.1","IPAddress":"192.168.95.45","MacAddress":"42:7f:4a:f9:df:a2","IPPrefixLen":24,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["simulation","f11d93166c94"]}}

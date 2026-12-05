@@ -1,0 +1,12 @@
+===== T5-05C-RETRY: UPDATE CHANGE LOG =====
+2026-12-04T15:50:38+03:00
+Matched Change: Controlled Scenario 1 exercise: single HMI-originated Modbus FC16 write to PLC TEST_INT (%MW30 / Modbus address 1054)
+Previous Result: Approved for controlled lab exercise under CR-T5-I1-01. Execution pending final Suricata readiness and pre-exercise checks. Original TEST_INT value: 0; restore and verify after test.
+
+Backup: /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/00_Project_Admin/Change_Log_Pre_T5-I1_Completion_2026-12-04.csv
+Updated Result: Completed successfully on 2026-12-04. FC16 write to TEST_INT (Modbus register 1054) detected by Suricata SID 9900402 and GRFICS SID 9000001. Original value 0 restored and verified. PCAP and Incident Report saved under 05_Task5_Incidents/I1_Unplanned_Modbus_Write. Suricata operated in alert-only mode; no automatic blocking. Status: Completed.
+CSV data rows: 8
+SHA256: 4ad5ff9aaa0b24b9eace9ec71f5f1c917f7701be672b1eeacfd665f881077c2d
+CHANGE LOG UPDATE: PASS
+
+===== VERIFY UPDATED ROW =====

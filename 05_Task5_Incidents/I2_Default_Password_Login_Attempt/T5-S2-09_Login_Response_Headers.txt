@@ -1,0 +1,7 @@
+HTTP/1.1 302 
+X-XSS-Protection: 1; mode=block
+X-Frame-Options: SAMEORIGIN
+Location: /login.htm?error
+Content-Length: 0
+Date: Fri, 04 Dec 2026 13:11:28 GMT
+

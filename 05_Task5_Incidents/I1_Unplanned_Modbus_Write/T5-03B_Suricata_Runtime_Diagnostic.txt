@@ -1,0 +1,69 @@
+===== T5-03B: SURICATA RUNTIME DIAGNOSTIC =====
+2026-12-04T14:47:40+03:00
+
+===== SURICATA PROCESSES =====
+root         465  3.2  0.8 737124 106484 ?       Sl   10:34   2:23 /usr/bin/suricata -i eth2 -c /etc/suricata/suricata.yaml
+root        7556 75.0  0.0   2592  1660 ?        Ss   11:47   0:00 sh -c          ps auxww | grep -i "[s]uricata" || true          echo         echo "===== SURICATA PID FILES ====="         find /run /var/run -maxdepth 3 -iname "*suricata*.pid" -type f -print 2>/dev/null     
+
+===== SURICATA PID FILES =====
+
+===== ROUTER CONTAINER STATUS =====
+Status=running Health=healthy StartedAt=2026-12-04T10:34:13.605763357Z
+
+===== RECENT ROUTER LOGS =====
+1: [36mlo: [0m<LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback [33m00:00:00:00:00:00[0m brd [33m00:00:00:00:00:00[0m
+    inet [35m127.0.0.1[0m/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 [34m::1[0m/128 scope host 
+       valid_lft forever preferred_lft forever
+2: [36meth0@if11: [0m<BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state [32mUP [0mgroup default 
+    link/ether [33mc6:9c:26:9e:a7:74[0m brd [33mff:ff:ff:ff:ff:ff[0m link-netnsid 0
+    inet [35m172.18.0.4[0m/16 brd [35m172.18.255.255 [0mscope global eth0
+       valid_lft forever preferred_lft forever
+14: [36meth1@if8: [0m<BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state [32mUP [0mgroup default 
+    link/ether [33m16:5e:08:b3:f5:ed[0m brd [33mff:ff:ff:ff:ff:ff[0m link-netnsid 0
+    inet [35m192.168.95.200[0m/24 brd [35m192.168.95.255 [0mscope global eth1
+       valid_lft forever preferred_lft forever
+    inet [35m192.168.95.1[0m/24 scope global secondary eth1
+       valid_lft forever preferred_lft forever
+15: [36meth2@if7: [0m<BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state [32mUP [0mgroup default 
+    link/ether [33m56:3a:19:b1:4f:22[0m brd [33mff:ff:ff:ff:ff:ff[0m link-netnsid 0
+    inet [35m192.168.90.200[0m/24 brd [35m192.168.90.255 [0mscope global eth2
+       valid_lft forever preferred_lft forever
+    inet [35m192.168.90.1[0m/24 scope global secondary eth2
+       valid_lft forever preferred_lft forever
+default via 172.18.0.1 dev eth0 
+172.18.0.0/16 dev eth0 proto kernel scope link src 172.18.0.4 
+192.168.90.0/24 dev eth2 proto kernel scope link src 192.168.90.200 
+192.168.95.0/24 dev eth1 proto kernel scope link src 192.168.95.200 
+Starting Wazuh v4.14.4...
+Deleting PID file '/var/ossec/var/run/wazuh-modulesd-121.pid' not used...
+Deleting PID file '/var/ossec/var/run/wazuh-logcollector-97.pid' not used...
+Deleting PID file '/var/ossec/var/run/wazuh-syscheckd-83.pid' not used...
+Deleting PID file '/var/ossec/var/run/wazuh-agentd-70.pid' not used...
+Deleting PID file '/var/ossec/var/run/wazuh-execd-59.pid' not used...
+Started wazuh-execd...
+Started wazuh-agentd...
+Started wazuh-syscheckd...
+Started wazuh-logcollector...
+Started wazuh-modulesd...
+Completed.
+2026-12-04 10:34:26,249 INFO Included extra file "/etc/supervisor/conf.d/router.conf" during parsing
+2026-12-04 10:34:26,252 INFO Set uid to user 0 succeeded
+Unlinking stale socket /var/run/supervisor.sock
+2026-12-04 10:34:26,599 INFO RPC interface 'supervisor' initialized
+2026-12-04 10:34:26,599 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-12-04 10:34:26,600 INFO supervisord started with pid 1
+2026-12-04 10:34:27,605 INFO spawned: 'arpmon' with pid 462
+2026-12-04 10:34:27,613 INFO spawned: 'dnsmasq' with pid 463
+2026-12-04 10:34:27,620 INFO spawned: 'flask' with pid 464
+2026-12-04 10:34:27,628 INFO spawned: 'suricata' with pid 465
+2026-12-04 10:34:27,639 INFO spawned: 'ulogd2' with pid 466
+WARNING: scheduler configuration failed: Operation not permitted
+2026-12-04 10:34:27,802 CRIT uncaptured python exception, closing channel <POutputDispatcher at 139622504557648 for <Subprocess at 139622504282960 with name ulogd2 in state STARTING> (stderr)> (<class 'OSError'>:[Errno 29] Illegal seek [/usr/lib/python3/dist-packages/supervisor/supervisord.py|runforever|218] [/usr/lib/python3/dist-packages/supervisor/dispatchers.py|handle_read_event|276] [/usr/lib/python3/dist-packages/supervisor/dispatchers.py|record_output|210] [/usr/lib/python3/dist-packages/supervisor/dispatchers.py|_log|179] [/usr/lib/python3/dist-packages/supervisor/loggers.py|info|327] [/usr/lib/python3/dist-packages/supervisor/loggers.py|log|345] [/usr/lib/python3/dist-packages/supervisor/loggers.py|emit|227] [/usr/lib/python3/dist-packages/supervisor/loggers.py|doRollover|264])
+2026-12-04 10:34:28,604 INFO success: arpmon entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-04 10:34:28,606 INFO success: dnsmasq entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-04 10:34:28,876 INFO success: flask entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-04 10:34:28,878 INFO success: suricata entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-12-04 10:34:28,879 INFO success: ulogd2 entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)

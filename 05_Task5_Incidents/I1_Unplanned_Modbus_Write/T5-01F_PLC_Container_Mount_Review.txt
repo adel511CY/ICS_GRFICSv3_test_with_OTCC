@@ -1,0 +1,4 @@
+===== T5-01F: ACTIVE PLC CONTAINER MOUNT REVIEW =====
+2026-12-04T13:55:51+03:00
+Container: /plc
+Mount: /var/lib/docker/volumes/plc_volume/_data -> /docker_persistent

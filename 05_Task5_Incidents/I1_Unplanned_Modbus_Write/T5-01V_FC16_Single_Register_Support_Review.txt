@@ -1,0 +1,112 @@
+===== T5-01V: FC16 SINGLE REGISTER SUPPORT REVIEW =====
+2026-12-04T14:25:13+03:00
+===== WRITE MULTIPLE REGISTERS HANDLER =====
+719-    {
+720-        MessageLength = 12;
+721-    }
+722-}
+723-
+724-//-----------------------------------------------------------------------------
+725-// Implementation of Modbus/TCP Write Multiple Registers
+726-//-----------------------------------------------------------------------------
+727:void WriteMultipleRegisters(unsigned char *buffer, int bufferSize)
+728-{
+729-    int Start, WordDataLength, ByteDataLength;
+730-    int mb_error = ERR_NONE;
+731-
+732-    //this request must have at least 12 bytes. If it doesn't, it's a corrupted message
+733-    if (bufferSize < 12)
+734-    {
+735-        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+736-        return;
+737-    }
+738-
+739-    Start = word(buffer[8],buffer[9]);
+740-    WordDataLength = word(buffer[10],buffer[11]);
+741-    ByteDataLength = WordDataLength * 2;
+742-
+743-    //this request must have all the bytes it wants to write. If it doesn't, it's a corrupted message
+744-    if ( (bufferSize < (13 + ByteDataLength)) || (buffer[12] != ByteDataLength) )
+745-    {
+746-        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+747-        return;
+748-    }
+749-
+750-    //preparing response
+751-    buffer[4] = 0;
+752-    buffer[5] = 6; //Number of bytes after this one.
+753-
+754-    pthread_mutex_lock(&bufferLock);
+755-    for(int i = 0; i < WordDataLength; i++)
+756-    {
+757-        int position = Start + i;
+758-        int error = writeToRegisterWithoutLocking(position, word(buffer[13 + i * 2], buffer[14 + i * 2]));
+759-        if (error != ERR_NONE)
+760-        {
+761-            mb_error = error;
+762-        }
+763-    }
+764-    pthread_mutex_unlock(&bufferLock);
+765-
+766-    if (mb_error != ERR_NONE)
+767-    {
+768-        ModbusError(buffer, mb_error);
+769-    }
+770-    else
+771-    {
+772-        MessageLength = 12;
+773-    }
+774-}
+775-
+776-/**
+777- * @brief Sends a Modbus response frame for the DEBUG_INFO function code.
+778- *
+779- * This function constructs a Modbus response frame for the DEBUG_INFO function code.
+780- * The response frame includes the number of variables defined in the PLC program.
+781- *
+782- * Modbus Response Frame (DEBUG_INFO):
+783- * +-----+-------+-------+
+784- * | MB  | Count | Count |
+785- * | FC  |       |       |
+786- * +-----+-------+-------+
+787- * |0x41 | High  | Low   |
+788- * |     | Byte  | Byte  |
+789- * |     |       |       |
+790- * +-----+-------+-------+
+791- *
+792- * @return void
+793- */
+794-void debugInfo(unsigned char *mb_frame)
+795-{
+796-    uint16_t variableCount = get_var_count();
+797-    MessageLength = 10;
+798-    mb_frame[7] = MB_FC_DEBUG_INFO;
+799-    mb_frame[8] = (uint8_t)(variableCount >> 8); // High byte
+800-    mb_frame[9] = (uint8_t)(variableCount & 0xFF); // Low byte
+801-}
+802-
+803-/**
+804- * @brief Sends a Modbus response frame for the DEBUG_SET function code.
+805- *
+806- * This function constructs a Modbus response frame for the DEBUG_SET function code.
+807- * The response frame indicates whether the set trace command was successful or if
+808- * there was an error, such as an out-of-bounds index.
+809- *
+810- * Modbus Response Frame (DEBUG_SET):
+811- * +-----+------+
+812- * | MB  | Resp.|
+813- * | FC  | Code |
+814- * +-----+------+
+815- * |0x42 | Code |
+816- * +-----+------+
+817- *
+818- * @param varidx The index of the variable to set trace for.
+819- * @param flag The trace flag.
+820- * @param len The length of the trace data.
+821- * @param value Pointer to the trace data.
+822- * 
+823- * @return void
+824- */
+825-void debugSetTrace(unsigned char *mb_frame, uint16_t varidx, uint8_t flag, uint16_t len, void *value)
+826-{
+827-    uint16_t variableCount = get_var_count();

@@ -1,0 +1,13 @@
+===== T5-04A: SCENARIO 1 FC16 TEST CAPTURE START =====
+2026-12-04T15:33:08+03:00
+tcpdump: listening on eth2, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+
+===== CAPTURE PROCESS =====
+    PID     ELAPSED COMMAND
+  12074       00:03 tcpdump -U -nn -i eth2 -s 0 -w /tmp/T5-04A_S1_FC16_Test.pcap tcp port 502 and host 192.168.90.107 and host 192.168.95.2
+
+===== CAPTURE FILE =====
+-rw-r--r--. 1 tcpdump tcpdump 1.7K Dec  4 12:33 /tmp/T5-04A_S1_FC16_Test.pcap
+405 packets captured
+405 packets received by filter
+0 packets dropped by kernel

@@ -1,0 +1,22 @@
+===== T5-02G: TEAM APPROVAL DOCUMENTATION =====
+2026-12-04T14:42:07+03:00
+Original plan backup created.
+Approval section updated successfully.
+
+===== UPDATED APPROVAL SECTION =====
+## 2. Approval
+Team approval: Obtained.
+Approved by: Project team members.
+Change Request ID: CR-T5-I1-01 (proposed; pending official Change Log entry).
+
+## 3. Test Scope
+Source: HMI - 192.168.90.107
+Destination: PLC - 192.168.95.2
+Protocol: Modbus TCP
+Destination Port: 502
+Function Code: 16 (Write Multiple Registers)
+Register: 1054 (PLC variable %MW30 - TEST_INT)
+Quantity: 1 register
+
+===== SHA256 =====
+4b886c9550bce75d13a0518c9cd9ab40f7708cedf87fa6943628e8a852868c82  /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/T5-02A_Scenario1_Exercise_Plan_Draft.md

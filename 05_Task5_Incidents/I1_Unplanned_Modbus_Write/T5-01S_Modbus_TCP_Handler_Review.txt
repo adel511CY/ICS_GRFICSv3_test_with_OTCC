@@ -1,0 +1,149 @@
+===== T5-01S: MODBUS TCP REQUEST HANDLER REVIEW =====
+2026-12-04T14:18:24+03:00
+===== MODBUS REQUEST DISPATCH =====
+41-#define MIN_32B_RANGE                   2048
+42-#define MAX_32B_RANGE                   4095
+43-#define MIN_64B_RANGE                   4096
+44-#define MAX_64B_RANGE                   8191
+45-
+46-#define MB_FC_NONE                      0
+47-#define MB_FC_READ_COILS                1
+48-#define MB_FC_READ_INPUTS               2
+49:#define MB_FC_READ_HOLDING_REGISTERS    3
+50-#define MB_FC_READ_INPUT_REGISTERS      4
+51-#define MB_FC_WRITE_COIL                5
+52-#define MB_FC_WRITE_REGISTER            6
+53-#define MB_FC_WRITE_MULTIPLE_COILS      15
+54-#define MB_FC_WRITE_MULTIPLE_REGISTERS  16
+55-#define MB_FC_DEBUG_INFO                0x41 // Request debug variables count
+56-#define MB_FC_DEBUG_SET                 0x42 // Debug set trace (force variable)
+57-#define MB_FC_DEBUG_GET                 0x43 // Debug get trace (read variables)
+--
+160-
+161-//-----------------------------------------------------------------------------
+162-// Response to a Modbus Error
+163-//-----------------------------------------------------------------------------
+164-void ModbusError(unsigned char *buffer, int mb_error)
+165-{
+166-    buffer[4] = 0;
+167-    buffer[5] = 3;
+168:    buffer[7] = buffer[7] | 0x80; //set the highest bit
+169-    buffer[8] = mb_error;
+170-    MessageLength = 9;
+171-}
+172-
+173-//-----------------------------------------------------------------------------
+174-// Implementation of Modbus/TCP Read Coils
+175-//-----------------------------------------------------------------------------
+176-void ReadCoils(unsigned char *buffer, int bufferSize)
+--
+302-    {
+303-        MessageLength = ByteDataLength + 9;
+304-    }
+305-}
+306-
+307-//-----------------------------------------------------------------------------
+308-// Implementation of Modbus/TCP Read Holding Registers
+309-//-----------------------------------------------------------------------------
+310:void ReadHoldingRegisters(unsigned char *buffer, int bufferSize)
+311-{
+312-    int Start, WordDataLength, ByteDataLength;
+313-    int mb_error = ERR_NONE;
+314-
+315-    //this request must have at least 12 bytes. If it doesn't, it's a corrupted message
+316-    if (bufferSize < 12)
+317-    {
+318-        ModbusError(buffer, ERR_ILLEGAL_DATA_VALUE);
+--
+1116-
+1117-    //check if the message is long enough
+1118-    if (bufferSize < 8)
+1119-    {
+1120-        ModbusError(buffer, ERR_ILLEGAL_FUNCTION);
+1121-    }
+1122-
+1123-    //****************** Read Coils **********************
+1124:    else if(buffer[7] == MB_FC_READ_COILS)
+1125-    {
+1126-        ReadCoils(buffer, bufferSize);
+1127-    }
+1128-
+1129-    //*************** Read Discrete Inputs ***************
+1130:    else if(buffer[7] == MB_FC_READ_INPUTS)
+1131-    {
+1132-        ReadDiscreteInputs(buffer, bufferSize);
+1133-    }
+1134-
+1135-    //****************** Read Holding Registers ******************
+1136:    else if(buffer[7] == MB_FC_READ_HOLDING_REGISTERS)
+1137-    {
+1138:        ReadHoldingRegisters(buffer, bufferSize);
+1139-    }
+1140-
+1141-    //****************** Read Input Registers ******************
+1142:    else if(buffer[7] == MB_FC_READ_INPUT_REGISTERS)
+1143-    {
+1144-        ReadInputRegisters(buffer, bufferSize);
+1145-    }
+1146-
+1147-    //****************** Write Coil **********************
+1148:    else if(buffer[7] == MB_FC_WRITE_COIL)
+1149-    {
+1150-        WriteCoil(buffer, bufferSize);
+1151-    }
+1152-
+1153-    //****************** Write Register ******************
+1154:    else if(buffer[7] == MB_FC_WRITE_REGISTER)
+1155-    {
+1156-        WriteRegister(buffer, bufferSize);
+1157-    }
+1158-
+1159-    //****************** Write Multiple Coils **********************
+1160:    else if(buffer[7] == MB_FC_WRITE_MULTIPLE_COILS)
+1161-    {
+1162-        WriteMultipleCoils(buffer, bufferSize);
+1163-    }
+1164-
+1165-    //****************** Write Multiple Registers ******************
+1166:    else if(buffer[7] == MB_FC_WRITE_MULTIPLE_REGISTERS)
+1167-    {
+1168-        WriteMultipleRegisters(buffer, bufferSize);
+1169-    }
+1170-
+1171-    //****************** Debug Info ******************
+1172:    else if(buffer[7] == MB_FC_DEBUG_INFO)
+1173-    {
+1174-        debugInfo(buffer);
+1175-    }
+1176-
+1177-    //****************** Debug Get Trace ******************
+1178:    else if(buffer[7] == MB_FC_DEBUG_GET)
+1179-    {
+1180-        //field1 = startidx, field2 = endidx
+1181-        debugGetTrace(buffer, field1, field2);
+1182-    }
+1183-
+1184-    //****************** Debug Get Trace List ******************
+1185:    else if(buffer[7] == MB_FC_DEBUG_GET_LIST)
+1186-    {
+1187-        //field1 = numIndexes
+1188-        debugGetTraceList(buffer, field1, &buffer[10]);
+1189-    }
+1190-    
+1191-    //****************** Debug Set Trace ******************
+1192:    else if(buffer[7] ==MB_FC_DEBUG_SET)
+1193-    {
+1194-        //field1 = varidx
+1195-        debugSetTrace(buffer, field1, flag, len, value);
+1196-    }
+1197-
+1198-    //****************** Debug Get MD5 ******************
+1199:    else if(buffer[7] ==MB_FC_DEBUG_GET_MD5)
+1200-    {
+1201-        debugGetMd5(buffer, endianness_check);
+1202-    }
+1203-
+1204-    //****************** Function Code Error ******************
+1205-    else
+1206-    {
+1207-        ModbusError(buffer, ERR_ILLEGAL_FUNCTION);

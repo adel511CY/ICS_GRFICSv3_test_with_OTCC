@@ -1,0 +1,7 @@
+===== T5-01E: TEST REGISTER USAGE REVIEW =====
+2026-12-04T13:53:57+03:00
+
+===== TEST_INT AND MW30 REFERENCES =====
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/PLC_Backup/T3-03_PreHardening_2026-11-29/326339.st:156:    test_int AT %MW30 : UINT;
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/PLC_Recovery/Rollback_PreRestore_2026-12-02/st_files/326339.st:156:    test_int AT %MW30 : UINT;
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/PLC_Recovery/Rollback_PreRestore_2026-12-02/st_files/690525.st:156:    test_int AT %MW30 : UINT;

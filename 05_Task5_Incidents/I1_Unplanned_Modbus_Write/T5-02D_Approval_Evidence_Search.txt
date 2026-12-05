@@ -1,0 +1,10 @@
+===== T5-02D: EXISTING TEAM APPROVAL EVIDENCE SEARCH =====
+2026-12-04T14:36:44+03:00
+
+===== PROJECT ADMIN FILES =====
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/00_Project_Admin/1.TXT
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/00_Project_Admin/Change_Log.csv
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/00_Project_Admin/Change_Log_PreRepair_2026-12-01.csv
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/00_Project_Admin/Deviations.md
+
+===== SCENARIO 1 AND CR-T5 REFERENCES =====

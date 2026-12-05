@@ -1,0 +1,64 @@
+===== T5-05B: SCENARIO 1 REPORT COMPLETENESS CHECK =====
+2026-12-04T15:48:14+03:00
+
+===== LINE AND WORD COUNT =====
+ 134  903 /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/Incident_Report_Scenario1.md
+
+===== REPORT SECTIONS =====
+4:### 1. Incident Information
+19:### 2. Incident Description
+27:### 3. Timeline of Events
+41:### 4. Detection
+59:### 5. Evidence Collected
+79:### 6. Containment Actions
+90:### 7. Recovery Actions
+102:### 8. Root Cause and Analysis
+110:### 9. Lessons Learned
+120:### 10. Final Assessment
+
+===== FINAL REPORT CONTENT =====
+### 7. Recovery Actions
+
+The recovery procedure was successful:
+
+1. Read the current TEST_INT value and confirmed it was 1.
+2. Sent an FC16 request to restore register 1054 to 0.
+3. Received a successful PLC acknowledgement.
+4. Performed a final FC03 read.
+5. Verified that TEST_INT returned to its original value of 0.
+
+Recovery Result: PASS.
+
+### 8. Root Cause and Analysis
+
+The exercise demonstrated that an HMI-originated Modbus FC16 write can reach the PLC and modify the targeted register.
+
+The custom Suricata rule successfully identified the FC16 operation. However, the IDS operated in alert-only mode, allowing the request to reach the PLC.
+
+The exercise also demonstrated the importance of correlating Modbus alerts with approved change records and operational change windows. A protocol alert alone does not establish whether a write was authorized.
+
+### 9. Lessons Learned
+
+- Modbus write operations should be monitored and associated with approved change records.
+- HMI and engineering workstation access to PLCs should be restricted to authorized sources.
+- Suricata custom rules can provide visibility into specific Modbus function codes.
+- IDS alerts do not automatically prevent unauthorized writes.
+- OT containment procedures must account for operational availability and safety.
+- Recovery procedures should verify the original PLC register value after a test or incident.
+- Evidence should include packet captures, IDS alerts, request details, and recovery verification.
+
+### 10. Final Assessment
+
+Scenario 1 was completed successfully.
+
+- Modbus FC16 write executed: PASS
+- PLC acknowledgement received: PASS
+- Read-back verification: PASS
+- Suricata custom SID 9900402 detection: PASS
+- Default SID 9000001 detection: PASS
+- PCAP evidence collected: PASS
+- Original TEST_INT value restored to 0: PASS
+
+The exercise confirmed that the IDS detected the Modbus write, while also identifying that detection was not equivalent to automatic prevention.
+
+Final Scenario Status: COMPLETED.

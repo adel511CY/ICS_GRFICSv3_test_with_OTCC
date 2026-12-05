@@ -1,0 +1,60 @@
+===== T5-S2-02: READ-ONLY LOGIN PAGE INSPECTION =====
+2026-12-04T15:55:10+03:00
+
+===== FETCH LOGIN PAGE =====
+
+===== HTTP RESPONSE =====
+HTTP/1.1 200 
+Set-Cookie: JSESSIONID=9AEEA59B62849591EB01A12CF058E887; Path=/; HttpOnly
+X-XSS-Protection: 1; mode=block
+X-Frame-Options: SAMEORIGIN
+Content-Type: text/html;charset=UTF-8
+Content-Language: en
+Transfer-Encoding: chunked
+Date: Fri, 04 Dec 2026 12:55:22 GMT
+
+
+===== LOGIN FORM FIELDS =====
+25:  <meta name="Copyright" content="ScadaLTS &copy;2026"/>
+26:  <meta name="DESCRIPTION" content="ScadaLTS Software"/>
+27:  <meta name="KEYWORDS" content="ScadaLTS Software"/>
+32:  <link href="assets/layout.css" type="text/css" rel="stylesheet"/>
+40:      <link href="assets/common_DEFAULT.css" type="text/css" rel="stylesheet"/>
+44:  <link rel="stylesheet" type="text/css" href="assets/user_styles.css"/>
+47:  <style type="text/css">
+57:  <script type="text/javascript">
+61:  <!-- script type="text/javascript" src="http://o.aolcdn.com/dojo/0.4.2/dojo.js"></script -->
+62:  <script type="text/javascript" src="resources/dojo/dojo.js"></script>
+63:  <script type="text/javascript" src="resources/jQuery/jquery-1.10.2.min.js"></script>
+65:  <script type="text/javascript">
+69:  <script type="text/javascript" src="dwr/engine.js"></script>
+70:  <script type="text/javascript" src="dwr/util.js"></script>
+71:  <script type="text/javascript" src="dwr/interface/MiscDwr.js"></script>
+72:  <script type="text/javascript" src="resources/soundmanager2-nodebug-jsmin.js"></script>
+73:  <script type="text/javascript" src="resources/common.js"></script>
+77:  <script type="text/javascript">
+81:    <script type="text/javascript" src="resources/header.js"></script>
+82:    <script type="text/javascript">
+85:			if (filetype=="js"){ //if filename is a external JavaScript file
+89:			} else if (filetype=="css"){ //if filename is an external CSS file
+167:          <a href="login.htm"><img class="ptr"  src="images/control_play_blue.png" onmouseover="if (typeof hMD == 'function') hMD('Login', this);" onmouseout="if (typeof hMD == 'function') hMD();" border="0"/></a>
+195:  <script type="text/javascript">
+199:        $("username").focus();
+221:  <div class="login-container">
+223:    <div class="login-browser">
+230:    <div class="login-box">
+231:      <form name="f" action="login.htm" method="post" onclick="nag()">
+236:            <input id="username" type="text" name="username" value="" maxlength="40"/>
+241:          <div class="formLabelRequired">Password</div>
+243:            <input id="password" type="password" name="password" value="" maxlength="20"/>
+252:        <div class="login-button" align="center">
+253:          <input type="submit" value="Login"/>
+257:      </form>
+270:  <script type="text/javascript">dojo.addOnLoad(setFocus);</script>
+
+===== PAGE TITLE =====
+
+===== SAVED EVIDENCE =====
+-rw-r--r--. 1 mohammed mohammed  280 Dec  4 15:55 /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-02_Login_HTTP_Headers.txt
+-rw-r--r--. 1 mohammed mohammed 8.8K Dec  4 15:55 /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-02_Login_Page.html
+-rw-r--r--. 1 mohammed mohammed 2.8K Dec  4 15:55 /home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-02_Login_Page_Inspection.txt

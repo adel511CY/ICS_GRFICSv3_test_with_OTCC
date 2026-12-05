@@ -1,0 +1,6 @@
+===== T5-05C: UPDATE CHANGE LOG - SCENARIO 1 COMPLETION =====
+2026-12-04T15:49:32+03:00
+ERROR: Expected one CR-T5-I1-01 row; found 0.
+
+===== VERIFY CR-T5-I1-01 ROW =====
+2026-12-04,Controlled Scenario 1 exercise: single HMI-originated Modbus FC16 write to PLC TEST_INT (%MW30 / Modbus address 1054),"Validate Suricata SID 9900402 detection of an HMI-to-PLC Function Code 16 write, limited to one dedicated test register and excluding process setpoints, coils and outputs.",محمد الحسن الفرج,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,Approved for controlled lab exercise under CR-T5-I1-01. Execution pending final Suricata readiness and pre-exercise checks. Original TEST_INT value: 0; restore and verify after test.

@@ -1,0 +1,26 @@
+===== SCENARIO 3 PRE-CHANGE BACKUP =====
+2026-12-04T16:57:52+03:00
+===== ACTIVE PROGRAM =====
+287255.st
+===== ACTIVE SOURCE HASH =====
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_Active_287255.st
+===== PERSISTENT PROGRAM HASHES =====
+74559770cd7d99720f094cf46bb6f1e4678c946001b943529e0fb7b8bd22871a  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/active_program
+f9e0907b98e3c08b141061aa021f9e04b83851610962a3ec99a67484ee6a03f7  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/dnp3.cfg
+100fff43b46d1af19f4d59a0b15b878a2c5371098df34fbfa79d154be4542199  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/mbconfig.cfg
+301ab8ed4d99aee19108f54fd08306b21018f8d99cc2be87b32f87c1bac73450  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/openplc.db
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/persistent.file
+6f740158220d900cdc6168274822f7816357625bcbaaa69e482c5f6d55cd90f5  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/st_files/326339.st
+743ce2b06cb81a470b99186ebb820f301579bd4542b47abf96bbf071531cd3a1  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/st_files/326339.st.dbg
+c4716d251b0a5c12f2e7cbfecef3c9480d91c137a8bfc6496a7cc4b0ca105f1b  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/st_files/655326.st
+c7ad9d3bb22c0df46c6fee952cb32c4fbc97504782ea78220ff333e47fe2c9fe  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/st_files/655326.st.dbg
+330bb657fe60c384023d733cb6972fa1568518d3c0a034bdaaa4247eed28b4f4  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/st_files/690525.st
+6377357469afc015f5e0cf04b5673b29f9ea9231526c54c019210230199d27c2  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/st_files/690525.st.dbg
+02dda05c3b9180519ae6dc8070bbdaf0b503bdfe6295597001a55a2ad3be1971  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/st_files/blank_program.st
+59a225869eac089b458e4837e8bcc3389ae18c2387ffc6c57458033dfc112ea4  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/st_files/blank_program.st.dbg
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  05_Task5_Incidents/I3_Unauthorized_PLC_Program_Change/PLC_Backup/T5-I3_PreChange_PLC_Persistent/st_files/st_files
+===== CONTAINER STATUS =====
+CONTAINER ID   IMAGE                         COMMAND                  CREATED      STATUS                 PORTS                                                   NAMES
+f11d93166c94   fortiphyd/grfics-simulation   "/entrypoint.sh /usr…"   7 days ago   Up 3 hours (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp                     simulation
+253c94586588   fortiphyd/grfics-plc          "/workdir/start_open…"   7 days ago   Up 3 hours (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp             plc
+8ec5822a5c07   fortiphyd/grfics-scadalts     "/__cacert_entrypoin…"   7 days ago   Up 3 hours (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp   HMI

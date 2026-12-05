@@ -1,0 +1,8 @@
+===== T5-03H-RETRY-4: CAPTURE STATUS CHECK =====
+2026-12-04T15:10:23+03:00
+
+===== TCPDUMP PROCESS =====
+    PID     ELAPSED COMMAND
+
+===== PCAP FILE STATUS =====
+-rw-r--r--. 1 tcpdump tcpdump 51K Dec  4 12:09 /tmp/T5-03H_HMI_PLC_ReadOnly_FC03.pcap

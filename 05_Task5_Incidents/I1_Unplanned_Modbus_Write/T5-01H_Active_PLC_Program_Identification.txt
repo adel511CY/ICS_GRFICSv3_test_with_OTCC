@@ -1,0 +1,9 @@
+===== T5-01H: ACTIVE PLC PROGRAM IDENTIFICATION =====
+2026-12-04T14:00:30+03:00
+
+===== ACTIVE PROGRAM POINTER =====
+
+===== AVAILABLE PLC PROGRAMS =====
+
+===== TEST_INT REFERENCES IN PERSISTENT PROGRAMS =====
+grep: /docker_persistent/st_files/*.st: No such file or directory

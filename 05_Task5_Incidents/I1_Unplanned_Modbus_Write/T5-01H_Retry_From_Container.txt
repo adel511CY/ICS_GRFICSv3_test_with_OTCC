@@ -1,0 +1,35 @@
+===== T5-01H RETRY: ACTIVE PLC PROGRAM IDENTIFICATION =====
+2026-12-04T14:01:47+03:00
+===== ACTIVE PROGRAM POINTER =====
+287255.st
+
+===== AVAILABLE PLC PROGRAMS =====
+-rw-r--r--. 1 root root 7.4K Nov 27 10:11 /docker_persistent/st_files/326339.st
+-rw-r--r--. 1 root root 6.4K Nov 27 10:11 /docker_persistent/st_files/655326.st
+-rw-r--r--. 1 root root 6.8K Nov 27 10:11 /docker_persistent/st_files/690525.st
+-rw-r--r--. 1 root root  270 Nov 27 10:11 /docker_persistent/st_files/blank_program.st
+
+===== TEST_INT REFERENCES =====
+/docker_persistent/st_files/326339.st-151-  END_VAR
+/docker_persistent/st_files/326339.st-152-  VAR
+/docker_persistent/st_files/326339.st-153-    test_real : REAL;
+/docker_persistent/st_files/326339.st-154-  END_VAR
+/docker_persistent/st_files/326339.st-155-  VAR
+/docker_persistent/st_files/326339.st:156:    test_int AT %MW30 : UINT;
+/docker_persistent/st_files/326339.st-157-    run_bit AT %QX5.0 : BOOL := TRUE;
+/docker_persistent/st_files/326339.st-158-    manual_mode AT %QX0.0 : BOOL := FALSE;
+/docker_persistent/st_files/326339.st-159-    f1_manual_sp AT %QW10 : UINT := 0;
+/docker_persistent/st_files/326339.st-160-    f2_manual_sp AT %QW11 : UINT := 0;
+/docker_persistent/st_files/326339.st-161-    purge_manual_sp AT %QW12 : UINT := 65535;
+--
+/docker_persistent/st_files/690525.st-151-  END_VAR
+/docker_persistent/st_files/690525.st-152-  VAR
+/docker_persistent/st_files/690525.st-153-    test_real : REAL;
+/docker_persistent/st_files/690525.st-154-  END_VAR
+/docker_persistent/st_files/690525.st-155-  VAR
+/docker_persistent/st_files/690525.st:156:    test_int AT %MW30 : UINT;
+/docker_persistent/st_files/690525.st-157-  END_VAR
+/docker_persistent/st_files/690525.st-158-
+/docker_persistent/st_files/690525.st-159-
+/docker_persistent/st_files/690525.st-160-
+/docker_persistent/st_files/690525.st-161-  f1_valve_sp := control(

@@ -1,0 +1,10 @@
+===== T5-01Q: HMI MODBUS CLIENT TOOL DISCOVERY =====
+2026-12-04T14:14:50+03:00
+===== MODBUS CLIENT BINARIES =====
+
+===== PYTHON MODBUS LIBRARY =====
+pymodbus: None
+minimalmodbus: None
+pyModbusTCP: None
+
+===== NODE MODBUS LIBRARY =====

@@ -1,0 +1,148 @@
+===== T5-S2-03: DEFAULT LOGIN REFERENCE INSPECTION =====
+2026-12-04T15:57:11+03:00
+
+===== LOGIN FORM DETAILS =====
+      <img id="browserImg" src="images/magnifier.png" style="height: 10px;width: auto;"/>
+      <span id="okMsg" style="display:none">This browser is supported.</span>
+      <span id="warnMsg" style="display:none">Your browser may work with this product, but is not officially supported by Serotonin Software. We instead recommend the use of <a href="http://www.mozilla.com/" target="_blank">Firefox</a>, Chrome, or Internet Explorer 7</span>
+    </div>
+
+    <div class="login-box">
+      <form name="f" action="login.htm" method="post" onclick="nag()">
+
+        <div class="form-box">
+          <div class="formLabelRequired">User id</div>
+          <div class="formField">
+            <input id="username" type="text" name="username" value="" maxlength="40"/>
+          </div>
+        </div>
+
+        <div class="form-box">
+          <div class="formLabelRequired">Password</div>
+          <div class="formField">
+            <input id="password" type="password" name="password" value="" maxlength="20"/>
+          </div>
+        </div>
+
+        <div class="formError">
+            
+        </div>
+
+
+        <div class="login-button" align="center">
+          <input type="submit" value="Login"/>
+          <img class="ptr"  src="images/help.png" alt="Help" title="Help" onclick="help('welcomeToMango', this);" style="display:inline; width:auto; height: 16px; vertical-align:bottom; margin-bottom: 4px;" border="0"/>
+        </div>
+
+      </form>
+    </div>
+    
+  </div>
+
+===== PROJECT DOCUMENTATION REFERENCES =====
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-20_grfics_dependencies_review.txt:12:fortiphyd/grfics-scadalts
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-20_grfics_dependencies_review.txt:27:102:    image: fortiphyd/grfics-scadalts
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-20_grfics_dependencies_review.txt:29:105:      context: ./scadalts
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-21_grfics_image_pull.txt:11: Image fortiphyd/grfics-scadalts Pulling 
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-21_grfics_image_pull.txt:8887: Image fortiphyd/grfics-scadalts Pulled 
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-21_grfics_image_pull.txt:9852:fortiphyd/grfics-scadalts:latest      92193fe95ba6          2GB          583MB        
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-22_image_verification_summary.txt:5:PRESENT: fortiphyd/grfics-scadalts:latest
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-23_container_health_check.txt:4:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          13 minutes ago   Up 13 minutes (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-23_containers_startup.txt:5: Volume scadalts_db Creating 
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-23_containers_startup.txt:8: Volume scadalts_db Created 
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-23_containers_startup.txt:37:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          12 seconds ago   Up 1 second (health: starting)    3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-23_containers_startup.txt:47:HMI          fortiphyd/grfics-scadalts      Up 3 seconds (health: starting)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-30_pre_snapshot_readiness.txt:6:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          About an hour ago   Up About an hour (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-33_Container_Exit_Investigation.txt:7:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          5 hours ago   Exited (255) 2 hours ago   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-33_Container_Exit_Investigation.txt:18:HMI                   Exited (255) 2 hours ago   fortiphyd/grfics-scadalts
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-35_Post_Startup_Status.txt:3:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          6 hours ago   Up 3 minutes (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-20_Authentication_Baseline.txt:23:W-02A: HMI default credentials remain active.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-20_Authentication_Baseline.txt:24:W-02B: PLC default credentials remain active.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-20_Authentication_Baseline.txt:25:W-02C: Firewall default credentials remain active.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-22_Weakness_Register_Baseline.txt:16:W-02A - HMI Default Credentials Accepted
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-22_Weakness_Register_Baseline.txt:23:Evidence: Default credentials were accepted and login succeeded.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-22_Weakness_Register_Baseline.txt:30:W-02B - PLC Default Credentials Accepted
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-22_Weakness_Register_Baseline.txt:39:Evidence: Default credentials were accepted and login succeeded.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-22_Weakness_Register_Baseline.txt:46:W-02C - Firewall Default Credentials Accepted
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-22_Weakness_Register_Baseline.txt:52:Evidence: Default credentials were accepted and login succeeded.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-23_Asset_Inventory_Baseline.md:22:| Router / Firewall | 192.168.95.200 | ICS | Level 3.5 - Boundary (provisional) | Routes and filters communication between lab network segments; provides DNS and firewall management services | TCP 53, TCP 5000, UDP 53 | DNS, HTTP | W-02C: Default credentials accepted (High). W-02D: Allow-Any rule displayed (High, conditional on runtime enforcement). W-05: Management interface available over HTTP (Medium). |
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-23_Asset_Inventory_Baseline.md:23:| Router / Firewall | 192.168.90.200 | DMZ | Level 3.5 - Boundary (provisional) | DMZ-facing interface of the same Router container | TCP 53, TCP 5000, UDP 53 | DNS, HTTP | W-02C: Default credentials accepted (High). W-02D: Allow-Any rule displayed (High, conditional on runtime enforcement). W-05: Management interface available over HTTP (Medium). |
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-23_Asset_Inventory_Baseline.md:24:| PLC | 192.168.95.2 | ICS | Level 1 | Industrial controller; communicates with the simulated process using Modbus TCP | TCP 502, TCP 8080 | Modbus TCP, HTTP | W-02B: Default credentials accepted (High). W-03: Modbus traffic visible without encryption (Medium). W-04: PLC Modbus service reachable from other lab assets (Medium). W-05: Web management interface available over HTTP (Medium). |
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-23_Asset_Inventory_Baseline.md:27:| HMI | 192.168.90.107 | DMZ | Level 2 | Human-Machine Interface used to monitor and interact with the simulated industrial process | TCP 8080 | HTTP | W-02A: Default credentials accepted (High). W-05: Web management interface available over HTTP (Medium). |
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-01_Pre_Hardening_Preflight.txt:7:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          2 days ago   Up 13 minutes (healthy)      3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-26_Firewall_PostApply_Verification.txt:40:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          3 days ago   Up 5 hours (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-38_Final_PreApply_Check.txt:7:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          3 days ago   Up 8 hours (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-40_PostHardening_Firewall_Verification.txt:63:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          3 days ago   Up 9 hours (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-59_Final_Change_Log_Review.txt:22:Reason: Remove default credentials identified during Task 2.6
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-59_Final_Change_Log_Review.txt:30:Reason: Remove default credentials identified during Task 2.6
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-59_Final_Change_Log_Review.txt:38:Reason: Remove default credentials identified during Task 2.6
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/03_Task3_Security_Hardening/Command_Logs/T3-61_Plant_Availability_Check.txt:5:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          3 days ago   Up 11 hours (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1C_Wazuh_Zeek_Startup_Verification.txt:12:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          5 days ago      Up 3 minutes (healthy)    3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1D_Wazuh_Service_Agent_Verification.txt:26:   ID: 001, Name: scadalts, IP: any, Active
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1G_Wazuh_Agent_DNS_Connectivity.txt:111:   ID: 001, Name: scadalts, IP: any, Active
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1I_EWS_Manager_Connectivity.txt:8:   ID: 001, Name: scadalts, IP: any, Active
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1N_Change_Log_PreUpdate_Review.txt:8:2026-11-30,Change HMI administrator password,Remove default credentials identified during Task 2.6,عادل عوض المقاطي,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1N_Change_Log_PreUpdate_Review.txt:9:2026-11-30,Change PLC password,Remove default credentials identified during Task 2.6,عادل عوض المقاطي,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1N_Change_Log_PreUpdate_Review.txt:10:2026-11-30,Change Firewall administrator password,Remove default credentials identified during Task 2.6,عادل عوض المقاطي,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1N_Change_Log_PreUpdate_Review.txt:17:2026-11-30,Change HMI administrator password,Remove default credentials identified during Task 2.6,عادل عوض المقاطي,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1N_Change_Log_PreUpdate_Review.txt:18:2026-11-30,Change PLC password,Remove default credentials identified during Task 2.6,عادل عوض المقاطي,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1N_Change_Log_PreUpdate_Review.txt:19:2026-11-30,Change Firewall administrator password,Remove default credentials identified during Task 2.6,عادل عوض المقاطي,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1Q3_EWS_Wazuh_Enrollment_Status.txt:117:   ID: 001, Name: scadalts, IP: any, Active
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1Q3_EWS_Wazuh_Enrollment_Status.txt:134:2026/12/02 15:27:15 wazuh-authd: INFO: Received request for a new agent (scadalts) from: 192.168.90.107
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/04_Task4_SOC_IDS/Command_Logs/T4-C1Q3_EWS_Wazuh_Enrollment_Status.txt:135:2026/12/02 15:27:15 wazuh-authd: INFO: Agent key generated for 'scadalts' (requested by any)
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/T5-01A_Change_Log_PreExercise_Review.txt:8:2026-11-30,Change HMI administrator password,Remove default credentials identified during Task 2.6,عادل عوض المقاطي,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/T5-01A_Change_Log_PreExercise_Review.txt:9:2026-11-30,Change PLC password,Remove default credentials identified during Task 2.6,عادل عوض المقاطي,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/T5-01A_Change_Log_PreExercise_Review.txt:10:2026-11-30,Change Firewall administrator password,Remove default credentials identified during Task 2.6,عادل عوض المقاطي,عادل عوض المقاطي; محمد الحسن الفرج; أحمد عبدالمطلوب النخلى,Password changed; before-and-after screenshots captured. Entry reconciled on 2026-12-01. New password not recorded.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/T5-02C_Official_Change_Log_Validation.txt:32:  Column 3: Remove default credentials identified during Task 2.6
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/T5-02C_Official_Change_Log_Validation.txt:40:  Column 3: Remove default credentials identified during Task 2.6
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I1_Unplanned_Modbus_Write/T5-02C_Official_Change_Log_Validation.txt:48:  Column 3: Remove default credentials identified during Task 2.6
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-02_Login_Page_Inspection.txt:18:25:  <meta name="Copyright" content="ScadaLTS &copy;2026"/>
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-02_Login_Page_Inspection.txt:19:26:  <meta name="DESCRIPTION" content="ScadaLTS Software"/>
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-02_Login_Page_Inspection.txt:20:27:  <meta name="KEYWORDS" content="ScadaLTS Software"/>
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:43:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-20_grfics_dependencies_review.txt:12:fortiphyd/grfics-scadalts
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:44:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-20_grfics_dependencies_review.txt:27:102:    image: fortiphyd/grfics-scadalts
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:45:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-20_grfics_dependencies_review.txt:29:105:      context: ./scadalts
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:46:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-21_grfics_image_pull.txt:11: Image fortiphyd/grfics-scadalts Pulling 
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:47:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-21_grfics_image_pull.txt:8887: Image fortiphyd/grfics-scadalts Pulled 
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:48:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-21_grfics_image_pull.txt:9852:fortiphyd/grfics-scadalts:latest      92193fe95ba6          2GB          583MB        
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:49:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-22_image_verification_summary.txt:5:PRESENT: fortiphyd/grfics-scadalts:latest
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:50:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-23_container_health_check.txt:4:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          13 minutes ago   Up 13 minutes (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:51:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-23_containers_startup.txt:5: Volume scadalts_db Creating 
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:52:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-23_containers_startup.txt:8: Volume scadalts_db Created 
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:53:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-23_containers_startup.txt:37:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          12 seconds ago   Up 1 second (health: starting)    3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:54:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-23_containers_startup.txt:47:HMI          fortiphyd/grfics-scadalts      Up 3 seconds (health: starting)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:55:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-30_pre_snapshot_readiness.txt:6:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          About an hour ago   Up About an hour (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:56:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-33_Container_Exit_Investigation.txt:7:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          5 hours ago   Exited (255) 2 hours ago   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:57:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-33_Container_Exit_Investigation.txt:18:HMI                   Exited (255) 2 hours ago   fortiphyd/grfics-scadalts
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:58:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/01_Task1_Lab_Setup/Command_Logs/T1-35_Post_Startup_Status.txt:3:HMI          fortiphyd/grfics-scadalts      "/__cacert_entrypoin…"   hmi          6 hours ago   Up 3 minutes (healthy)   3306/tcp, 0.0.0.0:6081->8080/tcp, [::]:6081->8080/tcp
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:59:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-20_Authentication_Baseline.txt:23:W-02A: HMI default credentials remain active.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:60:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-20_Authentication_Baseline.txt:24:W-02B: PLC default credentials remain active.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:61:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-20_Authentication_Baseline.txt:25:W-02C: Firewall default credentials remain active.
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:62:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-22_Weakness_Register_Baseline.txt:16:W-02A - HMI Default Credentials Accepted
+/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/05_Task5_Incidents/I2_Default_Password_Login_Attempt/T5-S2-03_Default_Login_Reference_Inspection.txt:63:/home/mohammed/project/ICS_GRFICSv3_test_with_OTCC/02_Task2_Asset_Discovery/Command_Logs/T2-22_Weakness_Register_Baseline.txt:23:Evidence: Default credentials were accepted and login succeeded.
+
+===== HMI DATABASE AND APPLICATION PROCESSES =====
+Database clients:
+/usr/bin/mysql
+/usr/bin/mariadb
+
+Relevant processes:
+mysqld          /usr/sbin/mysqld --datadir=/var/lib/mysql --user=mysql
+java            /opt/java/openjdk/bin/java -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager -Djdk.tls.ephemeralDHKeySize=2048 -Djava.protocol.handler.pkgs=org.apache.catalina.webresources -Dsun.io.useCanonCaches=false -Dorg.apache.catalina.security.SecurityListener.UMASK=0027 -Dignore.endorsed.dirs= -classpath /usr/local/tomcat/bin/bootstrap.jar:/usr/local/tomcat/bin/tomcat-juli.jar -Dcatalina.base=/usr/local/tomcat -Dcatalina.home=/usr/local/tomcat -Djava.io.tmpdir=/usr/local/tomcat/temp org.apache.catalina.startup.Bootstrap start
+
+===== HMI ENVIRONMENT VARIABLE NAMES (VALUES REDACTED) =====
+
+CATALINA_HOME=<redacted>
+JAVA_HOME=<redacted>
+JAVA_VERSION=<redacted>
+LANG=<redacted>
+LANGUAGE=<redacted>
+LC_ALL=<redacted>
+MYSQL_DATABASE=<redacted>
+MYSQL_PASSWORD=<redacted>
+MYSQL_ROOT_PASSWORD=<redacted>
+MYSQL_USER=<redacted>
+PATH=<redacted>
+SCADA_LTS_VERSION=<redacted>
+TOMCAT_PASSWORD=<redacted>
+TOMCAT_USER=<redacted>

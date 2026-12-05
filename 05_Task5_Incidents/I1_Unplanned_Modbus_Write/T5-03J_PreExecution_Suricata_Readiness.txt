@@ -1,0 +1,27 @@
+===== T5-03J: PRE-EXECUTION SURICATA READINESS =====
+2026-12-04T15:30:46+03:00
+
+===== SURICATA PROCESS =====
+root         465  3.2  0.8 737124 106540 ?       Sl   10:34   3:50 /usr/bin/suricata -i eth2 -c /etc/suricata/suricata.yaml
+
+===== CUSTOM RULES IN LOCAL RULE FILE =====
+2:alert modbus !192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: Modbus write to PLC from non-HMI source"; modbus: access write; classtype:bad-unknown; sid:9900401; rev:1;)
+5:alert modbus 192.168.90.107 any -> 192.168.95.2 502 (msg:"CECY412: HMI Modbus Function Code 16 multiple register write"; modbus: function 16; classtype:attempted-admin; sid:9900402; rev:1;)
+
+===== RULE FILE CONFIGURATION =====
+1927:default-rule-path: /etc/suricata/rules
+1929:rule-files:
+
+===== LOG FILE STATUS =====
+-rw-r--r--. 1 root root 222M Dec  4 12:30 /var/log/suricata/eve.json
+-rw-r--r--. 1 root root 3.8K Dec  2 18:50 /var/log/suricata/fast.log
+
+===== CURRENT FAST.LOG END =====
+12/01/2026-22:47:53.106286  [**] [1:9000001:1] GRFICS: Modbus Write Command Detected [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.90.107:35624 -> 192.168.95.2:502
+12/01/2026-22:47:56.947765  [**] [1:9000001:1] GRFICS: Modbus Write Command Detected [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.168.90.107:35624 -> 192.168.95.2:502
+12/02/2026-15:30:48.380631  [**] [1:2210044:2] SURICATA STREAM Packet with invalid timestamp [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 192.168.90.107:33704 -> 192.168.95.2:502
+12/02/2026-16:27:06.460993  [**] [1:2210044:2] SURICATA STREAM Packet with invalid timestamp [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 192.168.90.107:58964 -> 192.168.95.2:502
+12/02/2026-18:50:52.407192  [**] [1:2210044:2] SURICATA STREAM Packet with invalid timestamp [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 192.168.90.107:45464 -> 192.168.95.2:502
+
+===== EXISTING CUSTOM SID 9900402 COUNT IN EVE =====
+0
