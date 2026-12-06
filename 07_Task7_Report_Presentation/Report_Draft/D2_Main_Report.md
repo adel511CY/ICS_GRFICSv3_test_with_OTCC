@@ -138,7 +138,7 @@ The pattern is consistent. Boundary protection, passwords and PLC recovery are w
 |---|---|---|---|---|
 | 1 – High | Second IDS sensor (or switch SPAN/TAP) inside the ICS network; send HMI and OpenPLC logs to Wazuh with alerts for failed logins and program uploads; file-integrity monitoring on the PLC program | 1-5-3-5, 2-11-1-5, 2-11-1-7 | Low: open-source tools already in the lab | Turns Scenarios 2 and 3 from "missed" to "detected" |
 | 2 – High | Backup matrix for every device (HMI, EWS, router, PLC), one offline copy, quarterly timed restore | 2-8-1-1, 2-8-1-2 | Low | Keeps recovery near or below the measured 8 min |
-| 3 – High | Written approval before every change; retrospective sign-off of the 9 late Change Log entries | 1-5-3-1 | Process only | Audit-ready change control |
+| 3 – High | Written approval before every change; retrospective sign-off of the 8 late Change Log entries | 1-5-3-1 | Process only | Audit-ready change control |
 | 4 – High | Remove old password files from the public repository history, or make the repository private | 2-2-1-3 | Team decision needed | Removes a real credential exposure |
 | 5 – Medium | Remove the unreachable firewall rule; review host-published admin ports; alert when a new device joins | 2-4-1-6, 2-11-1-8 | Low | Cleaner boundary, rogue-device alerting |
 | 6 – Medium | Night-shift incident playbook (when it is safe to isolate the PLC) and quarterly drills | 2-12-1-2/3/7 | Process only | Faster, safer response |
