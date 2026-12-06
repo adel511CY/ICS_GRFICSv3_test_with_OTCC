@@ -1,6 +1,6 @@
-"""Build TeamLeaderID_Deliverable.docx (D2 + appendices A-E + D1) from repository files.
+"""Build 2440382_Deliverable.docx (D2 + appendices A-E + D1) from repository files.
 Run from the repository root:  python3 07_Task7_Report_Presentation/Report_Draft/build_deliverable.py
-Then convert:  soffice --headless --convert-to pdf --outdir 07_Task7_Report_Presentation/Report_Draft 07_Task7_Report_Presentation/Report_Draft/TeamLeaderID_Deliverable.docx
+Then convert:  soffice --headless --convert-to pdf --outdir 07_Task7_Report_Presentation/Report_Draft 07_Task7_Report_Presentation/Report_Draft/2440382_Deliverable.docx
 """
 import csv, os, re
 import docx
@@ -11,7 +11,7 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 ROOT = os.getcwd()
-OUT = os.path.join(ROOT, '07_Task7_Report_Presentation/Report_Draft/TeamLeaderID_Deliverable.docx')
+OUT = os.path.join(ROOT, '07_Task7_Report_Presentation/Report_Draft/2440382_Deliverable.docx')
 R = lambda p: os.path.join(ROOT, p)
 
 doc = docx.Document()
@@ -139,9 +139,9 @@ for t, s in (('CECY412 — ICS Security Lab Project', 14), ('Team Deliverable: D
     q = doc.add_paragraph(); q.alignment = WD_ALIGN_PARAGRAPH.CENTER; q.add_run(t).font.size = Pt(s)
 doc.add_paragraph()
 table([['Team member', 'Student ID', 'Role'],
-       ['Adel Awad Al-Maqati — Team Leader', '[ID]', 'Network Security Engineer'],
-       ['Mohammed Al-Hassan Al-Farraj', '[ID]', 'SOC Analyst'],
-       ['Ahmed Abdulmutalib Al-Nakhli', '[ID]', 'Incident and Compliance Lead']], size=10, widths=[8.5, 3, 5.5])
+       ['Adel Awad Al-Maqati — Team Leader', '2440382', 'Network Security Engineer'],
+       ['Mohammed Al-Hassan Al-Farraj', '2440288', 'SOC Analyst'],
+       ['Ahmed Abdulmutalib Al-Nakhli', '2444227', 'Incident and Compliance Lead']], size=10, widths=[8.5, 3, 5.5])
 doc.add_paragraph()
 doc.add_heading('Contents', 2)
 for line in ['Part 1 — D2 Final Report to Plant Management: Executive Summary; Sections 1–8',
