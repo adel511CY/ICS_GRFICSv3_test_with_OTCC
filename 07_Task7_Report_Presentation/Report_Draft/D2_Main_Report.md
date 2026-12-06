@@ -14,7 +14,7 @@
 
 **Results.** The firewall blocked the unknown laptop. The old password was rejected. The PLC was restored twice without harm to the process. The IDS caught the unplanned write within the same second. Two drills exposed real gaps. The PLC program change was found only by a manual check, and the failed login produced no alert. We have documented both gaps rather than hide them.
 
-**Compliance.** We assessed the plant against 18 controls of the NCA OTCC-1:2022 at **Level 1 (High)**. We chose Level 1 because the plant supplies a city's drinking water. Result: **15 partially implemented, 3 not implemented, 0 fully implemented.** The main reason is that controls work for the network boundary and the PLC, but not yet for every asset, every time.
+**Compliance.** We assessed the plant against 18 controls of the NCA OTCC-1:2022 at **Level 1 (High)**. No level was assigned to the team, so we adopted Level 1 as a scenario-based assumption, because the plant supplies a city's drinking water. This is the team's choice, not an official classification. Result: **15 partially implemented, 3 not implemented, 0 fully implemented.** The main reason is that controls work for the network boundary and the PLC, but not yet for every asset, every time.
 
 **What we recommend next (in priority order).**
 
@@ -140,7 +140,7 @@ The pattern is consistent. Boundary protection, passwords and PLC recovery are w
 | 2 – High | Backup matrix for every device (HMI, EWS, router, PLC), one offline copy, quarterly timed restore | 2-8-1-1, 2-8-1-2 | Low | Keeps recovery near or below the measured 8 min |
 | 3 – High | Written approval before every change; retrospective sign-off of the 8 late Change Log entries | 1-5-3-1 | Process only | Audit-ready change control |
 | 4 – High | Remove old password files from the public repository history, or make the repository private | 2-2-1-3 | Team decision needed | Removes a real credential exposure |
-| 5 – Medium | Remove the unreachable firewall rule; review host-published admin ports; alert when a new device joins | 2-4-1-6, 2-11-1-8 | Low | Cleaner boundary, rogue-device alerting |
+| 5 – Medium | Remove the unreachable ICS allow rule placed after LOGDROP through a new approved change request (no lab change made yet); review host-published admin ports; alert when a new device joins | 2-4-1-6, 2-11-1-8 | Low | Cleaner boundary, rogue-device alerting |
 | 6 – Medium | Night-shift incident playbook (when it is safe to isolate the PLC) and quarterly drills | 2-12-1-2/3/7 | Process only | Faster, safer response |
 | 7 – Medium | Vulnerability assessment every 3 months with a written safe-scanning procedure | 2-9-1-1, 2-9-1-3 | Process only | Meets the L1 interval |
 
@@ -150,4 +150,4 @@ The pattern is consistent. Boundary protection, passwords and PLC recovery are w
 2. CECY412 ICS Security Lab Project brief (2026).
 3. Fortiphyd, GRFICSv3, https://github.com/Fortiphyd/GRFICSv3 ; Suricata 7.0.10; Wazuh 4.14; OpenPLC; ScadaLTS.
 4. Team repository: github.com/adel511CY/ICS_GRFICSv3_test_with_OTCC (all evidence files named in this report).
-5. AI assistance: ChatGPT was used to organize evidence and draft Appendix C. Claude (Anthropic) was used on 6 Dec 2026 to complete the Change Log and Work Log from repository evidence, write the Task 4 analysis and assemble this report. All configurations were made by the team, and every member can explain them in the Q&A.
+5. AI assistance: ChatGPT (organizing evidence, Appendix C draft); Claude, Anthropic (Change/Work Log reconstruction, Task 4 analysis, report assembly, 6 Dec 2026). All configurations were made by the team.
