@@ -63,6 +63,14 @@ The plant has two process networks behind one router/firewall: the **ICS network
 | W-05 / W-06 | Web and remote-desktop management over plain HTTP/VNC | Passwords can be sniffed | Medium |
 | — | No security monitoring of events | Attacks go unnoticed | High |
 
+**What these weak points mean for the plant (safety, downtime, cost).**
+
+| Risk | Safety | Downtime | Cost |
+|---|---|---|---|
+| Attacker changes setpoints or PLC program (W-02, W-02D, W-04) | Wrong chemical dosing (e.g. chlorine) could make the city's drinking water unsafe | Unit stopped until the program is restored; measured PLC recovery is about 8 min, plus investigation | Water-quality testing, possible supply interruption to the city, regulator (NCA) findings |
+| Forged Modbus writes or reads (W-03) | Valves or tank levels driven outside safe limits | Operators must switch to manual control | Overtime and lost production |
+| No monitoring | An attack can run unnoticed until there is physical harm | Longer outage, because nobody knows what changed | Larger incident cost and reputation damage |
+
 # 3. Security Controls Implemented and Why
 
 Every change was first recorded in the Change Log (Appendix B). The firewall change used a written change request (CR-T3-18) approved by all three members. A rollback plan was in place before any change: a VM snapshot, a PLC program backup with SHA256 hash, and firewall rule backups (Appendix D.8).
@@ -87,6 +95,15 @@ Every change was first recorded in the Change Log (Appendix B). The firewall cha
 | PLC services | Ports 102, 20000, 44818 closed; 502 and 8080 open (T2-12) | Same: confirmed disabled in settings (T3-60, T3-60A) | No change needed |
 | IDS | Only generic rules; SID 9000001 fired on normal HMI writes | Custom rules active in local.rules (T4-03N) | 0 false alerts on 1,844 normal packets; detected the non-HMI write and FC16 write; live alert in Scenario 1 (D.6) |
 | Recovery | No tested restore | PLC restored from backup | 8 min 04 s; program hash matches the backup (T4-05R, T4-05T) |
+
+The screenshots and packet captures below are the key before-and-after evidence. Appendix D has the full set.
+
+![BEFORE — the firewall's only rule allowed all traffic (W-02D)](02_Task2_Asset_Discovery/Screenshots/T2-21-A_Firewall_Rules_Baseline.png)
+![AFTER — least-privilege rules with default deny and LOGDROP](03_Task3_Security_Hardening/Screenshots/T3-40_PostHardening_Firewall_Rules.png)
+![Packet capture T2-18_HMI_PLC_Modbus.pcap in Wireshark: Modbus values readable in clear text (baseline for the IDS rules)](02_Task2_Asset_Discovery/Screenshots/T2-19-A_Modbus_Packet_Overview.png)
+![Custom IDS rules detect the non-HMI write and the FC16 write (test PCAPs T4-02C1/T4-02C2)](04_Task4_SOC_IDS/Screenshots/T4-02C-D_Custom_Rule_Attack_Detection.png)
+
+Packet captures kept as evidence: `T2-18_HMI_PLC_Modbus.pcap` (normal baseline), `T3-06_CrossZone_Traffic_Baseline.pcap` (before firewall change), `T5-04A_Retry2_FC16.pcap` (Scenario 1 write), and `T5-I4_Unauthorized_Device_to_PLC.pcap` (Scenario 4: two SYN packets dropped).
 
 The full Task 4 analysis is in Appendix D.6. It covers which built-in rules relate to Modbus, why custom rules were needed, false positives and false negatives, blind spots, and recovery time. In short, the IDS only listens on the DMZ side of the router. It cannot see traffic inside the ICS network (for example a PLC program upload from the EWS), traffic inside the DMZ, or the admin network.
 

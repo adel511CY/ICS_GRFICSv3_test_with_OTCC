@@ -84,7 +84,7 @@ def table(rows, size=9, widths=None):
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
     return t
 
-def image(path, caption, width=16):
+def image(path, caption, width=13):
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.add_run().add_picture(R(path), width=Cm(width))
     c = doc.add_paragraph(); c.alignment = WD_ALIGN_PARAGRAPH.CENTER
