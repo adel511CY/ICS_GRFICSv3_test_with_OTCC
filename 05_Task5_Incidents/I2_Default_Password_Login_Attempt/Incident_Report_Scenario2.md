@@ -15,7 +15,7 @@
 
 The exercise used one controlled attempt with the previously documented default credentials. Password values are intentionally excluded from this report.
 
-Approval and recordkeeping note: The project team approved all four Task 5 scenarios before any scenario execution. The specific written Change Log entry CR-T5-I2-01 was entered on 2026-12-04 to complete the written record. The later entry date does not mean approval was granted after execution.
+Approval and recordkeeping note: The team states that the four Task 5 scenarios were approved together before Scenario 1 started. The only written pre-execution approval on file is the Scenario 1 plan (T5-02G, 14:42 UTC+3). No written Scenario 2 approval existed before the attempt at 16:11:27 UTC+3. Change Log entry CR-T5-I2-01 was written after the attempt on 2026-12-04 and is marked as a late written record. The same wording is used in Appendix B (Change Log) and Appendix C (control 1-5-3-1).
 
 ### 2. Incident Description
 
