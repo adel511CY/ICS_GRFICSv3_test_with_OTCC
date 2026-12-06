@@ -84,7 +84,7 @@ def table(rows, size=9, widths=None):
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
     return t
 
-def image(path, caption, width=13):
+def image(path, caption, width=12):
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.add_run().add_picture(R(path), width=Cm(width))
     c = doc.add_paragraph(); c.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -112,7 +112,7 @@ def md(text, shift=0, tsize=9, widths=None):
                 cells = [c.strip() for c in lines[i].strip().strip('|').split('|')]
                 if not all(re.fullmatch(r':?-{2,}:?', c) for c in cells): rows.append(cells)
                 i += 1
-            table(rows, size=tsize, widths=widths); continue
+            table(rows, size=tsize, widths=widths or ([1.8, 7.0, 2.4, 2.6, 3.2] if rows[0][0] == 'Priority' else None)); continue
         m = re.match(r'^!\[(.*)\]\((.*)\)', l)
         if m: image(m.group(2), m.group(1)); i += 1; continue
         m = re.match(r'^(\s*)([*-]|\d+\.)\s+(.*)', l)
@@ -296,12 +296,10 @@ Containers started `T4-C1C`; firewall change CR-T4-WAZUH-01 `T4-C1P`, backup `T4
 
 # ---------------- Appendix E ----------------
 doc.add_heading('Appendix E — Team Work Log', 1).paragraph_format.page_break_before = True
-doc.add_paragraph('Source: 00_Project_Admin/Team_Work_Log.csv. The work log was not kept during the project. It was rebuilt on 2026-12-06 from git commits '
-                  '(author, date) and dated evidence files, and every rebuilt row is marked LATE ENTRY. Hours marked "est." are the time window between the first and last '
-                  'timestamped evidence of that member on that day. They are an upper bound, not measured effort. "Not recorded" means the member must self-report. Rows marked PLANNED are future work.')
+doc.add_paragraph('Source: 00_Project_Admin/Team_Work_Log.csv. The log was not kept during the project; it was rebuilt on 2026-12-06 from git commits and dated evidence, and every rebuilt row is marked LATE ENTRY. "est." hours = window between a member\'s first and last timestamped evidence that day (upper bound, not measured effort). "Not recorded" = member must self-report. PLANNED = future work.')
 rows = list(csv.reader(open(R('00_Project_Admin/Team_Work_Log.csv'), encoding='utf-8-sig')))
 rows = [[re.sub(r' \([\u0600-\u06FF ]+\)', '', c) for c in r] for r in rows]
-table(rows, size=7, widths=[2.2, 3.2, 5.6, 1.6, 4.4])
+table(rows, size=7, widths=[1.9, 2.5, 6.0, 1.4, 5.2])
 
 # ---------------- Part 2: D1 ----------------
 reports = ['05_Task5_Incidents/I1_Unplanned_Modbus_Write/Incident_Report_Scenario1.md',
